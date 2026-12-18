@@ -7,6 +7,7 @@
   <svg viewBox="-340 -340 680 680" aria-hidden="true">
    <g fill="none" stroke="var(--ln)"><circle r="330" stroke-opacity=".08"/><circle r="292" stroke-opacity=".45" stroke-width=".8"/><circle r="260" style="stroke-opacity:var(--lnS)" stroke-width="1"/><circle r="200" stroke-opacity=".1"/><circle r="140" stroke-opacity=".08"/></g>
    <g class="tk" id="bTicks"></g>
+   <path id="bRed"/>
    <path id="bSeg"/>
    <g id="bNeedle"><line x1="0" y1="-30" x2="0" y2="-222" stroke="var(--acc)" stroke-width="1.4"/><circle cy="-222" r="4" fill="var(--acc)"/><path d="M-6 -306 L6 -306 L0 -296 Z" fill="var(--acc)"/></g>
    <circle r="7" fill="var(--bg)" stroke="var(--acc)" stroke-width="1.4"/><circle r="2.2" fill="var(--acc)"/>
@@ -22,6 +23,7 @@
 {const r=document.documentElement,B=document.getElementById('boot');
  if(r.classList.contains('booting')){
   const S0=-100,SW=200,pt=(a,rad)=>{const t=(a-90)*Math.PI/180;return[rad*Math.cos(t),rad*Math.sin(t)]};
+  {const [a,b]=pt(-100+176,262),[c,d]=pt(100,262),[e,f]=pt(100,274),[g,k]=pt(-100+176,274);document.getElementById('bRed').setAttribute('d',`M${a} ${b}A262 262 0 0 1 ${c} ${d}L${e} ${f}A274 274 0 0 0 ${g} ${k}Z`)}
   const tk=document.getElementById('bTicks');let h='';for(let a=0;a<360;a+=3){const maj=a%15===0,[x1,y1]=pt(a,260),[x2,y2]=pt(a,260+(maj?16:8));h+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke-width="${maj?1:.7}" stroke-opacity="${maj?.8:.45}"/>`}tk.innerHTML=h;
   const seg=(a2)=>{const a1=S0,[a,b]=pt(a1,260),[c,d]=pt(a2,260),[e,f]=pt(a2,226),[g,k]=pt(a1,226),L=a2-a1>180?1:0;return`M${a} ${b}A260 260 0 ${L} 1 ${c} ${d}L${e} ${f}A226 226 0 ${L} 0 ${g} ${k}Z`};
   const nd=document.getElementById('bNeedle'),sg=document.getElementById('bSeg'),N=document.getElementById('bN'),L=[...document.getElementById('bL').children];

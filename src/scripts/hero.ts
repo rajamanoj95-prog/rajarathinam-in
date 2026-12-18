@@ -40,6 +40,9 @@ export function initHero() {
     tk.appendChild(l);
   }
 
+  // redline: last 12% of the scale, on the outer edge of the tick ring
+  $('redline').setAttribute('d', sector(S0 + SW * 0.88, S0 + SW, 262, 274));
+
   const track = $('track'), menu = $('menu'), dial = $('dial'), needle = $('needle'), seg = $('seg');
   const blks = [0, 1, 2, 3].map((i) => $('b' + i));
   let last = -1, target = 0, shown = 0, running = false;

@@ -1,0 +1,45 @@
+/* Two-tone trial (Dec 18): a second cluster lamp colour next to the accent.
+   Day: high-beam blue leads, indicator amber is the second lamp. Night: indicator amber leads, high-beam blue is the second lamp.
+   --acc2 only paints lamps, live data in the models and small signals; never body text, so contrast rules stay as they were. */
+:root{--acc2:#F29D00}
+:root[data-theme=dark]{--acc2:#4DA3FF}
+
+/* hero dial: a redline zone at the top of the scale, like a tachometer */
+#redline{fill:var(--acc2);fill-opacity:.85}
+.boot #bRed{fill:var(--acc2);fill-opacity:.85}
+.cue i::after{background:var(--acc2)}
+
+/* header: the rule after the logo is a lit indicator stalk */
+.logo i{background:linear-gradient(90deg,var(--acc2) 0 10px,var(--bd) 10px)}
+
+/* sound pill and route menu: the second lamp */
+.sound[aria-pressed=true] .bars i{background:var(--acc2)}
+.route li.past::before{border-color:var(--acc2);background:color-mix(in srgb,var(--acc2) 25%,var(--bg))}
+
+/* How I work: lamps you've ridden past stay lit in the second colour; the current one is the accent */
+.tt.on{color:var(--acc2)}
+@media (min-width:1024px){.tt.on{border-top-color:color-mix(in srgb,var(--acc2) 60%,var(--bd))}}
+
+/* Selected work: data moving through the models is the second colour, the product layers keep the accent */
+.fig .pk .face{stroke:var(--acc2)}.fig .pk .ft,.fig .pk .fl,.fig .pk .fr{fill:var(--acc2)}
+.fig .hot .ft{fill:color-mix(in srgb,var(--acc2) 30%,var(--bg))}.fig .hot .fl,.fig .hot .fr{fill:color-mix(in srgb,var(--acc2) 45%,var(--chip))}.fig .hot .face{stroke:var(--acc2)}
+[data-theme=dark] .fig .pk,[data-theme=dark] .fig .hot{filter:drop-shadow(0 0 2px var(--acc2))}
+.wk:not(.open) .wk-n i{background:color-mix(in srgb,var(--acc2) 70%,var(--bd))}
+.imp li.hi{box-shadow:inset 2px 0 0 var(--acc2)}
+
+/* About: the drum's window is framed by the second lamp */
+.drum::before{border-color:color-mix(in srgb,var(--acc2) 55%,var(--bd))}
+
+/* AI Playground: bay lamps and the shutter's bottom rail */
+.bay.open .bay-n i{background:var(--acc2);box-shadow:0 0 8px var(--acc2)}
+.bay::after{border-bottom-color:var(--acc2)}
+
+/* Testimonials: note lamps and the helmet visor */
+.nt-k i{background:var(--acc2);box-shadow:0 0 8px var(--acc2)}
+.nt-helm .vz{fill:color-mix(in srgb,var(--acc2) 26%,transparent);stroke:var(--acc2)}
+.nt.cur{border-color:color-mix(in srgb,var(--acc) 70%,var(--acc2))}
+
+/* Contact + plate: hazard glyph and fresh stamp ink */
+.sc .ic.hot{stroke:var(--acc2)}
+@keyframes ink{0%{stroke:var(--acc2)}100%{}}
+.dies button[aria-pressed=true]{border-color:var(--acc2);color:var(--acc2)}
