@@ -3,7 +3,7 @@
 // Impact numbers below are the ones Raja cleared (Dec 17); don't add new figures without his OK.
 
 export const meta = {
-  title: 'Raja, product designer',
+  title: 'Rajarathinam - Product Designer',
   description:
     'Rajarathinam M (Raja), product designer in Bengaluru. I make complex products feel simple: AI-native enterprise software for retail and CPG.',
   url: 'https://rajarathinam.in',
