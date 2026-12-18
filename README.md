@@ -6,7 +6,7 @@ The approved design is the single responsive prototype in `design-reference/prot
 
 ## Run it
 
-Requires Node 20 or newer.
+Requires Node 22.23.4 or newer (Astro 7).
 
 ```bash
 npm install
@@ -65,7 +65,7 @@ Numbers are designed for **Nohemi**, with Outfit as the stand-in. Nohemi's licen
 
 The site is fully static (`dist/`). Any static host works. Recommended: **Cloudflare Pages** or **Vercel**, connected to this GitHub repo, so every push to `main` deploys.
 
-Build settings for any host: build command `npm run build`, output directory `dist`, Node 20+.
+Build settings for any host: build command `npm run build`, output directory `dist`, Node 22.23.4+ (24.x recommended).
 
 ### Cloudflare Pages
 
