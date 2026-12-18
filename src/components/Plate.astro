@@ -22,7 +22,7 @@ const PICK: [string, string][] = [['helm', 'Helmet'], ['cutting', 'Cutting chai'
   <p class="vin-h"><span>Model · <b>{p.model}</b></span><span>No. <b>{p.number}</b></span></p>
   <dl>{p.rows.map((r) => (
    <div><dt>{r.dt}</dt><dd>{r.swatches
-     ? <Fragment><span class="sw"><i style="background:#0074E8"></i>High beam</span><span class="sw"><i style="background:#FFB000"></i>Indicator</span></Fragment>
+     ? <Fragment><span class="sw"><i style="background:#0074E8"></i>High beam</span><span class="sw"><i style="background:#FFB000"></i>Indicator</span><span class="sw"><i style="background:#D9480F"></i>Sunset</span></Fragment>
      : r.dd}<small>{r.small}</small></dd></div>
   ))}</dl>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">{Object.entries(DIES).map(([k, d]) => <symbol id={`die-${k}`} viewBox="0 0 24 24" set:html={d} />)}</svg>

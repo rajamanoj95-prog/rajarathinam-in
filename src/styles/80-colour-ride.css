@@ -1,0 +1,17 @@
+/* Colour ride (trial). Two jobs, two colours:
+   --acc (high beam / indicator) = the instrument: needle, lamps, buttons, links, focus.
+   --sun (sunset orange / night-sky blue) = the reading: big numbers and the result words.
+   The page itself rides from noon into the evening (src/scripts/sky.ts sets --bg per section). */
+:root{--sun:#D9480F;--mute:#5f6368;--card:color-mix(in srgb,var(--bg) 30%,#ffffff)}
+:root[data-theme=dark]{--sun:#7CC0FF;--mute:#8d9298;--card:color-mix(in srgb,var(--bg) 94%,#ffffff)}
+body{transition:color .35s}
+header,.menu,.boot{transition:none}
+
+/* readings in the sun colour (all 28px+, so >=3:1 on every sky tint) */
+.big b,.hl em,.kpi b,.drum li.c b,.bye-h em{color:var(--sun)}
+[data-theme=dark] .big b{text-shadow:0 0 18px color-mix(in srgb,var(--sun) 45%,transparent)}
+[data-theme=dark] .drum li.c b{text-shadow:0 0 14px color-mix(in srgb,var(--sun) 40%,transparent)}
+
+/* cards float a shade lighter than the sky so the tint reads as depth, not a wash */
+.wk,.bay,.nt,.nt-sheet,.cluster{background:var(--card)}
+.bay::before{background:var(--card)}
