@@ -1,0 +1,32 @@
+/* Colour block (trial): Selected work sits on one solid high-beam blue field, full bleed.
+   Inside the field the palette inverts (white type); the trip cards (phone/tablet) and the model tile (desktop)
+   stay on the normal page palette so the work itself reads exactly as before. */
+.trips{
+  --field:#0062CC;
+  --bg:var(--field);--ink:#ffffff;--mute:#DCE9FF;--ln:#ffffff;--lnS:.9;
+  --bd:color-mix(in srgb,#ffffff 30%,transparent);--chip:color-mix(in srgb,#ffffff 10%,transparent);--acc:#ffffff;
+  background:var(--field);color:var(--ink);
+  box-shadow:0 0 0 100vmax var(--field);clip-path:inset(0 -100vmax);
+}
+[data-theme=dark] .trips{--field:#0050AD}
+.trips .ride,.trips .tr-head small{color:var(--mute)}
+
+/* cards keep the page palette */
+.trips .wk,.trips .wk .fig{--bg:#ffffff;--ink:#17181a;--mute:#6b6f74;--ln:#17181a;--lnS:.85;--chip:#ffffff;--bd:#c9ccd0;--acc:#0074E8;--surf:#f5f5f6;color:var(--ink)}
+[data-theme=dark] .trips .wk,[data-theme=dark] .trips .wk .fig{--bg:#060708;--ink:#eff0f1;--mute:#8d9298;--ln:#eff0f1;--lnS:.7;--chip:#101113;--bd:#33363b;--acc:#FFB000;--surf:#0f1012}
+.trips .wk{border-color:transparent;box-shadow:0 10px 30px -18px rgba(0,20,60,.55)}
+.trips .wk.open{border-color:transparent}
+
+/* desktop: rows sit directly on the blue (unboxed), the model tile and its text panel stay light */
+@media (min-width:1024px){
+  .trips .wk{--bg:var(--field);--ink:#ffffff;--mute:#DCE9FF;--bd:color-mix(in srgb,#ffffff 30%,transparent);--acc:#ffffff;--ln:#ffffff;box-shadow:none;border-bottom:1px solid var(--bd)!important;color:var(--ink)}
+  [data-theme=dark] .trips .wk{--bg:var(--field);--ink:#ffffff;--mute:#DCE9FF;--bd:color-mix(in srgb,#ffffff 30%,transparent);--acc:#ffffff;--ln:#ffffff}
+  .trips .wk .cta2{color:#fff;border-color:#fff}
+  .trips .wk .fig{background:var(--surf)!important;box-shadow:0 24px 60px -30px rgba(0,20,60,.6)}
+  .trips .tr-head{border-top-color:var(--bd)}
+}
+
+/* header over the field */
+:root{--field:#0062CC}:root[data-theme=dark]{--field:#0050AD}
+.on-block header{--bg:var(--field);--ink:#ffffff;--bd:color-mix(in srgb,#ffffff 35%,transparent);--acc:#ffffff;color:#fff}
+header{transition:background-color .25s}
