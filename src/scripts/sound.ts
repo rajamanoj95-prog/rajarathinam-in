@@ -83,23 +83,44 @@ export function play(k: Sfx) {
   try { SFX[k](); } catch (_) {}
 }
 
+// Browsers only let a page start audio inside a tap, click or key press: scrolling doesn't count. So a saved "on" can't
+// make sound the moment the page loads. Until the first tap the pill says "TAP FOR SOUND"; that tap unlocks it.
+const GESTURES = ['pointerup', 'touchend', 'click', 'keydown'] as const;
+let pendingUi: (() => void) | null = null;
+function unlock() {
+  try { if (!ctx) { initAudio(); ctx!.onstatechange = () => pendingUi?.(); } if (ctx!.state !== 'running') ctx!.resume(); } catch (_) {}
+}
+function armUnlock() {
+  const h = () => {
+    unlock();
+    // Safari resolves resume() a beat later; keep listening until the context really runs
+    setTimeout(() => { if (ctx && ctx.state === 'running') { GESTURES.forEach((g) => removeEventListener(g, h, true)); pendingUi?.(); } }, 60);
+  };
+  GESTURES.forEach((g) => addEventListener(g, h, { capture: true, passive: true }));
+}
+
 export function initSound() {
   const btn = $('sound'), label = $('sl');
-  const ui = () => { btn.setAttribute('aria-pressed', String(on)); label.textContent = on ? 'SOUND ON' : 'SOUND OFF'; };
+  const ui = () => {
+    const waiting = on && (!ctx || ctx.state !== 'running');
+    btn.setAttribute('aria-pressed', String(on));
+    btn.classList.toggle('pending', waiting);
+    label.textContent = !on ? 'SOUND OFF' : waiting ? 'TAP FOR SOUND' : 'SOUND ON';
+  };
+  pendingUi = ui;
   btn.addEventListener('click', () => {
+    // a restored "on" that is still waiting: this tap unlocks it rather than switching it off
+    if (on && (!ctx || ctx.state !== 'running')) { unlock(); setTimeout(() => { ui(); play('on'); }, 60); return; }
     on = !on;
-    try { if (on && !ctx) initAudio(); ctx && ctx.resume(); } catch (_) { on = false; }
-    ui();
+    try { if (on) unlock(); } catch (_) { on = false; }
     try { localStorage.setItem('rm-sound', on ? '1' : '0'); } catch (_) {}
-    play('on');
+    setTimeout(() => { ui(); play('on'); }, on ? 60 : 0);
+    ui();
   });
-  // a saved "on" is restored; audio wakes on the first tap anywhere (browsers block sound before a gesture)
+  // iOS suspends audio when the tab is backgrounded or a call comes in; wake it on return
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && on && ctx && ctx.state !== 'running') ctx.resume().then(ui, ui); });
   try {
-    if (localStorage.getItem('rm-sound') === '1') {
-      on = true; ui();
-      const wake = () => { try { if (!ctx) initAudio(); ctx!.resume(); } catch (_) {} };
-      addEventListener('pointerdown', wake, { once: true, capture: true });
-      addEventListener('keydown', wake, { once: true, capture: true });
-    }
+    if (localStorage.getItem('rm-sound') === '1') { on = true; armUnlock(); }
   } catch (_) {}
+  ui();
 }

@@ -5,3 +5,6 @@
 /* focus rings for the custom controls the prototype only styled for mouse */
 .fig:focus-visible,.drum li:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .drum li:focus-visible{outline-offset:-2px;border-radius:8px}
+/* sound saved "on" but the browser hasn't allowed audio yet: pill asks for a tap, bars pulse softly in accent */
+.sound.pending{color:var(--ink);border-color:color-mix(in srgb,var(--acc) 55%,var(--bd))}
+.sound.pending .bars i{background:var(--acc);animation:none;height:6px;opacity:.6}
