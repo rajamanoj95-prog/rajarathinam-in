@@ -1,0 +1,16 @@
+/* Alternate sections (trial, Raja Dec 18): every other section sits on a soft tint of the primary's complement.
+   Day: primary high-beam blue -> warm orange tint. Night: primary indicator amber -> deep blue tint.
+   Cards inside keep the page colour so they lift off the tint. */
+:root{--tint:#FFF3E6;--page:#ffffff}
+:root[data-theme=dark]{--tint:#0C1526;--page:#060708}
+.intro,.ms2,.notes,.plate{
+  --bg:var(--tint);background:var(--tint);
+  box-shadow:0 0 0 100vmax var(--tint);clip-path:inset(0 -100vmax);
+}
+:root:not([data-theme=dark]) :is(.intro,.ms2,.notes,.plate){--acc:#006AD6;--bd:#d9cfc4}
+:root[data-theme=dark] :is(.intro,.ms2,.notes,.plate){--bd:#26324a}
+.intro .cluster,.notes .nt,.notes .nt-av,.nt-sheet,.plate .dies button{background:var(--page)}
+.ms2,.notes,.chai,.plate{border-top-color:transparent!important}
+
+/* header takes the tint while a tinted section is under it */
+.on-tint header{--bg:var(--tint)}
