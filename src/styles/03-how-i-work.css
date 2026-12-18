@@ -1,0 +1,27 @@
+/* How I work: pinned lamp steps
+   Ported from the approved prototype (handoff/design/site.html). Files load in numeric order: later files override earlier ones. */
+.how-track{position:relative;height:calc(100svh + 140svh + 5 * 55svh);margin-top:-100svh}
+.how-start{position:absolute;top:140svh;left:0;width:1px;height:1px}
+.intro{z-index:1;--rv:0}
+.intro>:not(.fx){opacity:var(--rv);transform:translateY(calc((1 - var(--rv)) * 24px))}
+.intro>.road{transform:none}
+.intro.lead>:not(.fx){pointer-events:none}
+.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.intro{position:sticky;top:0;height:100svh;max-width:480px;margin:0 auto;padding:64px 20px 24px;display:flex;flex-direction:column;overflow:hidden}
+.road{display:block;width:100%;height:12px;margin-bottom:48px;overflow:visible}
+.in-head{display:flex;flex-direction:column;gap:8px}
+.in-head h2{margin:0;font:var(--f-h2);letter-spacing:-.02em}
+.stmt{margin:16px 0 24px;font:var(--f-lead);letter-spacing:-.01em;color:var(--ink)}
+.cluster{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:8px;border:1px solid var(--bd);border-radius:16px;background:var(--bg)}
+.tt{display:grid;place-items:center;height:48px;border:0;border-radius:10px;color:var(--bd);background:var(--chip);cursor:pointer;padding:0;transition:color .25s,background .25s,box-shadow .25s}
+.tt.on{color:var(--acc)}
+.tt.now{color:var(--bg);background:var(--acc);box-shadow:0 0 18px color-mix(in srgb,var(--acc) 45%,transparent)}
+.rules{list-style:none;margin:28px 0 0;padding:0;position:relative;flex:1}
+.rules li{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(16px);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.rules li.act{opacity:1;transform:none;pointer-events:auto}
+.rules li.gone{transform:translateY(-16px)}
+.rules h3{margin:0 0 12px;font:var(--f-h3);letter-spacing:-.015em}
+.rules p{margin:0 0 16px;font:var(--f-body);color:var(--mute)}
+.from{font:var(--f-label);letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.step{margin:0;font:var(--f-label);letter-spacing:.08em;color:var(--mute)}
+@media (prefers-reduced-motion: reduce){.tt,.rules li{transition:none}}

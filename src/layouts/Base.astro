@@ -1,0 +1,42 @@
+---
+import '@fontsource/geist/latin-400.css';
+import '@fontsource/geist/latin-500.css';
+import '@fontsource/geist-mono/latin-500.css';
+// Outfit stands in for Nohemi (numbers). Nohemi's licence forbids redistribution: see README before self-hosting it.
+import '@fontsource/outfit/latin-300.css';
+import '@fontsource/outfit/latin-500.css';
+import { meta } from '../content/site';
+// Preload the two faces the hero paints first (headline + reading), so the LCP text doesn't wait on CSS discovery.
+import geist500 from '@fontsource/geist/files/geist-latin-500-normal.woff2?url';
+import outfit500 from '@fontsource/outfit/files/outfit-latin-500-normal.woff2?url';
+
+interface Props { title?: string; description?: string; noindex?: boolean; boot?: boolean }
+const { title = meta.title, description = meta.description, noindex = false, boot = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, meta.url).href;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+{noindex && <meta name="robots" content="noindex">}
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#060708" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical}>
+<meta property="og:type" content="website">
+<link rel="preload" href={geist500} as="font" type="font/woff2" crossorigin>
+<link rel="preload" href={outfit500} as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+{/* Theme before first paint: follow the device, fall back to dark. The loader runs once per session. */}
+<script is:inline define:vars={{ boot }}>{const r=document.documentElement;r.dataset.theme=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';if(boot){try{if(!sessionStorage.getItem('rm-boot'))r.classList.add('booting')}catch(_){r.classList.add('booting')}}}</script>
+<slot name="head" />
+</head>
+<body id="top">
+<slot />
+</body>
+</html>

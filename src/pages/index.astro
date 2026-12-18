@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Loader from '../components/Loader.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import HowIWork from '../components/HowIWork.astro';
+import SelectedWork from '../components/SelectedWork.astro';
+import About from '../components/About.astro';
+import Playground from '../components/Playground.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Contact from '../components/Contact.astro';
+import Plate from '../components/Plate.astro';
+import '../styles/index.css';
+---
+<Base boot>
+ <Loader />
+ <Header />
+ <main>
+  <Hero />
+  <HowIWork />
+  <SelectedWork />
+  <About />
+  <Playground />
+  <Testimonials />
+  <Contact />
+ </main>
+ <Plate />
+</Base>
+<script>import '../scripts/main';</script>

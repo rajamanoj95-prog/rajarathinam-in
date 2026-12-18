@@ -1,0 +1,32 @@
+/* Tablet portrait 600-1023
+   Ported from the approved prototype (handoff/design/site.html). Files load in numeric order: later files override earlier ones. */
+/* ===== Tablet portrait 600-1023 (Dec 18): one wider column (720 max, 40 side margins), larger type, full-width hero stage with its own dial placements ===== */
+@media (min-width:600px) and (max-width:1023px){
+ :root{--f-num-xl:500 clamp(84px,11vw,112px)/.9 var(--num);--f-num-l:500 36px/1 var(--num);--f-h1:500 clamp(36px,5vw,46px)/1.08 Geist,sans-serif;--f-h2:500 34px/1.12 Geist,sans-serif;--f-h3:500 22px/1.3 Geist,sans-serif;--f-h4:500 17px/1.35 Geist,sans-serif;--f-lead:400 19px/1.5 Geist,sans-serif;--f-body:400 17px/1.55 Geist,sans-serif;--f-small:400 15px/1.5 Geist,sans-serif;
+  --sec-t:96px;--fig-h:clamp(200px,24svh,300px)}
+ header{max-width:720px;padding-left:40px;padding-right:34px}
+ .sound{right:max(40px,calc(50% - 320px))}
+ .cue{left:40px}
+ .stage{max-width:none}
+ .stage>svg{left:0;right:0;width:100%}
+ .blk{left:40px!important;right:auto!important;width:min(600px,calc(100% - 80px))}
+ .intro,.trips,.ms2,.garage,.chai,.plate,.about,.after{max-width:720px;padding-left:40px!important;padding-right:40px!important}
+ .notes{max-width:720px}
+ .notes .tr-head,.notes .gg-sub{padding-left:40px;padding-right:40px}
+ /* Testimonials: both notes side by side (no sideways slide), block centred in the panel */
+ .notes{justify-content:center}
+ .nt-rail{overflow:visible;padding:8px 40px 0}
+ .nt-strip{grid-auto-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:0;transform:none!important}
+ .nt{opacity:1!important;min-height:0}
+ .nt-dots{display:none}
+ .hl{letter-spacing:-.035em}
+ .spec dd{font:500 18px/1.3 Geist,sans-serif}
+ .bay-fig svg,.ms-fig svg{height:var(--fig-h)!important}
+ .ms2{--fig-h:clamp(220px,26svh,320px)}
+ /* How I work: tall screen, so the whole block sits in the middle of the pinned panel instead of hugging the top */
+ .intro{justify-content:center;padding-bottom:96px!important}
+ .stmt{font:400 24px/1.4 Geist,sans-serif;letter-spacing:-.01em}
+ .rules{flex:none;min-height:190px}
+}
+/* "More about me" and "See all explorations" are switched off until those pages exist (Raja, Dec 18) */
+.ms-more[hidden]{display:none!important}

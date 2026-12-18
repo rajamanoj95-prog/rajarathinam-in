@@ -1,0 +1,58 @@
+---
+// Cluster start-up: needle sweep, lamp self-check, load counter; then the dial flies onto the hero dial. Once per session.
+// Inline on purpose: it must run before the rest of the page script and before first paint of the hero.
+---
+<div class="boot" id="boot" role="status" aria-label="Loading">
+ <div class="boot-in">
+  <svg viewBox="-340 -340 680 680" aria-hidden="true">
+   <g fill="none" stroke="var(--ln)"><circle r="330" stroke-opacity=".08"/><circle r="292" stroke-opacity=".45" stroke-width=".8"/><circle r="260" style="stroke-opacity:var(--lnS)" stroke-width="1"/><circle r="200" stroke-opacity=".1"/><circle r="140" stroke-opacity=".08"/></g>
+   <g class="tk" id="bTicks"></g>
+   <path id="bSeg"/>
+   <g id="bNeedle"><line x1="0" y1="-30" x2="0" y2="-222" stroke="var(--acc)" stroke-width="1.4"/><circle cy="-222" r="4" fill="var(--acc)"/><path d="M-6 -306 L6 -306 L0 -296 Z" fill="var(--acc)"/></g>
+   <circle r="7" fill="var(--bg)" stroke="var(--acc)" stroke-width="1.4"/><circle r="2.2" fill="var(--acc)"/>
+  </svg>
+  <p class="boot-k">Ignition on · self-check</p>
+  <p class="boot-n"><b id="bN">000</b><span>/100</span></p>
+  <div class="boot-l" id="bL"><i></i><i></i><i></i><i></i><i></i></div>
+ </div>
+ <p class="boot-skip">Tap to skip</p>
+</div>
+<script is:inline>
+// loader runs straight away, before the rest of the page's script
+{const r=document.documentElement,B=document.getElementById('boot');
+ if(r.classList.contains('booting')){
+  const S0=-100,SW=200,pt=(a,rad)=>{const t=(a-90)*Math.PI/180;return[rad*Math.cos(t),rad*Math.sin(t)]};
+  const tk=document.getElementById('bTicks');let h='';for(let a=0;a<360;a+=3){const maj=a%15===0,[x1,y1]=pt(a,260),[x2,y2]=pt(a,260+(maj?16:8));h+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke-width="${maj?1:.7}" stroke-opacity="${maj?.8:.45}"/>`}tk.innerHTML=h;
+  const seg=(a2)=>{const a1=S0,[a,b]=pt(a1,260),[c,d]=pt(a2,260),[e,f]=pt(a2,226),[g,k]=pt(a1,226),L=a2-a1>180?1:0;return`M${a} ${b}A260 260 0 ${L} 1 ${c} ${d}L${e} ${f}A226 226 0 ${L} 0 ${g} ${k}Z`};
+  const nd=document.getElementById('bNeedle'),sg=document.getElementById('bSeg'),N=document.getElementById('bN'),L=[...document.getElementById('bL').children];
+  const red=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now(),UP=650,HOLD=140,DN=620,T=UP+HOLD+DN;
+  let loaded=document.readyState==='complete',done=false,shown=0;
+  addEventListener('load',()=>{const f=document.fonts?document.fonts.ready:Promise.resolve();f.then(()=>{loaded=true})});
+  const eo=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+  const setN=a=>{nd.setAttribute('transform',`rotate(${a.toFixed(2)})`);sg.setAttribute('d',seg(Math.max(a,S0+.5)))};
+  function end(){try{sessionStorage.setItem('rm-boot','1')}catch(_){}r.classList.remove('booting');dispatchEvent(new Event('resize'))}
+  // hand-off: the loader dial is drawn exactly like the hero dial, so it flies (move, turn, scale) onto the hero dial's spot,
+  // the needle rises to the first reading on the way, and the two swap with no visible seam
+  function fly(){const sv=B.querySelector('svg'),D=document.getElementById('dial'),HN=document.getElementById('needle');
+   if(!D||!D.getScreenCTM()){B.classList.add('out');setTimeout(end,560);return}
+   const r0=sv.getBoundingClientRect(),k0=r0.width/680,M=D.getScreenCTM(),k1=Math.hypot(M.a,M.b),rot=Math.atan2(M.b,M.a)*180/Math.PI;
+   const dx=M.e-(r0.left+r0.width/2),dy=M.f-(r0.top+r0.height/2),m=/rotate\(([-\d.]+)/.exec(HN&&HN.getAttribute('transform')||''),na=m?+m[1]:0,K=k1/k0,from=parseFloat((/rotate\(([-\d.]+)/.exec(nd.getAttribute('transform'))||[0,S0])[1]);
+   B.classList.add('fly');const t1=performance.now(),DUR=1000;
+   (function step(now){const u=Math.min(1,(now-t1)/DUR),e=eio(u);
+    sv.style.transform=`translate(${(dx*e).toFixed(2)}px,${(dy*e).toFixed(2)}px) rotate(${(rot*e).toFixed(2)}deg) scale(${Math.pow(K,e).toFixed(4)})`;
+    setN(from+(na-from)*eo(Math.min(1,u*1.15)));
+    if(u<1)requestAnimationFrame(step);else end()})(t1)}
+  function finish(){if(done)return;done=true;if(red){B.classList.add('out');setTimeout(end,220)}else fly()}
+  function frame(now){if(done)return;const t=now-t0;
+   const f=red?0:t<UP?eo(t/UP):t<UP+HOLD?1:t<T?1-eio((t-UP-HOLD)/DN):0;
+   setN(S0+SW*f);
+   // counter follows the sweep but waits at 96 until the page has really loaded
+   const goal=Math.min(loaded?100:96,Math.round(100*Math.min(1,t/T)));shown=Math.max(shown,goal);N.textContent=String(shown).padStart(3,'0');
+   L.forEach((l,i)=>l.classList.toggle('on',shown>=(i+1)*19));
+   if((t>=T||red)&&loaded&&shown>=100){setTimeout(finish,red?60:160);return}
+   if(t>5000){finish();return}
+   requestAnimationFrame(frame)}
+  requestAnimationFrame(frame);
+  B.addEventListener('click',finish);addEventListener('keydown',finish,{once:true});
+ }}
+</script>

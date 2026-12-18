@@ -1,0 +1,26 @@
+/* AI Playground: garage bays
+   Ported from the approved prototype (handoff/design/site.html). Files load in numeric order: later files override earlier ones. */
+/* AI Playground: garage bays as a pinned stack. Each new bay slides up and lands on top of the last; its shutter rolls up as it lands */
+.gg-track{position:relative;z-index:2;height:calc(100svh + 2 * 70svh)}
+.garage{position:sticky;top:0;height:100svh;max-width:480px;margin:0 auto;padding:64px 20px 24px;justify-content:flex-start;background:var(--bg);border-top:1px solid var(--bd);display:flex;flex-direction:column;overflow:hidden}
+.gg-sub{margin:0 0 20px;font:var(--f-body);color:var(--mute)}
+.bays{list-style:none;margin:0;padding:0;position:relative;flex:none;height:var(--bh,420px)}
+.bay{position:absolute;left:0;right:0;top:16px;border:1px solid var(--bd);border-radius:18px;overflow:hidden;background:var(--bg);transform-origin:50% 0;will-change:transform;box-shadow:0 -10px 30px -18px rgba(0,0,0,.25)}
+.bay::before{content:'';position:absolute;inset:0;z-index:3;background:var(--bg);opacity:var(--dim,0);pointer-events:none}
+.bay-a{display:block;padding:12px 12px 18px;color:inherit;text-decoration:none}
+.bay-fig{border-radius:12px;cursor:pointer}.bay-fig svg{height:clamp(140px,26svh,210px);aspect-ratio:auto}
+.bay-c{padding:16px 6px 0}
+.bay-n{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.bay-n i{width:6px;height:6px;border-radius:50%;background:var(--bd);transition:background .3s,box-shadow .3s}
+.bay.open .bay-n i{background:var(--acc);box-shadow:0 0 8px var(--acc)}
+.bay h3{margin:0;font:var(--f-h3);letter-spacing:-.015em}
+.bay-t{margin:8px 0 0;font:var(--f-small);color:var(--mute)}
+.bay-m{margin:14px 0 0;font:var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.bay::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(var(--chip) 0 11px,var(--bd) 11px 12px);border-bottom:3px solid var(--bd);transform-origin:top;transition:transform .9s cubic-bezier(.6,0,.2,1)}
+[data-theme=light] .bay::after{background:repeating-linear-gradient(#f3f4f5 0 11px,#d9dcdf 11px 12px)}
+.bay.open::after{transform:scaleY(0)}
+.gg-more{margin-top:24px;align-self:flex-start}
+@media (prefers-reduced-motion: reduce){.bay::after{display:none}}
+@media (max-height:700px){.trips .sum{-webkit-line-clamp:4!important}}
+@media (max-width:370px){.trips .wk-in{padding:0 16px 16px!important}.trips .wk.open .wk-h{padding:16px 14px 10px 16px}.trips .tr-head{margin-bottom:14px}}
+.trips .cta2 small{font-size:18px;opacity:1;letter-spacing:0}

@@ -1,0 +1,24 @@
+---
+// How I work: pinned. Each scroll step lights one lamp tab and shows its rule. The hero dial rolls out into the road line above the header.
+import { how } from '../content/site';
+const ICONS: Record<string, string> = {
+  person: '<circle cx="12" cy="7.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>',
+  layers: '<path d="M12 3.5 21 8l-9 4.5L3 8z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16 9 4.5 9-4.5"/>',
+  spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="m12 8 1.2 2.8L16 12l-2.8 1.2L12 16l-1.2-2.8L8 12l2.8-1.2z"/>',
+  route: '<circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h6a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h6"/>',
+  screen: '<path d="M3 5h18v11H3z"/><path d="M8 20h8M12 16v4"/><path d="m8 12 3-3 2 2 3-3"/>',
+};
+---
+<div class="how-track" id="howTrack"><i class="how-start" id="howStart"></i><section class="intro" id="intro" aria-labelledby="in-h">
+ <svg class="fx" id="fx" viewBox="0 0 393 659" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="fxDial"><use href="#dialArt"/></g><path id="fxRing" fill="none" stroke="var(--ln)"/><circle id="fxDot" r="4" fill="var(--acc)"/></svg>
+ <svg class="road" viewBox="0 0 353 12" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="6" x2="353" y2="6" id="lane" stroke="var(--ln)" stroke-opacity=".35" stroke-width="2" stroke-dasharray="22 16"/><circle id="rider" cx="0" cy="6" r="4" fill="var(--acc)"/></svg>
+ <div class="in-head"><span class="ride">{how.eyebrow}</span><h2 id="in-h">{how.title}</h2></div>
+ <p class="stmt">{how.statement}</p>
+ <div class="cluster" role="group" aria-label="Jump to a point">{how.rules.map((r, i) => (
+  <button type="button" class="tt" data-i={i} aria-label={r.tab}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS[r.icon]} /></button>
+ ))}</div>
+ <ol class="rules">{how.rules.map((r, i) => (
+  <li data-i={i}><h3>{r.h}</h3><p>{r.p}</p><span class="from">{r.from}</span></li>
+ ))}</ol>
+ <p class="step" id="step" aria-hidden="true"></p>
+</section></div>

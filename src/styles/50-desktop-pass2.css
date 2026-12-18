@@ -1,0 +1,91 @@
+/* Desktop pass 2: alignment, hover micro-interactions, hero balance
+   Ported from the approved prototype (handoff/design/site.html). Files load in numeric order: later files override earlier ones. */
+/* ===== Desktop pass 2 (Dec 18): alignment, balance, hover micro-interactions ===== */
+@media (min-width:1024px){
+ /* corners line up with the content column */
+ header{padding:28px var(--gx) 20px;background:linear-gradient(var(--bg) 72%,color-mix(in srgb,var(--bg) 0%,transparent))}
+ .sound{right:var(--gx)}
+ .cue{left:var(--gx)}
+ /* How I work fills its screen: big statement left, rule right, lamp tabs pinned to the bottom of the panel */
+ .intro{grid-template-rows:auto auto auto 1fr auto;grid-template-areas:"road road" "head head" "stmt rules" "stmt ." "stmt cluster";padding-bottom:112px!important}
+ .stmt{font:400 clamp(24px,2.1vw,30px)/1.38 Geist,sans-serif;letter-spacing:-.012em;max-width:19em}
+ .rules h3{font:500 clamp(24px,2vw,28px)/1.25 Geist,sans-serif;letter-spacing:-.015em}
+ .rules p{font:var(--f-lead);color:var(--mute)}
+ .cluster{align-self:end;margin-top:0}
+ .trips-track{margin-top:0}
+ /* AI Playground is a plain row on desktop: no pinned stack */
+ .gg-track{height:auto}
+ .garage{position:relative;height:auto;overflow:visible;padding-bottom:var(--sec-flow-b)!important}
+ .bays{height:auto!important}
+ /* About: drum sits at the top of its column so both columns start together */
+ .ms2 .drum{align-self:start}
+}
+@media (min-width:1024px) and (hover:hover) and (pointer:fine){
+ /* header: icons lift a touch, resume arrow drops like a download */
+ .ib{transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s,border-color .2s}
+ .ib:hover{transform:translateY(-1px)}
+ #resume svg path:last-child{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+ #resume:hover svg path:last-child{transform:translateY(2px)}
+ #menuBtn:hover .i-open path{stroke-dasharray:none}
+ /* lamp tabs: icon rises, label inks in */
+ .tt svg{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+ .tt:hover svg{transform:translateY(-3px)}
+ .tt{transition:color .2s,border-color .2s}
+ .tt:not(.now):hover{border-top-color:var(--ink)}
+ /* trip list: title slides in, chevron nudges */
+ .trips .wk .wk-h h3{transition:color .2s,transform .3s cubic-bezier(.2,.8,.2,1)}
+ .trips .wk:not(.open) .wk-h:hover h3{transform:translateX(6px)}
+ .trips .wk:not(.open) .wk-h:hover .pm::before{transform:translateX(3px) rotate(45deg);border-color:var(--ink)}
+ .trips .wk .fig{transition:box-shadow .3s}
+ .trips .wk .fig:hover{box-shadow:inset 0 0 0 1px var(--bd)}
+ /* arrow links: arrow travels, underline turns accent */
+ .cta2 small,.nt-more span,.bay-more span,.again span{display:inline-block;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+ .cta2:hover small,.nt-more:not(:disabled):hover span{transform:translateX(5px)}
+ .again:hover span{transform:translateY(-3px)}
+ /* About drum rows and figure */
+ .drum li{transition:color .2s}
+ .ms2 .ms-fig{transition:box-shadow .3s}
+ .ms2 .ms-fig:hover{box-shadow:inset 0 0 0 1px var(--bd)}
+ /* garage bays: lift, surface outlines, lamp brightens */
+ .bay{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+ .bay:hover{transform:translateY(-6px)!important}
+ .bay-fig{transition:box-shadow .3s}
+ .bay:hover .bay-fig{box-shadow:inset 0 0 0 1px var(--acc)}
+ .bay:hover .bay-n{color:var(--ink)}
+ /* testimonials: the quote you point at stays, the other quietens */
+ .nt-strip:hover .nt:not(:hover){opacity:.55!important}
+ .nt{transition:opacity .3s}
+ .nt:hover .nt-av{border-color:var(--acc)}
+ /* contact rows: icon box fills, arrow lifts */
+ .ct-ic{transition:background .2s,border-color .2s}
+ .ct-list a:hover .ct-ic{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+ .ct-go{transition:transform .25s cubic-bezier(.2,.8,.2,1),color .2s}
+ .ct-list li:hover .ct-go{transform:translate(2px,-2px);color:var(--acc)}
+ /* plate: dies lift; a faint ghost of the chosen die follows the cursor over the punch strip */
+ .dies button{transition:transform .2s,color .2s,border-color .2s}
+ .dies button:hover{transform:translateY(-2px)}
+ .stz .ghost{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;pointer-events:none;opacity:0;transition:opacity .2s;color:var(--ink)}
+ .stz:hover .ghost{opacity:.28}
+ .stz .ghost svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+}
+
+/* ===== Hero + How I work balance (Dec 18, tablet + desktop) ===== */
+@media (min-width:1024px){
+ /* hero: one strong text column — larger headline, a cluster-style reading (huge value, small unit), spec strip as the base line */
+ .blk{width:min(680px,50vw);bottom:clamp(72px,12vh,128px)!important}
+ .hl{font:500 clamp(42px,3.9vw,60px)/1.04 Geist,sans-serif;letter-spacing:-.035em;margin:0 0 22px}
+ .eye{margin-bottom:20px}
+ .line{font:400 clamp(18px,1.5vw,22px)/1.35 Geist,sans-serif}
+ .big{margin:18px 0 10px;font:300 clamp(108px,10vw,160px)/.86 var(--num);letter-spacing:-.04em;display:flex;align-items:baseline;gap:.12em}
+ .big b{font-weight:500}
+ .big .u{font-size:.36em;letter-spacing:-.02em;font-weight:300;line-height:1}
+ .sub{font:var(--f-eyebrow);letter-spacing:.06em}
+ .spec{margin-top:32px;max-width:560px}
+ .spec dd{font:500 18px/1.3 Geist,sans-serif}
+ /* How I work: header up top, then the statement and the rule sit as one block in the middle of the screen; the lamps are the rule's own tabs, right under it */
+ .intro{grid-template-rows:auto auto 1fr auto auto 1fr;grid-template-areas:"road road" "head head" ". ." "stmt rules" "stmt cluster" ". .";align-items:start;padding-bottom:var(--sec-t)!important}
+ .rules{min-height:0;height:clamp(170px,22vh,210px)}
+ .cluster{align-self:start;margin-top:32px}
+ .stmt{align-self:start;padding-top:2px}
+}
+@media (min-width:1024px) and (max-width:1279px){.blk{width:min(520px,46vw)}.hl{font-size:clamp(38px,3.8vw,46px)}}

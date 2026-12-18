@@ -1,0 +1,10 @@
+---
+import StubPage from '../../components/StubPage.astro';
+import { work } from '../../content/site';
+export function getStaticPaths() {
+  return work.trips.map((t, i) => ({ params: { slug: t.slug }, props: { t, i } }));
+}
+const { t, i } = Astro.props;
+---
+<StubPage eyebrow={`Trip 0${i + 1} · Case study`} title={t.title} note="The full case study is on its way. Until then, the summary and results are on the home page.">
+</StubPage>

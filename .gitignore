@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+# Nohemi's licence says "do not redistribute": never commit its font files
+public/fonts/nohemi*

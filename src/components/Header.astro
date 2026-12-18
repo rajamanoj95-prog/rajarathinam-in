@@ -1,0 +1,23 @@
+---
+// Fixed header (theme headlight, resume shortcut, route menu), the full-screen "Route" menu and the persistent sound pill.
+import { contact } from '../content/site';
+---
+<header>
+ <span class="logo">RAJA<i></i></span>
+ <button class="ib" id="theme" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path class="hl" d="M13 6c4 0 7 2.7 7 6s-3 6-7 6c-.8 0-1.3-.6-1.3-1.4V7.4C11.7 6.6 12.2 6 13 6z"/><path class="beam" d="M3 8h6M3 12h6M3 16h6"/></svg>
+ </button>
+ <a class="ib" href="#resumeBox" id="resume" aria-label="Go to resume download">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg>
+ </a>
+ <button class="ib" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+  <svg class="i-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h11M4 17h6"/><circle cx="19" cy="17" r="1.2" fill="currentColor" stroke="none"/></svg>
+  <svg class="i-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+ </button>
+</header>
+<nav class="menu" id="menu" aria-label="Site" hidden>
+ <p class="m-lbl">Route</p>
+ <ol class="route" id="route"></ol>
+ <div class="m-foot"><span>{contact.email.display}</span><span id="mLoc"></span></div>
+</nav>
+<button class="sound" id="sound" type="button" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="sl">SOUND OFF</span></button>
