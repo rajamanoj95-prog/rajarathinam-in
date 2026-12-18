@@ -23,8 +23,7 @@ const canonical = new URL(Astro.url.pathname, meta.url).href;
 <meta name="description" content={description}>
 <link rel="canonical" href={canonical}>
 {noindex && <meta name="robots" content="noindex">}
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#060708" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
 <meta property="og:url" content={canonical}>
@@ -32,8 +31,8 @@ const canonical = new URL(Astro.url.pathname, meta.url).href;
 <link rel="preload" href={geist500} as="font" type="font/woff2" crossorigin>
 <link rel="preload" href={outfit500} as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-{/* Theme before first paint: follow the device, fall back to dark. The loader runs once per session. */}
-<script is:inline define:vars={{ boot }}>{const r=document.documentElement;r.dataset.theme=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';if(boot){try{if(!sessionStorage.getItem('rm-boot'))r.classList.add('booting')}catch(_){r.classList.add('booting')}}}</script>
+{/* Theme before first paint: always starts in light (Raja, Dec 18); the headlight switches to night. The loader runs once per session. */}
+<script is:inline define:vars={{ boot }}>{const r=document.documentElement;r.dataset.theme='light';if(boot){try{if(!sessionStorage.getItem('rm-boot'))r.classList.add('booting')}catch(_){r.classList.add('booting')}}}</script>
 <slot name="head" />
 </head>
 <body id="top">

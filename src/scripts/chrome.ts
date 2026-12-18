@@ -4,14 +4,14 @@ import { play } from './sound';
 import { stops } from '../content/site';
 
 export function initTheme() {
-  const mq = matchMedia('(prefers-color-scheme: light)'), b = $('theme');
+  const b = $('theme');
   const set = (t: string) => {
     root.dataset.theme = t;
     b.setAttribute('aria-label', t === 'dark' ? 'Headlight on. Switch to day mode' : 'Headlight off. Switch to night mode');
     b.setAttribute('aria-pressed', String(t === 'dark'));
   };
-  // follow the device, else dark (the inline head script already set it before paint)
-  set(mq.matches ? 'light' : 'dark');
+  // always start in light (Raja, Dec 18); the inline head script already set it before paint
+  set('light');
   b.addEventListener('click', () => { const n = root.dataset.theme === 'dark' ? 'light' : 'dark'; play(n === 'dark' ? 'nightOn' : 'dayOn'); set(n); });
 }
 

@@ -32,7 +32,7 @@ Horizontal overflow and clipped text checked at 320, 340, 360, 375, 414, 480, 54
 | Check | Result |
 |---|---|
 | Loader plays on first visit, hands off to the hero, not again in the same session | Pass |
-| Theme follows the device, set before first paint; headlight toggles it | Pass |
+| Theme starts in light on every visit (set before first paint); headlight toggles night | Pass |
 | Route menu opens, focus moves into it, Esc closes and returns focus, stop links jump to sections | Pass |
 | Sound pill off by default, choice remembered | Pass |
 | Resume switch and "Download resume anyway" | Pass: says "Resume · Coming soon" until `public/resume.pdf` exists |
