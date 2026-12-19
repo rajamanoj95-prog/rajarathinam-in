@@ -1,0 +1,49 @@
+---
+// The lock shown in place of a case study until the visitor has the password (middleware.ts rewrites /work/* here).
+// Two ways in: roll the 4 code drums and pull the shackle, or type the password in the field below.
+import Base from '../layouts/Base.astro';
+import '../styles/lock.css';
+const D = 4;
+const digits = Array.from({ length: 10 }, (_, i) => i);
+---
+<Base title="Locked trip · Rajarathinam" noindex>
+ <main class="lk">
+  <a class="lk-logo" href="/" aria-label="Rajarathinam, home">RAJA<i></i></a>
+  <a class="lk-back" href="/">← Back to the ride</a>
+
+  <p class="lk-eye">Trip log · Under NDA</p>
+  <h1 class="lk-h">This trip is locked.</h1>
+  <p class="lk-sub">The case studies hold client work under NDA. Roll the code on the lock and pull it open, or type the password. Need it? <a href="/#contact">Ask me</a>.</p>
+
+  <div class="lock" id="lock">
+   <button type="button" class="shackle" id="pull" aria-label="Pull the lock open with the code on the drums">
+    <svg viewBox="0 0 200 120" aria-hidden="true"><path class="sh-out" d="M44 120 V64 a56 56 0 0 1 112 0 V120"/><path class="sh-in" d="M44 120 V64 a56 56 0 0 1 112 0 V120"/></svg>
+    <span class="pull-hint" aria-hidden="true">Pull</span>
+   </button>
+   <div class="body">
+    <span class="rv a" aria-hidden="true"></span><span class="rv b" aria-hidden="true"></span>
+    <div class="drums" role="group" aria-label="Code drums">
+     {Array.from({ length: D }, (_, i) => (
+      <div class="drum" role="spinbutton" tabindex="0" aria-label={`Digit ${i + 1}`} aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" data-i={i}>
+       <span class="strip" aria-hidden="true">{[9, ...digits, 0].map((d) => <b>{d}</b>)}</span>
+      </div>
+     ))}
+    </div>
+    <div class="lcd" aria-hidden="true"><i class="lamp"></i><span id="lcd">LOCKED · ROLL THE CODE</span></div>
+   </div>
+  </div>
+
+  <form class="pw" id="pw" autocomplete="off">
+   <label for="pwIn">Or type the password</label>
+   <div class="pw-row">
+    <input id="pwIn" name="password" type="password" autocomplete="current-password" enterkeyhint="go" aria-describedby="pwMsg" required />
+    <button type="submit">Unlock</button>
+   </div>
+   <p class="pw-msg" id="pwMsg" role="status" aria-live="polite"></p>
+  </form>
+ </main>
+ <script>
+  import { initLock } from '../scripts/lock';
+  initLock();
+ </script>
+</Base>
