@@ -22,12 +22,12 @@ const sfx = {
   open: () => { blip(880, 0.06, 0.05, 'triangle'); setTimeout(() => blip(1320, 0.18, 0.04), 70); },
 };
 
-export function initLock() {
+export function initLock(onOpen: () => void) {
   const lock = document.getElementById('lock')!, lcd = document.getElementById('lcd')!;
   const pull = document.getElementById('pull') as HTMLButtonElement;
   const form = document.getElementById('pw') as HTMLFormElement, input = document.getElementById('pwIn') as HTMLInputElement;
   const msg = document.getElementById('pwMsg')!;
-  const drums = [...lock.querySelectorAll<HTMLElement>('.drum')];
+  const drums = [...lock.querySelectorAll<HTMLElement>('.cd')];
   const vals = drums.map(() => 0);
   let busy = false;
 
@@ -93,7 +93,7 @@ export function initLock() {
     } catch { /* offline */ }
     if (ok) {
       setState('open'); sfx.open(); msg.textContent = 'Unlocked. Opening the case study…';
-      setTimeout(() => { location.pathname.startsWith('/work') ? location.reload() : location.assign('/'); }, 900);
+      setTimeout(onOpen, 900);
       return;
     }
     busy = false; setState('wrong'); sfx.wrong();
@@ -106,4 +106,5 @@ export function initLock() {
   form.addEventListener('submit', (e) => { e.preventDefault(); attempt(input.value.trim(), 'field'); });
   input.addEventListener('input', () => { input.removeAttribute('aria-invalid'); if (lock.dataset.state === 'wrong') setState('idle'); });
   setState('idle');
+  return { reset() { busy = false; input.value = ''; input.removeAttribute('aria-invalid'); msg.textContent = ''; setState('idle'); } };
 }

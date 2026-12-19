@@ -1,0 +1,30 @@
+---
+// Home page: "View case study" opens the lock in a dialog (bottom sheet on phones, centred card from 600 up).
+// After unlocking, the visitor goes on to the case study; with the unlock cookie the dialog is skipped.
+import Lock from './Lock.astro';
+---
+<dialog class="lk-dlg" id="lockDlg" aria-labelledby="lkDlgH">
+ <div class="lk-sheet">
+  <div class="lk-dh">
+   <div><p class="lk-eye">Trip log · Under NDA</p><h2 id="lkDlgH">This trip is locked.</h2></div>
+   <button type="button" class="lk-x" id="lockX" aria-label="Close">×</button>
+  </div>
+  <p class="lk-sub">Client work under NDA. Roll the code and pull the lock open, or type the password. Need it? <a href="#contact" id="lockAsk">Ask me</a>.</p>
+  <Lock />
+ </div>
+</dialog>
+<style is:global>
+.lk-dlg{padding:0;border:0;background:none;max-width:480px;width:100%;margin:auto auto 0;max-height:94svh;color:var(--ink)}
+.lk-dlg::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(2px)}
+.lk-sheet{display:flex;flex-direction:column;max-height:94svh;overflow:auto;background:var(--bg);border:1px solid var(--bd);border-bottom:0;border-radius:22px 22px 0 0;padding:20px 20px max(16px,env(safe-area-inset-bottom));animation:ntUp .38s cubic-bezier(.2,.8,.2,1)}
+.lk-dh{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.lk-dh .lk-eye{margin:0 0 8px;font:var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.lk-dh h2{margin:0;font:var(--f-h3);letter-spacing:-.01em}
+.lk-x{flex:none;width:36px;height:36px;border:1px solid var(--bd);border-radius:50%;background:none;color:var(--ink);font:400 20px/1 Geist,sans-serif;cursor:pointer}
+.lk-sheet .lk-sub{margin:12px 0 0;font:var(--f-small);color:var(--mute)}
+.lk-sheet .lk-sub a{color:var(--acc);text-underline-offset:3px}
+.lk-sheet .lock{margin:24px auto 18px;width:min(250px,100%)}
+@media (max-height:700px){.lk-sheet .lock{width:240px;margin:18px auto 14px}}
+@media (min-width:600px){.lk-dlg{margin:auto;max-width:440px}.lk-sheet{border-bottom:1px solid var(--bd);border-radius:22px;padding:24px 28px 20px}.lk-sheet .lock{width:300px}}
+@media (prefers-reduced-motion: reduce){.lk-sheet{animation:none}}
+</style>

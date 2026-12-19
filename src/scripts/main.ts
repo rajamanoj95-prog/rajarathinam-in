@@ -10,6 +10,7 @@ import { initNotes, initArrivals } from './notes';
 import { initContact } from './contact';
 import { initPlate } from './plate';
 import { initCue } from './cue';
+import { initGate } from './gate';
 
 initSound();
 initTheme();
@@ -25,4 +26,5 @@ initNotes();
 initContact();
 initPlate();
 initCue();
+initGate();
 hero.start();

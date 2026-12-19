@@ -46,7 +46,11 @@ export default async function middleware(req: Request) {
       return json({ ok: false }, 401);
     }
     const t = await token(pass);
-    return json({ ok: true }, 200, { 'set-cookie': `${COOKIE}=${t}; Path=/; Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax` });
+    const res = json({ ok: true }, 200);
+    res.headers.append('set-cookie', `${COOKIE}=${t}; Path=/; Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax`);
+    // readable flag so the home page can skip the lock dialog; grants nothing by itself
+    res.headers.append('set-cookie', `rm_unlocked=1; Path=/; Max-Age=${MAX_AGE}; Secure; SameSite=Lax`);
+    return res;
   }
 
   // /work/*: let through with a valid cookie, otherwise show the lock in place

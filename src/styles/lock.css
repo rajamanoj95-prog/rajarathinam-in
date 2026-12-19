@@ -1,19 +1,7 @@
-/* Case-study lock page. Same tokens and hairline drawing style as the home page. */
-:root{--bg:#ffffff;--ink:#17181a;--mute:#5f6368;--bd:#c9ccd0;--chip:#ffffff;--surf:#f5f5f6;--acc:#0074E8;--ok:#1f9d55;--bad:#d93025;--num:Nohemi,Outfit,sans-serif;color-scheme:light}
-:root[data-theme=dark]{--bg:#060708;--ink:#eff0f1;--mute:#8d9298;--bd:#33363b;--chip:#101113;--surf:#0f1012;--acc:#FFB000;--ok:#3ccf7a;--bad:#ff5a4e;color-scheme:dark}
-html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-.lk{max-width:520px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 20px max(48px,env(safe-area-inset-bottom));display:flex;flex-direction:column}
-.lk-logo{display:flex;align-items:center;gap:10px;align-self:flex-start;height:44px;font:500 22px/1 var(--num);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
-.lk-logo i{width:28px;height:1px;background:var(--bd)}
-.lk-back{align-self:flex-start;margin:20px 0 40px;font:500 15px/1 Geist,sans-serif;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--bd);padding-bottom:6px}
-.lk-back:hover{border-color:var(--acc);color:var(--acc)}
-.lk-eye{margin:0 0 10px;font:500 12px/1.4 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.lk-h{margin:0 0 16px;font:500 28px/1.15 Geist,sans-serif;letter-spacing:-.02em}
-.lk-sub{margin:0;color:var(--mute)}
-.lk-sub a{color:var(--acc);text-underline-offset:3px}
-a:focus-visible,button:focus-visible,input:focus-visible,.drum:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-
+/* Combination lock (component): used on the lock page and in the home-page dialog. Own tokens on .lock-ui. */
+.lock-ui{--l-surf:color-mix(in srgb,var(--ink) 4%,var(--bg));--ok:#1f9d55;--bad:#d93025}
+[data-theme=dark] .lock-ui{--ok:#3ccf7a;--bad:#ff5a4e}
+.lock-ui :is(button,input,.cd):focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 /* the lock */
 .lock{position:relative;width:min(300px,100%);margin:44px auto 36px;--lift:0px}
 .shackle{display:block;position:relative;width:62%;margin:0 auto -6px;padding:0;border:0;background:none;cursor:pointer;color:var(--ink);transform:translateY(var(--lift));transition:transform .5s cubic-bezier(.3,1.6,.5,1);-webkit-tap-highlight-color:transparent}
@@ -25,17 +13,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,.drum:focus-visible{out
 .shackle:hover .pull-hint{color:var(--acc)}
 .shackle:hover{--lift:-4px}
 .shackle:active{--lift:-8px}
-.body{position:relative;z-index:1;padding:22px 18px 16px;border:1px solid var(--ink);border-radius:22px;background:var(--surf);box-shadow:0 18px 40px -28px rgba(0,0,0,.45)}
+.body{position:relative;z-index:1;padding:22px 18px 16px;border:1px solid var(--ink);border-radius:22px;background:var(--l-surf);box-shadow:0 18px 40px -28px rgba(0,0,0,.45)}
 .rv{position:absolute;top:10px;width:6px;height:6px;border-radius:50%;border:1px solid var(--bd);background:var(--chip)}
 .rv.a{left:10px}.rv.b{right:10px}
-.drums{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.drum{position:relative;height:120px;border:1px solid var(--bd);border-radius:12px;background:var(--chip);overflow:hidden;cursor:ns-resize;touch-action:none;user-select:none;-webkit-user-select:none;
+.cds{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cd{position:relative;height:120px;border:1px solid var(--bd);border-radius:12px;background:var(--chip);overflow:hidden;cursor:ns-resize;touch-action:none;user-select:none;-webkit-user-select:none;
   -webkit-mask-image:linear-gradient(rgba(0,0,0,.25),#000 33%,#000 67%,rgba(0,0,0,.25));mask-image:linear-gradient(rgba(0,0,0,.25),#000 33%,#000 67%,rgba(0,0,0,.25))}
-.drum::before,.drum::after{content:"";position:absolute;left:0;right:0;height:1px;background:color-mix(in srgb,var(--acc) 45%,transparent);z-index:1}
-.drum::before{top:40px}.drum::after{top:80px}
+.cd::before,.cd::after{content:"";position:absolute;left:0;right:0;height:1px;background:color-mix(in srgb,var(--acc) 45%,transparent);z-index:1}
+.cd::before{top:40px}.cd::after{top:80px}
 .strip{display:flex;flex-direction:column;transition:transform .22s cubic-bezier(.2,.8,.2,1)}
 .strip b{display:grid;place-items:center;height:40px;font:500 28px/1 var(--num);font-variant-numeric:tabular-nums;color:var(--ink)}
-.drum.grab .strip{transition-duration:.12s}
+.cd.grab .strip{transition-duration:.12s}
 .lcd{display:flex;align-items:center;gap:10px;margin-top:16px;height:34px;padding:0 12px;border-radius:8px;background:#0d0e10;color:#c9ccd0;font:500 11px/1 'Geist Mono',monospace;letter-spacing:.1em;white-space:nowrap;overflow:hidden}
 .lamp{flex:none;width:8px;height:8px;border-radius:50%;background:#3a3d42;transition:background .25s,box-shadow .25s}
 .lock[data-state=idle] .lamp{background:#FFB000;box-shadow:0 0 8px #FFB000}
@@ -52,13 +40,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,.drum:focus-visible{out
 @keyframes shake{20%,80%{transform:translateX(-3px)}30%,70%{transform:translateX(5px)}40%,60%{transform:translateX(-7px)}50%{transform:translateX(7px)}}
 
 /* type the password */
-.pw{display:flex;flex-direction:column;gap:10px}
-.pw label{font:500 12px/1.4 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.pw-row{display:flex;gap:10px}
-.pw input{flex:1;min-width:0;height:48px;padding:0 14px;border:1px solid var(--bd);border-radius:12px;background:var(--chip);color:var(--ink);font:400 16px/1 Geist,sans-serif}
-.pw input[aria-invalid=true]{border-color:var(--bad)}
-.pw button{flex:none;height:48px;padding:0 20px;border:0;border-radius:12px;background:var(--acc);color:var(--bg);font:500 15px/1 Geist,sans-serif;cursor:pointer}
-.pw-msg{min-height:1.5em;margin:0;font:400 14px/1.5 Geist,sans-serif;color:var(--mute)}
+.lock-ui .pw{display:flex;flex-direction:column;gap:10px}
+.lock-ui .pw label{font:500 12px/1.4 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.lock-ui .pw-row{display:flex;gap:10px}
+.lock-ui .pw input{flex:1;min-width:0;height:48px;padding:0 14px;border:1px solid var(--bd);border-radius:12px;background:var(--chip);color:var(--ink);font:400 16px/1 Geist,sans-serif}
+.lock-ui .pw input[aria-invalid=true]{border-color:var(--bad)}
+.lock-ui .pw button{flex:none;height:48px;padding:0 20px;border:0;border-radius:12px;background:var(--acc);color:var(--bg);font:500 15px/1 Geist,sans-serif;cursor:pointer}
+.lock-ui .pw-msg{min-height:1.5em;margin:0;font:400 14px/1.5 Geist,sans-serif;color:var(--mute)}
 
-@media (min-width:600px){.lk{padding-top:28px}.lk-h{font-size:36px}.lock{width:340px}}
+@media (min-width:600px){.lock{width:340px}}
 @media (prefers-reduced-motion: reduce){.shackle,.strip{transition:none}.lock.shake .body{animation:none}}
