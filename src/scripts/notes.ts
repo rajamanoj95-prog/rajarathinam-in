@@ -1,6 +1,6 @@
 // Testimonials. Phones: pinned; scrolling down slides the notes sideways, one per step, with a directional settle.
 // From 600 up the notes sit side by side (CSS overrides the transform). The full note opens in a <dialog>.
-import { $, direction, trackGeo, settleSteps } from './core';
+import { $, direction, trackGeo, settleSteps, scrollToY, isD, isP } from './core';
 import { play } from './sound';
 
 export function initNotes() {
@@ -23,6 +23,18 @@ export function initNotes() {
   addEventListener('scroll', () => { d.update(); if (!q) q = requestAnimationFrame(upd); clearTimeout(tt); tt = window.setTimeout(() => { const { top, span } = trackGeo(tr); settleSteps(top, span, N - 1, d.dir); }, 170); }, { passive: true });
   addEventListener('resize', upd);
   upd();
+
+  // Phones: the notes look like a swipe rail, so a sideways swipe also moves one note (it scrolls the page to that step).
+  const rail = $('ntRail'); let sx = 0, sy = 0;
+  rail.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  rail.addEventListener('touchend', (e) => {
+    if (isD() || isP()) return;
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+    const to = Math.min(N - 1, Math.max(0, cur + (dx < 0 ? 1 : -1)));
+    const { top, span } = trackGeo(tr);
+    setTimeout(() => scrollToY(Math.round(top + (span * to) / (N - 1))), 10);
+  }, { passive: true });
 
   document.querySelectorAll<HTMLButtonElement>('.nt-more[data-d]').forEach((b) => {
     const dlg = $(b.dataset.d!) as HTMLDialogElement;

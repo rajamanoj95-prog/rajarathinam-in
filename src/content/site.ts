@@ -49,7 +49,7 @@ export const hero = {
   cue: 'Scroll to ride',
   readings: [
     { eye: '', line: '', value: '3+', unit: 'Years', sub: 'AI B2B SaaS • Retail CPG', pos: 'top:92px',
-      spec: [{ dt: 'Designing since', dd: 'Jan 2023', small: 'Intern to Product Designer' }, { dt: 'Open to work', dd: 'Bengaluru, India', small: 'Hybrid · In-office · Remote' }] },
+      spec: [{ dt: 'Designing since', dd: 'Jan 2023', small: 'Intern to Product Designer' }, { dt: 'Open to work in', dd: 'Bengaluru, India', small: 'Hybrid · In-office · Remote' }] },
     { eye: 'Projects shipped', line: 'Turning ideas into experiences', value: '5+', unit: 'Projects', sub: 'Solving problems through design', pos: 'bottom:64px',
       spec: [{ dt: 'Shipped', dd: 'To production' }, { dt: 'Owned', dd: 'Research to handoff' }] },
     { eye: 'Design at scale', line: 'Designing for leading grocers', value: '15', unit: 'of top 30', sub: 'Enabling smarter retail experiences', pos: 'bottom:60px', center: true,
@@ -63,10 +63,10 @@ export const how = {
   eyebrow: 'Riding rules',
   title: 'How I work',
   statement:
-    'I design a retail analytics platform that grocers and CPG brands use to run assortment, promotions and stores, and I set how its AI copilots and agents behave.',
+    'I design a retail analytics platform that grocers and CPG brands use to manage, shape and optimise their categories: assortment, promotions, and stores. I also set how its AI copilots and agents behave.',
   rules: [
     { tab: 'Sole designer', icon: 'person', h: 'One designer, the whole product.',
-      p: 'I am the sole product designer on the team, working under the Design Director on AI-native enterprise software for the retail and CPG industry.',
+      p: 'Being the sole product designer on the team, I have been working under the Design Director on AI-native enterprise software for the retail and CPG industry.',
       from: 'Sole product designer' },
     { tab: 'Platform', icon: 'layers', h: 'One decision layer for retail.',
       p: 'The platform brings merchandising, store intelligence, assortment and supply chain into a single AI-driven decision layer, used by large retail organisations around the world.',
@@ -75,7 +75,7 @@ export const how = {
       p: 'Legacy modernisation, new features from client and market needs, copilot and agentic workflows, analytics dashboards and cross-organisation data sharing, all in a dense, data-heavy product.',
       from: 'Copilots · agents · dashboards' },
     { tab: 'Ownership', icon: 'route', h: 'Research to production handoff.',
-      p: 'Every project is mine end to end: research, wireframes, interaction design and high-fidelity UI, aligned with VPs, engineers and clients until it ships.',
+      p: 'Every project is mine end to end: research, wireframes, interaction design and high-fidelity UI, aligning with VPs, engineers and clients until the product is shipped.',
       from: 'End-to-end ownership' },
     { tab: 'Pitches', icon: 'screen', h: 'Design that helps win clients.',
       p: 'I design the mockups and concepts behind client pitches, product demos and industry events, so the team walks in with something people can see.',
@@ -115,7 +115,7 @@ export const about = {
   more: { label: 'More about me', href: '/about', enabled: false },
   // newest first; t = line under the drum, r = range, l = length, p = place
   stops: [
-    { year: 'Now', h: 'Open to opportunities', org: 'Bengaluru · Hybrid · In-office · Remote', r: 'Now', l: 'Open to work', p: 'Bengaluru, India',
+    { year: 'Now', h: 'Open to opportunities', org: 'Bengaluru · Hybrid · In-office · Remote', r: 'Now', l: 'Open to work in', p: 'Bengaluru, India',
       t: 'Looking for my next ride: complex products where design decides how fast people can act.' },
     { year: '2023', h: 'Product Designer', org: 'Design Tribe Studio', r: 'Aug 2023 – Now', l: '3 yrs 5 mos', p: 'Remote',
       t: 'AI-native enterprise software for retail and CPG, end to end, as the sole product designer under the Design Director.' },

@@ -8,3 +8,15 @@
 /* sound saved "on" but the browser hasn't allowed audio yet: pill asks for a tap, bars pulse softly in accent */
 .sound.pending{color:var(--ink);border-color:color-mix(in srgb,var(--acc) 55%,var(--bd))}
 .sound.pending .bars i{background:var(--acc);animation:none;height:6px;opacity:.6}
+
+/* Site-wide "Scroll to ride" pill (Raja, Dec 19): mirrors the sound pill on the left; shows on pause, never in the footer */
+.cue-g{position:fixed;z-index:6;left:max(20px,calc(50% - 220px));bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 12px;border:1px solid var(--bd);border-radius:999px;background:var(--chip);color:var(--mute);font:var(--f-label);letter-spacing:.08em;text-transform:uppercase;pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.cue-g.on{opacity:1;transform:none}
+.cue-g i{position:relative;width:1px;height:16px;background:var(--bd);overflow:hidden}
+.cue-g i::after{content:"";position:absolute;left:0;top:-8px;width:1px;height:8px;background:var(--acc);animation:cueG 1.6s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes cueG{0%{transform:translateY(0)}70%,100%{transform:translateY(24px)}}
+@media (min-width:600px) and (max-width:1023px){.cue-g{left:max(40px,calc(50% - 320px))}}
+@media (min-width:1024px){.cue-g{left:var(--gx,var(--edge));bottom:28px}}
+@media (prefers-reduced-motion: reduce){.cue-g{transition:opacity .2s;transform:none}.cue-g i::after{animation:none;top:4px}}
+.nt-rail{touch-action:pan-y}
+@media (max-width:599px) and (max-height:720px){.intro .stmt{font-size:16px}}

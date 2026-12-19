@@ -107,7 +107,7 @@ export function initTrips() {
   // bottom edge (sticky top goes negative) and the track grows by the same amount, so the scroll steps stay equal
   function fit() {
     vbx();
-    if (isD()) { tex = 0; tpan.style.minHeight = ''; tpan.style.top = ''; ttr.style.height = `calc(100svh + ${cards.length} * 60svh)`; return; }
+    if (isD()) { tex = 0; tpan.style.minHeight = ''; tpan.style.top = ''; ttr.style.height = `calc(100svh + ${cards.length} * 40svh)`; return; }
     const cs = getComputedStyle(tpan), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom), th = tpan.querySelector('.tr-head') as HTMLElement;
     let fixed = th.offsetHeight + parseFloat(getComputedStyle(th).marginBottom || '0'), mb = 0;
     cards.forEach((c) => { fixed += c.offsetHeight - (c.querySelector('.wk-body') as HTMLElement).offsetHeight + parseFloat(getComputedStyle(c).marginBottom || '0'); });
@@ -118,7 +118,7 @@ export function initTrips() {
     });
     tex = Math.max(0, Math.ceil(pad + fixed + mb + 4 - innerHeight));
     tpan.style.minHeight = (innerHeight + tex) + 'px'; tpan.style.top = (-tex) + 'px';
-    ttr.style.height = `calc(100svh + ${cards.length} * 60svh + ${tex}px)`;
+    ttr.style.height = `calc(100svh + ${cards.length} * 40svh + ${tex}px)`;
   }
   function setOpen(c: HTMLElement, open: boolean) {
     const b = c.querySelector('.wk-body') as HTMLElement;

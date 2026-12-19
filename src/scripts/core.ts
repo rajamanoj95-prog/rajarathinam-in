@@ -15,7 +15,15 @@ export const isT = () => TQ.matches;
 export const isP = () => PQ.matches;
 
 export const behavior = (): ScrollBehavior => (reduce.matches ? 'auto' : 'smooth');
-export const scrollToY = (top: number) => scrollTo({ top, behavior: behavior() });
+/** Finger on the glass (phones/tablets). Snaps wait until it lifts so they never fight a swipe or iOS momentum. */
+export const touch = { down: false };
+addEventListener('touchstart', () => { touch.down = true; }, { passive: true, capture: true });
+const lift = () => { touch.down = false; setTimeout(() => dispatchEvent(new Event('scroll')), 0); };
+addEventListener('touchend', lift, { passive: true, capture: true });
+addEventListener('touchcancel', lift, { passive: true, capture: true });
+
+/** Snap scroll used by every pinned section's settle. */
+export const scrollToY = (top: number) => { if (touch.down) return; scrollTo({ top, behavior: behavior() }); };
 
 export const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;

@@ -2,7 +2,7 @@
    Ported from the approved prototype (handoff/design/site.html). Files load in numeric order: later files override earlier ones. */
 /* Selected work: each trip is a container. Only the selected one opens to show its figure; the others show just the heading.
    Figures are live isometric models: they turn when dragged sideways, pull apart as you scroll, and run a small loop of what the product does. */
-.trips-track{position:relative;z-index:2;height:calc(100svh + 2 * 60svh);margin-top:calc(-1 * var(--gap,40px))}
+.trips-track{position:relative;z-index:2;height:calc(100svh + 2 * 40svh);margin-top:calc(-1 * var(--gap,40px))}
 .trips{position:sticky;top:0;height:100svh;max-width:480px;margin:0 auto;padding:68px 20px 16px;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
 .trips .wk-h{grid-template-columns:auto 1fr 24px;align-items:center;padding:14px 12px 14px 14px}
 .trips .wk-n{margin:0 4px 0 0}

@@ -9,6 +9,7 @@ import { initGarage } from './garage';
 import { initNotes, initArrivals } from './notes';
 import { initContact } from './contact';
 import { initPlate } from './plate';
+import { initCue } from './cue';
 
 initSound();
 initTheme();
@@ -23,4 +24,5 @@ initGarage();
 initNotes();
 initContact();
 initPlate();
+initCue();
 hero.start();

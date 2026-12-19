@@ -1,6 +1,6 @@
 // Hero: four readings on a pinned 400svh track. The hairline dial glides between per-breakpoint placements,
 // the needle reads each value on a relabelled scale, and a directional snap carries you to the next reading.
-import { $, root, ns, reduce, TQ, PQ, isD, isT, isP, S0, SW, pt, sector, ease, lerp } from './core';
+import { $, root, ns, reduce, scrollToY, TQ, PQ, isD, isT, isP, S0, SW, pt, sector, ease, lerp } from './core';
 import { play } from './sound';
 
 type Place = { x: number; y: number; r: number; s: number; f: number };
@@ -60,11 +60,14 @@ export function initHero() {
     const n = Math.round(p);
     if (n !== last && Math.abs(p - n) < 0.06) { if (last !== -1) play('reading'); last = n; }
   }
-  function tick() {
-    shown += (target - shown) * (reduce.matches ? 1 : 0.14);
+  // time-based glide (same feel at 60 Hz and 120 Hz ProMotion): the dial trails the scroll by ~0.18 s
+  let lastT = 0;
+  function tick(now: number) {
+    const dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 1 / 60; lastT = now;
+    shown += (target - shown) * (reduce.matches ? 1 : 1 - Math.exp(-dt / 0.18));
     if (Math.abs(target - shown) < 0.0004) shown = target;
     draw(shown);
-    if (shown !== target) requestAnimationFrame(tick); else running = false;
+    if (shown !== target) requestAnimationFrame(tick); else { running = false; lastT = 0; }
   }
 
   // directional snap: when scrolling stops between readings, carry on to the next one in the direction of travel
@@ -75,12 +78,12 @@ export function initHero() {
     if (fr < 0.02 || fr > 0.98) return;
     const to = dir > 0 ? Math.ceil(p) : Math.floor(p);
     snapping = true;
-    scrollTo({ top: Math.round(to * max / 3), behavior: reduce.matches ? 'auto' : 'smooth' });
+    scrollToY(Math.round(to * max / 3));
   }
   function onScroll() {
     root.classList.toggle('rolled', scrollY > 40);
     if (scrollY !== lastY) { dir = scrollY > lastY ? 1 : -1; lastY = scrollY; }
-    clearTimeout(snapT); snapT = window.setTimeout(() => { snapping = false; settle(); }, snapping ? 220 : 130);
+    clearTimeout(snapT); snapT = window.setTimeout(() => { snapping = false; settle(); }, snapping ? 240 : 180);
     // header hides while scrolling on phones (CSS ignores .hide from 1024 up), returns when scrolling stops
     if (menu.hidden) {
       if (scrollY > 4) { root.classList.add('hide'); clearTimeout(idle); idle = window.setTimeout(() => root.classList.remove('hide'), 280); }
