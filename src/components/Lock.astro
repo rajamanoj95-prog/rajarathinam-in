@@ -6,10 +6,9 @@ const digits = Array.from({ length: 10 }, (_, i) => i);
 ---
 <div class="lock-ui">
  <div class="lock" id="lock">
-  <button type="button" class="shackle" id="pull" aria-label="Pull the lock open with the code on the drums">
-   <svg viewBox="0 0 200 120" aria-hidden="true"><path class="sh-out" d="M44 120 V64 a56 56 0 0 1 112 0 V120"/><path class="sh-in" d="M44 120 V64 a56 56 0 0 1 112 0 V120"/></svg>
-   <span class="pull-hint" aria-hidden="true">Pull</span>
-  </button>
+  <div class="shackle" aria-hidden="true">
+   <svg viewBox="0 0 200 120"><path class="sh-out" d="M44 120 V64 a56 56 0 0 1 112 0 V120"/><path class="sh-in" d="M44 120 V64 a56 56 0 0 1 112 0 V120"/></svg>
+  </div>
   <div class="body">
    <span class="rv a" aria-hidden="true"></span><span class="rv b" aria-hidden="true"></span>
    <div class="cds" role="group" aria-label="Code drums">
@@ -19,7 +18,7 @@ const digits = Array.from({ length: 10 }, (_, i) => i);
      </div>
     ))}
    </div>
-   <div class="lcd" aria-hidden="true"><i class="lamp"></i><span id="lcd">LOCKED · ROLL THE CODE</span></div>
+   <div class="lcd" aria-hidden="true"><i class="lamp"></i><span id="lcd">LOCKED · ENTER CODE</span></div>
   </div>
  </div>
  <form class="pw" id="pw" autocomplete="off">

@@ -1,5 +1,5 @@
 // Combination lock for the case-study gate. Drums roll by drag, wheel, arrow keys or a tap on their top/bottom half;
-// pulling the shackle tries the drum code, the field below takes any password. Both post to /api/unlock (middleware.ts),
+// the lock opens by itself once the 4 drums show the right code; the field below opens it as soon as the code is typed. Both post to /api/unlock (middleware.ts),
 // which sets an HttpOnly cookie on success. The password itself is never in the page.
 
 const ROW = 40; // px per digit row (matches lock.css)
@@ -24,12 +24,15 @@ const sfx = {
 
 export function initLock(onOpen: () => void) {
   const lock = document.getElementById('lock')!, lcd = document.getElementById('lcd')!;
-  const pull = document.getElementById('pull') as HTMLButtonElement;
   const form = document.getElementById('pw') as HTMLFormElement, input = document.getElementById('pwIn') as HTMLInputElement;
   const msg = document.getElementById('pwMsg')!;
   const drums = [...lock.querySelectorAll<HTMLElement>('.cd')];
   const vals = drums.map(() => 0);
-  let busy = false;
+  let busy = false, tried = '';
+  const touched = new Set<number>();
+  let autoT = 0;
+  // try the drums once every drum has been set and they rest for a moment (a real lock just opens; a miss stays quiet)
+  const queue = () => { clearTimeout(autoT); autoT = window.setTimeout(() => { const c = vals.join(''); if (touched.size === drums.length && c !== tried) attempt(c, 'auto'); }, 650); };
 
   // strip is [9, 0..9, 0]: index v+1 sits in the window, the extra 9 and 0 let 9->0 and 0->9 roll on instead of rewinding
   const at = (i: number, pos: number, instant = false) => {
@@ -47,13 +50,15 @@ export function initLock(onOpen: () => void) {
     else if (by === -1 && prev === 0) { at(i, -1); setTimeout(() => at(i, vals[i], true), 230); drums[i].setAttribute('aria-valuenow', '9'); }
     else paint(i);
     sfx.detent();
+    touched.add(i);
     setState('idle');
+    queue();
   };
   drums.forEach((_, i) => paint(i, true));
 
   function setState(s: 'idle' | 'checking' | 'wrong' | 'open', text?: string) {
     lock.dataset.state = s;
-    lcd.textContent = text ?? { idle: 'LOCKED · ROLL THE CODE', checking: 'CHECKING…', wrong: 'WRONG CODE', open: 'OPEN · ENJOY THE RIDE' }[s];
+    lcd.textContent = text ?? { idle: 'LOCKED · ENTER CODE', checking: 'CHECKING…', wrong: 'WRONG CODE', open: 'OPEN · RIDE ON' }[s];
   }
 
   drums.forEach((d, i) => {
@@ -76,15 +81,16 @@ export function initLock(onOpen: () => void) {
       const k = e.key;
       if (k === 'ArrowUp') { e.preventDefault(); step(i, 1); }
       else if (k === 'ArrowDown') { e.preventDefault(); step(i, -1); }
-      else if (/^[0-9]$/.test(k)) { vals[i] = +k; paint(i); sfx.detent(); setState('idle'); drums[i + 1]?.focus(); }
+      else if (/^[0-9]$/.test(k)) { vals[i] = +k; paint(i); sfx.detent(); touched.add(i); setState('idle'); drums[i + 1]?.focus(); queue(); }
       else if (k === 'ArrowRight') drums[i + 1]?.focus();
       else if (k === 'ArrowLeft') drums[i - 1]?.focus();
-      else if (k === 'Enter') { e.preventDefault(); attempt(vals.join(''), 'drums'); }
+      else if (k === 'Enter') { e.preventDefault(); clearTimeout(autoT); attempt(vals.join(''), 'drums'); }
     });
   });
 
-  async function attempt(password: string, via: 'drums' | 'field') {
+  async function attempt(password: string, via: 'drums' | 'field' | 'auto') {
     if (busy || !password) return;
+    if (via !== 'field') tried = password;
     busy = true; setState('checking'); msg.textContent = '';
     let ok = false;
     try {
@@ -96,15 +102,20 @@ export function initLock(onOpen: () => void) {
       setTimeout(onOpen, 900);
       return;
     }
-    busy = false; setState('wrong'); sfx.wrong();
+    busy = false;
+    if (via === 'auto') { setState('idle', 'NOT YET · ROLL ON'); return; }
+    setState('wrong'); sfx.wrong();
     lock.classList.remove('shake'); void lock.offsetWidth; lock.classList.add('shake');
     msg.textContent = via === 'field' ? 'That password didn’t work. Try again.' : 'That code didn’t open it. Roll again, or type the password.';
     if (via === 'field') { input.setAttribute('aria-invalid', 'true'); input.select(); }
   }
 
-  pull.addEventListener('click', () => attempt(vals.join(''), 'drums'));
   form.addEventListener('submit', (e) => { e.preventDefault(); attempt(input.value.trim(), 'field'); });
-  input.addEventListener('input', () => { input.removeAttribute('aria-invalid'); if (lock.dataset.state === 'wrong') setState('idle'); });
+  input.addEventListener('input', () => {
+    input.removeAttribute('aria-invalid'); if (lock.dataset.state === 'wrong') setState('idle');
+    // the code is 4 digits: open as soon as the fourth one is typed
+    if (/^\d{4}$/.test(input.value.trim())) attempt(input.value.trim(), 'field');
+  });
   setState('idle');
-  return { reset() { busy = false; input.value = ''; input.removeAttribute('aria-invalid'); msg.textContent = ''; setState('idle'); } };
+  return { reset() { busy = false; tried = ''; touched.clear(); clearTimeout(autoT); input.value = ''; input.removeAttribute('aria-invalid'); msg.textContent = ''; setState('idle'); } };
 }

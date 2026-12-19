@@ -4,15 +4,10 @@
 .lock-ui :is(button,input,.cd):focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 /* the lock */
 .lock{position:relative;width:min(300px,100%);margin:44px auto 36px;--lift:0px}
-.shackle{display:block;position:relative;width:62%;margin:0 auto -6px;padding:0;border:0;background:none;cursor:pointer;color:var(--ink);transform:translateY(var(--lift));transition:transform .5s cubic-bezier(.3,1.6,.5,1);-webkit-tap-highlight-color:transparent}
+.shackle{display:block;position:relative;width:62%;margin:0 auto -6px;padding:0;border:0;background:none;color:var(--ink);transform:translateY(var(--lift));transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
 .shackle svg{display:block;width:100%;overflow:visible}
 .sh-out{fill:none;stroke:var(--ink);stroke-width:20;stroke-linecap:butt}
 .sh-in{fill:none;stroke:var(--bg);stroke-width:18;stroke-linecap:butt;transition:stroke .3s}
-.pull-hint{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font:500 11px/1 'Geist Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);transition:color .2s}
-.pull-hint::after{content:" ↑"}
-.shackle:hover .pull-hint{color:var(--acc)}
-.shackle:hover{--lift:-4px}
-.shackle:active{--lift:-8px}
 .body{position:relative;z-index:1;padding:22px 18px 16px;border:1px solid var(--ink);border-radius:22px;background:var(--l-surf);box-shadow:0 18px 40px -28px rgba(0,0,0,.45)}
 .rv{position:absolute;top:10px;width:6px;height:6px;border-radius:50%;border:1px solid var(--bd);background:var(--chip)}
 .rv.a{left:10px}.rv.b{right:10px}
@@ -24,7 +19,7 @@
 .strip{display:flex;flex-direction:column;transition:transform .22s cubic-bezier(.2,.8,.2,1)}
 .strip b{display:grid;place-items:center;height:40px;font:500 28px/1 var(--num);font-variant-numeric:tabular-nums;color:var(--ink)}
 .cd.grab .strip{transition-duration:.12s}
-.lcd{display:flex;align-items:center;gap:10px;margin-top:16px;height:34px;padding:0 12px;border-radius:8px;background:#0d0e10;color:#c9ccd0;font:500 11px/1 'Geist Mono',monospace;letter-spacing:.1em;white-space:nowrap;overflow:hidden}
+.lcd{display:flex;align-items:center;gap:10px;margin-top:16px;height:34px;padding:0 12px;border-radius:8px;background:#0d0e10;color:#c9ccd0;font:500 11px/1 'Geist Mono',monospace;letter-spacing:.07em;white-space:nowrap;overflow:hidden}
 .lamp{flex:none;width:8px;height:8px;border-radius:50%;background:#3a3d42;transition:background .25s,box-shadow .25s}
 .lock[data-state=idle] .lamp{background:#FFB000;box-shadow:0 0 8px #FFB000}
 .lock[data-state=checking] .lamp{background:#FFB000;animation:blink .5s steps(2) infinite}
@@ -34,7 +29,6 @@
 .lock[data-state=open] .lamp{background:var(--ok);box-shadow:0 0 10px var(--ok)}
 .lock[data-state=open] .lcd{color:#b9f3cf}
 .lock[data-state=open] .sh-out{stroke:var(--acc)}
-.lock[data-state=open] .pull-hint{opacity:0}
 @keyframes blink{50%{opacity:.25}}
 .lock.shake .body{animation:shake .42s cubic-bezier(.36,.07,.19,.97)}
 @keyframes shake{20%,80%{transform:translateX(-3px)}30%,70%{transform:translateX(5px)}40%,60%{transform:translateX(-7px)}50%{transform:translateX(7px)}}
