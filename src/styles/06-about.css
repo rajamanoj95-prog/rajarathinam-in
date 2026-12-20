@@ -1,0 +1,30 @@
+/* About: odometer drum
+   Ported from the approved prototype (handoff/design/site.html). Files load in numeric order: later files override earlier ones. */
+/* About: milestones on an odometer drum. Scroll rolls the drum back through time; only the row in the window is in focus */
+.ms-track{position:relative;z-index:2;height:calc(100svh + 7 * 30svh)}
+.ms2{position:sticky;top:0;height:100svh;max-width:480px;margin:0 auto;padding:68px 20px 24px;background:var(--bg);border-top:1px solid var(--bd);display:flex;flex-direction:column;overflow:hidden}
+
+.drum{position:relative;flex:1;min-height:250px;max-height:380px;perspective:700px;mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.drum::before{content:'';position:absolute;left:0;right:0;top:50%;height:56px;margin-top:-28px;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.drum ol{list-style:none;margin:0;padding:0;position:absolute;inset:0;transform-style:preserve-3d}
+.drum li{position:absolute;left:0;right:0;top:50%;height:56px;margin-top:-28px;display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;backface-visibility:hidden;will-change:transform,opacity;cursor:pointer}
+.drum li b{font:var(--f-num-l);font-variant-numeric:tabular-nums;color:var(--mute);transition:color .25s}
+.drum li h3{margin:0;font:var(--f-h4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drum li p{margin:2px 0 0;font:var(--f-caption);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drum li.c b{color:var(--acc)}
+[data-theme=dark] .drum li.c b{text-shadow:0 0 14px color-mix(in srgb,var(--acc) 50%,transparent)}
+.ms2-f{min-height:118px;padding-top:14px}
+.ms2-f p{margin:0;font:var(--f-small);color:var(--mute);transition:opacity .2s}
+.ms2-f p.sw{opacity:0}
+
+.ms2-m{margin:0 0 10px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:var(--f-label)!important;letter-spacing:.07em;text-transform:uppercase;color:var(--acc)!important}
+.ms2-m span{color:var(--mute)}
+.ms-more{display:inline-flex;gap:8px;align-items:center;margin-top:16px;height:38px;padding:0 16px;border:1px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font:var(--f-btn)}
+.ms-more:hover{background:var(--ink);color:var(--bg)}
+.ms2 .drum{flex:none;height:140px;min-height:0;max-height:none}
+.ms2-f{min-height:0;padding-top:20px}
+
+.ms-fig{margin:4px 0 24px;cursor:default;border-radius:16px}.ms-fig svg{height:clamp(150px,28svh,220px);aspect-ratio:auto;overflow:hidden}
+.trips .tr-head{margin-bottom:20px}.trips{padding-top:64px}
+@media (max-width:370px){.ms-fig{margin-bottom:14px}}
+.trips .sum{margin-bottom:12px!important}.trips .kpi{margin-top:12px!important}.trips .imp{margin:8px 0 10px!important}.trips .imp li{padding:7px 0!important}.trips .wk-in{padding-bottom:20px!important}.trips .wk{margin-bottom:8px}

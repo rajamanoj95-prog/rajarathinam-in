@@ -1,0 +1,44 @@
+---
+// Hero: one screen. Intro on top, the speedometer pod below it; the needle cycles the four readings by itself
+// (tap the dial or the reading to step). The loader's dial lands on #dial. Placements per breakpoint: scripts/hero.ts.
+import { hero } from '../content/site';
+const R = hero.readings;
+---
+<div class="track" id="track">
+ <section class="stage" aria-label="Intro">
+  <svg viewBox="0 0 393 659" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <g id="dial"><g id="dialArt">
+    <g fill="none" stroke="var(--ln)">
+     <circle r="330" stroke-opacity=".08"/>
+     <circle r="292" stroke-opacity=".45" stroke-width=".8"/>
+     <circle r="260" style="stroke-opacity:var(--lnS)" stroke-width="1"/>
+     <circle r="200" stroke-opacity=".1"/>
+     <circle r="140" stroke-opacity=".08"/>
+    </g>
+    <g id="ticks" stroke="var(--ln)" stroke-linecap="round"></g>
+    <path id="seg" fill="var(--acc)" fill-opacity=".1" stroke="var(--acc)" stroke-width="1"/>
+    <g id="needle">
+     <line x1="0" y1="-30" x2="0" y2="-222" stroke="var(--acc)" stroke-width="1.4"/>
+     <circle cy="-222" r="4" fill="var(--acc)"/>
+     <path d="M-6 -306 L6 -306 L0 -296 Z" fill="var(--acc)"/>
+    </g>
+    <circle r="7" fill="var(--bg)" stroke="var(--acc)" stroke-width="1.4"/>
+    <circle r="2.2" fill="var(--acc)"/>
+   </g></g>
+  </svg>
+  <div class="blk b0" id="b0">
+   <p class="hi">{hero.hello}</p>
+   <h1 class="hl">{hero.headline[0]}<br><em>{hero.headline[1]}</em></h1>
+   <p class="line"><b>{hero.line.years}</b> {hero.line.rest}</p>
+   <p class="now"><span class="dot" aria-hidden="true"></span>{hero.current.label} <b>{hero.current.org}</b></p>
+   <button type="button" class="pod" id="pod" aria-label={`Reading 1 of ${R.length}: ${R[0].value} ${R[0].unit}, ${R[0].sub}. Show the next reading`}>
+    <span class="pod-l" id="podL">{R[0].lcd}</span>
+    <span class="big"><b id="rv">{R[0].value}</b> <span class="u" id="ru">{R[0].unit}</span></span>
+    <span class="sub" id="rs">{R[0].sub}</span>
+    <span class="pips" aria-hidden="true">{R.map((_, i) => <i class:list={{ on: i === 0 }}></i>)}</span>
+   </button>
+  </div>
+  <script type="application/json" id="readings" set:html={JSON.stringify(R)} />
+  <div class="cue" aria-hidden="true"><span>{hero.cue}</span><i></i></div>
+ </section>
+</div>

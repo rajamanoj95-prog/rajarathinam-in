@@ -1,0 +1,38 @@
+---
+// How it's made ("Under the tank"): brushed-metal build plate. Visitors punch stamps; kept in localStorage only (scripts/plate.ts).
+import { plate as p } from '../content/site';
+// Punch dies. The last three are retired from the picker but kept so stamps saved by earlier visits still draw.
+const DIES: Record<string, string> = {
+  helm: '<path d="M4 16a8 8 0 0 1 16 0v2H4z"/><path d="M12 12h8"/>',
+  cutting: '<path d="M7 7h10l-1.6 13H8.6z"/><path d="M7.5 11h9"/><path d="M10 2.5c0 1 1 1.2 1 2.4M13.5 2.5c0 1 1 1.2 1 2.4"/>',
+  mile: '<path d="M7 20V10a5 5 0 0 1 10 0v10"/><path d="M7 11.5h10"/><path d="M4.5 20h15"/><path d="M10 15.5h4"/>',
+  plug: '<path d="M12 2v2.5"/><path d="M10 4.5h4v3h-4z"/><path d="M8.5 7.5h7l-.8 4h-5.4z"/><path d="M10.5 11.5h3v5h-3z"/><path d="M12 16.5v3h2.5"/><path d="M17 18l1.5-1M17.5 20.5l1.8.2"/>',
+  sprocket: '<circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><path d="M18.0 12.0L20.6 12.0M16.9 15.5L19.0 17.1M13.9 17.7L14.7 20.2M10.1 17.7L9.3 20.2M7.1 15.5L5.0 17.1M6.0 12.0L3.4 12.0M7.1 8.5L5.0 6.9M10.1 6.3L9.3 3.8M13.9 6.3L14.7 3.8M16.9 8.5L19.0 6.9"/>',
+  bend: '<path d="M12 2.5 21.5 12 12 21.5 2.5 12z"/><path d="M9.5 16v-4.5a2.5 2.5 0 0 1 5 0V16"/><path d="m13 14.5 1.5 1.5 1.5-1.5"/>',
+  chai: '<path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11.5h1.5a2 2 0 0 1 0 4H16"/><path d="M9 4.5c0 1 1 1 1 2.2M12.5 4.5c0 1 1 1 1 2.2"/>',
+  wheel: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 4v6M12 14v6M4 12h6M14 12h6"/>',
+  star: '<path d="m12 4 2.4 5 5.4.6-4 3.7 1.1 5.3L12 16l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z"/>',
+};
+const PICK: [string, string][] = [['helm', 'Helmet'], ['cutting', 'Cutting chai'], ['mile', 'Milestone'], ['plug', 'Spark plug'], ['sprocket', 'Sprocket'], ['bend', 'Hairpin bend']];
+---
+<footer class="plate" aria-labelledby="cl-h">
+ <div class="tr-head"><div><span class="ride">{p.eyebrow}</span><h2 id="cl-h">{p.title}</h2></div><small>{p.version}</small></div>
+ <p class="gg-sub">{p.sub}</p>
+ <div class="vin"><i></i><i></i><i></i><i></i>
+  <p class="vin-h"><span>Model · <b>{p.model}</b></span><span>No. <b>{p.number}</b></span></p>
+  <dl>{p.rows.map((r) => (
+   <div><dt>{r.dt}</dt><dd>{r.swatches
+     ? <Fragment><span class="sw"><i style="background:#F9452D"></i>Signal red</span></Fragment>
+     : r.dd}<small>{r.small}</small></dd></div>
+  ))}</dl>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">{Object.entries(DIES).map(([k, d]) => <symbol id={`die-${k}`} viewBox="0 0 24 24" set:html={d} />)}</svg>
+  <div class="stz-h"><span>Stamps · <b id="stN">0</b></span><div class="dies" role="group" aria-label="Pick a punch">{PICK.map(([k, n], i) => (
+   <button type="button" data-d={k} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`${n} punch`} title={n}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={DIES[k]} /></button>
+  ))}</div></div>
+  <div class="stz" id="stz" tabindex="0" role="button"><p>Tap to punch your mark into the plate</p></div>
+  <div class="stz-f"><span id="stMsg" aria-live="polite">Your stamps stay on this device.</span><button type="button" id="stClr">Polish off</button></div>
+ </div>
+ <div class="trip-sum"><p class="ride">{p.statsTitle}</p><dl>{p.stats.map((x) => <div><dd>{x.value}</dd><dt>{x.label}</dt></div>)}</dl></div>
+ <div class="bye"><p class="bye-h">{p.bye[0]} <em>{p.bye[1]}</em></p>
+  <div class="bye-r"><small>{p.copyright}<br>{p.domain}</small><button type="button" class="again" id="again">Ride again <span aria-hidden="true">↑</span></button></div></div>
+</footer>

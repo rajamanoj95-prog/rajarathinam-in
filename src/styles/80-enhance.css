@@ -1,0 +1,108 @@
+/* Dec 20 pass (friend's review), on top of the live Trip meter styles. Mobile first; 600 tablet portrait; 1024 desktop. */
+
+/* header: plain words next to the icons */
+#theme,#resume{display:inline-flex;align-items:center;gap:6px;width:auto;height:40px;padding:0 12px 0 9px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);font:500 14px/1 Geist,sans-serif;color:var(--ink);text-decoration:none}
+#resume::after{content:"Resume"}
+#theme svg,#resume svg{width:20px;height:20px}
+.th-l{min-width:2.6em;text-align:left}
+@media (max-width:359px){.th-l{display:none}#theme{padding:0 9px}}
+@media (min-width:1024px){#theme,#resume{height:44px;padding:0 16px 0 12px;font-size:15px}}
+
+/* hero: one screen; intro first, then the pod */
+.track{height:100svh}
+.b0{top:84px}
+.b0 .hi{margin:0 0 6px;font:500 clamp(22px,6.2vw,28px)/1.15 Geist,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.b0 .hl{margin:0 0 14px}
+.b0 .line{font:400 16px/1.5 Geist,sans-serif;color:var(--mute)}
+.b0 .line b{font-weight:500;color:var(--ink)}
+.b0 .now{display:flex;align-items:center;gap:8px;margin:8px 0 0;font:var(--f-small);color:var(--mute)}
+.b0 .now b{font-weight:500;color:var(--ink)}
+.dot{flex:none;width:8px;height:8px;border-radius:50%;background:#1fa45a;box-shadow:0 0 0 4px color-mix(in srgb,#1fa45a 18%,transparent)}
+.pod{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;margin-top:22px;padding:14px 16px 12px;min-width:min(260px,100%);border:1px solid var(--bd);border-radius:16px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pod:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.pod .pod-l{font:var(--f-label);letter-spacing:.1em;text-transform:uppercase;color:var(--acc-ink,var(--acc))}
+.pod .big{display:block;margin:8px 0 6px;font:300 clamp(44px,13vw,60px)/.95 var(--num);letter-spacing:-.025em}
+.pod .big b{font-weight:500}
+.pod .u{font-size:.5em;letter-spacing:0}
+.pod .sub{display:block}
+.pod .pod-l,.pod .big,.pod .sub{transition:opacity .18s,transform .18s cubic-bezier(.2,.8,.2,1)}
+.pod.roll .lcd,.pod.roll .big,.pod.roll .sub{opacity:0;transform:translateY(-8px)}
+.pips{display:flex;gap:6px;margin-top:12px}
+.pips i{width:16px;height:3px;border-radius:2px;background:var(--bd);transition:background .2s}
+.pips i.on{background:var(--acc)}
+@media (hover:hover){.pod:hover{border-color:var(--ink)}}
+@media (max-height:700px){.b0{top:72px}.pod{margin-top:14px;padding:10px 14px}.pod .big{font-size:42px}}
+@media (min-width:600px) and (max-width:1023px){.b0{top:120px}}
+@media (min-width:1024px){.b0 .hi{font-size:30px}.b0 .line{font-size:18px}.pod{margin-top:28px}}
+
+/* section heads: plain title first, the bike word as a small tag under it */
+.tr-head>div{display:flex;flex-direction:column-reverse}
+.tr-head h2{margin:0 0 4px!important}
+
+/* selected work: trip cards */
+.tp{position:relative;z-index:2;max-width:480px;margin:0 auto;padding:64px 20px 72px;background:var(--bg);border-top:1px solid var(--bd)}
+.tp-sub{margin:-4px 0 20px;font:var(--f-small);color:var(--mute)}
+.tp-grid{display:grid;gap:16px}
+.tc{position:relative;display:flex;flex-direction:column;border:1px solid var(--bd);border-radius:18px;overflow:hidden;background:var(--bg);transition:border-color .2s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.tc:has(.tc-a:focus-visible){outline:2px solid var(--acc);outline-offset:3px}
+.tc-m{position:relative;aspect-ratio:16/11;background:color-mix(in srgb,var(--ln) 5%,var(--bg));border-bottom:1px solid var(--bd)}
+.tc-m video{display:block;width:100%;height:100%;object-fit:cover}
+.tc-n{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:8px;height:28px;padding:0 10px;border-radius:999px;background:var(--bg);border:1px solid var(--bd);font:var(--f-label);letter-spacing:.08em;text-transform:uppercase}
+.tc-n i{width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.tc-c{display:flex;flex-direction:column;flex:1;padding:18px 18px 20px}
+.tc-tags{margin:0 0 8px;font:var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.tc h3{margin:0;font:var(--f-h3);letter-spacing:-.01em}
+.tc-a{color:inherit;text-decoration:none}
+.tc-a:focus-visible{outline:none}
+.tc-a::after{content:"";position:absolute;inset:0;z-index:1}
+.tc-s{margin:8px 0 0;font:var(--f-small);color:var(--mute)}
+.odo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 20px}
+.odo>div{display:flex;flex-direction:column-reverse;gap:8px;padding:12px;border:1px solid var(--bd);border-radius:12px}
+.odo dt{font:400 13px/1.4 Geist,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:var(--mute)}
+.odo dd{display:flex;align-items:baseline;gap:6px;margin:0}
+.odo small{font:var(--f-label);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.cells{display:inline-flex;gap:2px}
+.cell{display:inline-grid;place-items:center;min-width:22px;height:34px;padding:0 3px;overflow:hidden;border-radius:5px;background:var(--ink);color:var(--bg);font:500 22px/1 var(--num);font-variant-numeric:tabular-nums}
+.cell:not(.d){min-width:0;background:none;color:var(--ink);padding:0 1px}
+.odo.in .cell.d span{animation:odoIn .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k) * 90ms)}
+@keyframes odoIn{0%{transform:translateY(110%)}60%{transform:translateY(-12%)}100%{transform:none}}
+.tc-btn{position:relative;margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:12px;background:var(--acc-ink,var(--acc));color:#fff;font:var(--f-btn);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+[data-theme=dark] .tc-btn{color:var(--bg)}
+@media (hover:hover){.tc:hover{border-color:var(--ink);transform:translateY(-2px)}.tc:hover .tc-btn span{transform:translateX(3px)}}
+.tc-btn span{transition:transform .2s}
+.gg-box{display:flex;align-items:center;gap:14px;margin-top:16px;padding:16px;border:1px dashed var(--bd);border-radius:18px}
+.gg-box .ride{margin:0}
+.gg-box h3{margin:2px 0 0;font:var(--f-h4)}
+.gg-box p:not(.ride){margin:2px 0 0;font:var(--f-small);color:var(--mute)}
+.gg-ic svg{width:28px;height:28px;fill:none;stroke:var(--mute);stroke-width:1.5;stroke-linejoin:round}
+.gg-soon{flex:none;margin-left:auto;padding:6px 10px;border-radius:999px;border:1px solid var(--bd);font:var(--f-label);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+@media (max-width:420px){.gg-ic{display:none}}
+@media (min-width:600px){.tp{max-width:720px;padding:72px 40px 88px}.tp-grid{grid-template-columns:1fr 1fr}.tc-c{padding:20px}}
+@media (min-width:1024px){.tp{max-width:none;padding:var(--sec-t,96px) var(--gx) 96px}.tp-grid{gap:24px}.tc-c{padding:24px 26px 26px}.cell{height:40px;min-width:26px;font-size:26px}}
+
+/* about: four stops now, so a shorter drum track; How I work as a peek under it */
+.ms-track{height:calc(100svh + 3 * 30svh)}
+.peek-w{position:relative;z-index:2;max-width:480px;margin:0 auto;padding:8px 20px 24px;background:var(--bg)}
+.peek{border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.peek summary{display:flex;justify-content:space-between;align-items:center;padding:16px 0;font:var(--f-btn);cursor:pointer;list-style:none}
+.peek summary::-webkit-details-marker{display:none}
+.peek summary span{position:relative;width:12px;height:12px}
+.peek summary span::before,.peek summary span::after{content:"";position:absolute;left:0;top:5px;width:12px;height:1.6px;background:currentColor;transition:transform .2s}
+.peek summary span::after{transform:rotate(90deg)}
+.peek[open] summary span::after{transform:none}
+.peek ul{list-style:none;margin:0;padding:0 0 12px}
+.peek li{display:flex;flex-direction:column;gap:2px;padding:10px 0}
+.peek li b{font-weight:500}
+.peek li span{font:var(--f-small);color:var(--mute)}
+@media (min-width:600px){.peek-w{max-width:720px;padding:8px 40px 32px}}
+@media (min-width:1024px){.peek-w{max-width:none;padding:8px var(--gx) 40px}.peek ul{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}}
+
+/* footer plate: a trip summary with the numbers that used to fill the hero */
+.trip-sum{margin:28px 0 0}
+.trip-sum .ride{margin:0 0 14px}
+.trip-sum dl{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px;margin:0}
+.trip-sum dl div{display:flex;flex-direction:column;gap:6px}
+.trip-sum dd{margin:0;font:var(--f-num-l);color:var(--ink)}
+.trip-sum dt{font:var(--f-small);color:var(--mute)}
+@media (min-width:600px){.trip-sum dl{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion: reduce){.odo.in .cell.d span{animation:none}.pod .pod-l,.pod .big,.pod .sub{transition:none}}

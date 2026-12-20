@@ -1,0 +1,18 @@
+---
+// About ("Rear view"): pinned odometer drum, newest first. One isometric object per stop (scripts/about.ts).
+import { about } from '../content/site';
+const N = about.stops.length;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<div class="ms-track" id="about"><section class="ms2" aria-labelledby="ab-h">
+ <div class="tr-head"><div><span class="ride">{about.eyebrow}</span><h2 id="ab-h">{about.title}</h2></div><small id="msStep">01 / {pad(N)}</small></div>
+ <div class="fig ms-fig" aria-hidden="true"><svg viewBox="-20 -14 320 184"></svg></div>
+ <div class="drum" id="drum"><ol>{about.stops.map((s) => (
+  <li tabindex="0" data-t={s.t} data-r={s.r} data-s={s.s}><b>{s.year}</b><div><h3>{s.h}</h3><p>{s.org}</p></div></li>
+ ))}</ol></div>
+ <div class="ms2-f"><p class="ms2-m" id="msM"></p><p id="msT" aria-live="polite">{about.stops[0].t}</p><a class="ms-more" href={about.more.href} hidden={!about.more.enabled}>{about.more.label} <span aria-hidden="true">→</span></a></div>
+</section></div>
+<div class="peek-w"><details class="peek">
+ <summary>{about.peek.label}<span aria-hidden="true"></span></summary>
+ <ul>{about.peek.items.map(([h, p]) => <li><b>{h}</b><span>{p}</span></li>)}</ul>
+</details></div>

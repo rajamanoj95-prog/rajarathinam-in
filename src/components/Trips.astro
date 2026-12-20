@@ -1,0 +1,41 @@
+---
+// Selected work ("Trips"), right after the hero. Two trip cards side by side from 700 up: a short muted loop (poster first,
+// plays only on screen), the two impact numbers on odometer drums, and one action, "View case study". The whole card
+// opens it; the lock dialog (scripts/gate.ts) intercepts /work/* links. The AI Playground sits under it as a small box.
+import { work, playground } from '../content/site';
+const N = work.trips.length;
+const pad = (n: number) => String(n).padStart(2, '0');
+// each character of a reading becomes one drum cell; digits roll in from below when the card comes on screen
+const cells = (v: string) => [...v].map((ch) => ({ ch, d: /\d/.test(ch) }));
+---
+<section class="tp" id="work" aria-labelledby="tr-h">
+ <div class="tr-head"><div><span class="ride">{work.eyebrow}</span><h2 id="tr-h">{work.title}</h2></div><small>{pad(N)} trips · Under NDA</small></div>
+ <p class="tp-sub">Client names, data and screens are white-labelled.</p>
+ <div class="tp-grid">
+  {work.trips.map((t, i) => (
+  <article class="tc">
+   <div class="tc-m">
+    <video class="loop" muted loop playsinline preload="none" poster={t.media.poster} aria-label={t.media.alt}>
+     <source src={t.media.mp4} type="video/mp4" />
+     <source src={t.media.webm} type="video/webm" />
+    </video>
+    <span class="tc-n"><i></i>Trip {pad(i + 1)}</span>
+   </div>
+   <div class="tc-c">
+    <p class="tc-tags">{t.tags.join(' · ')}</p>
+    <h3><a class="tc-a" href={`/work/${t.slug}`}>{t.short}</a></h3>
+    <p class="tc-s">{t.summary}</p>
+    <dl class="odo">{t.odo.map((o) => (
+     <div><dt>{o.label}</dt><dd><span class="cells" aria-label={o.value}>{cells(o.value).map((c, k) => <span class:list={['cell', { d: c.d }]} style={`--k:${k}`} aria-hidden="true"><span>{c.ch}</span></span>)}</span><small>{o.unit}</small></dd></div>
+    ))}</dl>
+    <span class="tc-btn" aria-hidden="true">{work.cta} <span>→</span></span>
+   </div>
+  </article>
+  ))}
+ </div>
+ <div class="gg-box">
+  <span class="gg-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20V10l9-6 9 6v10"/><path d="M7 20v-7h10v7M7 16h10"/></svg></span>
+  <div><p class="ride">{playground.eyebrow}</p><h3>{playground.title}</h3><p>{playground.sub}</p></div>
+  <span class="gg-soon">{playground.soon}</span>
+ </div>
+</section>

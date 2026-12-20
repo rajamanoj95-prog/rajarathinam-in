@@ -5,7 +5,7 @@
 export const meta = {
   title: 'Rajarathinam - Product Designer',
   description:
-    'Rajarathinam M (Raja), product designer. 3+ years making complex, data-heavy software feel simple, across AI, B2B SaaS and retail & CPG.',
+    'Rajarathinam M (Raja), product designer. 3+ years making complex products feel simple, across AI, B2B SaaS and retail & CPG.',
   url: 'https://rajarathinam.in',
   name: 'Rajarathinam M',
 };
@@ -23,64 +23,137 @@ export const resume = {
   meta: ['PDF · 1 page', '0.7 MB'],
 };
 
-// Home page, restructured from the Dec 20 review: intro, work, testimonials, about (+ contact), footer.
-// Order and wording are plain on purpose: the bike lives in the visuals, not in the labels.
-
-// Header + menu: label and the element id it scrolls to
-export const nav: [string, string][] = [
-  ['Work', 'work'],
+// Menu "Route": label + element id it scrolls to
+export const stops: [string, string][] = [
+  ['Start', 'top'],
+  ['Selected work', 'work'],
   ['Testimonials', 'notes'],
   ['About', 'about'],
   ['Contact', 'contact'],
 ];
 
-export const hero = {
-  hello: "Hi, I'm Raja.",
-  // second part is in accent
-  role: ['A product designer who makes', 'complex, data-heavy software feel simple.'],
-  // {years} renders bold; domains in the same line (friend's review: who + what + where, in one go)
-  line: { years: '3+ years', rest: 'designing for AI, B2B SaaS and retail & CPG.' },
-  current: { label: 'Currently at', org: 'Design Tribe Studio' },
-  // drop a square photo in public/ (e.g. /raja.jpg) and set it here; until then the monogram shows
-  photo: '',
-  initials: 'RM',
-  cta: 'See my work',
+type Spec = { dt: string; dd: string; small?: string };
+export type Reading = {
+  eye: string; line: string; value: string; unit: string; sub: string; spec: Spec[];
+  // mobile placement of the text block inside the 100svh stage
+  pos: string; center?: boolean;
 };
 
-export type Media = { poster: string; mp4?: string; webm?: string; alt: string };
+export const hero = {
+  hello: "Hi, I'm Raja",
+  headline: ['I make complex products', 'feel simple.'], // second part is in accent
+  // who + what + domains in one line (friend's review, Dec 20); no start date, no location
+  line: { years: '3+ years', rest: 'designing for AI, B2B SaaS and retail & CPG' },
+  current: { label: 'Currently at', org: 'Design Tribe Studio' },
+  cue: 'Scroll to ride',
+  podHint: 'Tap the dial for the next reading',
+  // the pod cycles these on one screen; f = where the needle sits on the scale
+  readings: [
+    { lcd: 'Experience', value: '3+', unit: 'Years', sub: 'Designing products', f: 3 / 6 },
+    { lcd: 'Projects shipped', value: '5+', unit: 'Projects', sub: 'Shipped to production', f: 5 / 8 },
+    { lcd: 'Design at scale', value: '15', unit: 'of top 30', sub: 'Global grocers use my work', f: 15 / 30 },
+    { lcd: 'Real-world reach', value: '140K', unit: 'Stores', sub: 'Retail stores worldwide', f: 140 / 160 },
+  ],
+};
+
+export const how = {
+  eyebrow: 'Riding rules',
+  title: 'How I work',
+  statement:
+    'I design a retail analytics platform that grocers and CPG brands use to manage, shape and optimise their categories: assortment, promotions, and stores. I also set how its AI copilots and agents behave.',
+  rules: [
+    { tab: 'Sole designer', icon: 'person', h: 'One designer, the whole product.',
+      p: 'Being the sole product designer on the team, I have been working under the Design Director on AI-native enterprise software for the retail and CPG industry.',
+      from: 'Sole product designer' },
+    { tab: 'Platform', icon: 'layers', h: 'One decision layer for retail.',
+      p: 'The platform brings merchandising, store intelligence, assortment and supply chain into a single AI-driven decision layer, used by large retail organisations around the world.',
+      from: 'AI-native platform' },
+    { tab: 'Scope', icon: 'spark', h: 'Old modules, new features, AI agents.',
+      p: 'Legacy modernisation, new features from client and market needs, copilot and agentic workflows, analytics dashboards and cross-organisation data sharing, all in a dense, data-heavy product.',
+      from: 'Copilots · agents · dashboards' },
+    { tab: 'Ownership', icon: 'route', h: 'Research to production handoff.',
+      p: 'Every project is mine end to end: research, wireframes, interaction design and high-fidelity UI, aligning with VPs, engineers and clients until the product is shipped.',
+      from: 'End-to-end ownership' },
+    { tab: 'Pitches', icon: 'screen', h: 'Design that helps win clients.',
+      p: 'I design the mockups and concepts behind client pitches, product demos and industry events, so the team walks in with something people can see.',
+      from: 'Pitches · demos · events' },
+  ],
+};
+
 export type Trip = {
-  slug: string; title: string; long: string; tags: string[]; summary: string;
-  metrics: { value: string; label: string }[]; media: Media;
+  slug: string; fig: 'share' | 'agent'; title: string; short: string; tags: string[]; summary: string;
+  odo: { value: string; unit: string; label: string }[]; media: { poster: string; mp4: string; webm: string; alt: string };
+  kpi: { value: string; label: string };
+  impact: [string, string][]; // [label, value]; the 3rd row shows on desktop and on the case page
 };
 
 export const work = {
+  eyebrow: 'Trips',
   title: 'Selected work',
-  sub: 'Client work under NDA. Names, data and screens are white-labelled.',
   cta: 'View case study',
   trips: [
-    { slug: 'agentic-workflows',
-      title: 'Agentic workflows for retail analytics',
-      long: 'Agentic Workflows: Designing AI-Powered Analytical Automation for a Connected Retail Platform',
-      tags: ['AI agents', 'Analytics', 'B2B SaaS'],
-      summary: 'Category teams spent hours each week analysing data by hand. I designed a framework where scheduled AI agents run the analysis, surface opportunities and suggest next actions.',
-      metrics: [{ value: '5.5 hrs', label: 'manual analysis saved per category, every week' }, { value: '15+', label: 'opportunities surfaced per run, up from 1–2' }],
-      media: { poster: '/media/agentic-poster.jpg', mp4: '/media/agentic.mp4', webm: '/media/agentic.webm', alt: 'White-labelled screens: an AI agent setup form and the weekly report it produces' } },
-    { slug: 'secure-sharing',
-      title: 'Secure sharing between retailers and brands',
-      long: 'Building Secure Cross-Organisation Collaboration into a Retail-CPG Analytics Platform',
-      tags: ['Data sharing', 'Access control', 'B2B SaaS'],
+    { slug: 'secure-sharing', fig: 'share',
+      short: 'Secure sharing between retailers and brands', tags: ['Data sharing', 'Access control'],
+      odo: [{ value: '<2', unit: 'min', label: 'to share a board, down from 30–45 min' }, { value: '0', unit: 'leaks', label: 'restricted data shown to unlicensed partners' }],
+      media: { poster: '/media/sharing-poster.jpg', mp4: '/media/sharing.mp4', webm: '/media/sharing.webm', alt: 'Illustration: a source board passes through an access filter, so the partner only sees licensed data' },
+      title: 'Building Secure Cross-Organisation Collaboration into a Retail-CPG Analytics Platform',
       summary: "Retailers needed to share live boards with brand partners without exposing data those partners hadn't licensed. I designed the sharing, access and partner-view flows end to end.",
-      metrics: [{ value: '<2 min', label: 'to share a board, down from 30–45 min' }, { value: '0', label: 'restricted data shown to unlicensed partners' }],
-      media: { poster: '/media/sharing-poster.jpg', mp4: '/media/sharing.mp4', webm: '/media/sharing.webm', alt: 'Illustration: a source board passes through an access filter, so the partner only sees licensed data' } },
+      kpi: { value: '40% → <2%', label: 'of shared boards broke on opening. Target: under 2%.' },
+      impact: [['Time to share a board', '30–45 → <2 min'], ['Picking recipients', '700+ users → 1 group'], ['Restricted data shown to unlicensed partners', '0']] },
+    { slug: 'agentic-workflows', fig: 'agent',
+      short: 'Agentic workflows for retail analytics', tags: ['AI agents', 'Analytics'],
+      odo: [{ value: '5.5', unit: 'hrs', label: 'manual analysis saved per category, every week' }, { value: '15+', unit: 'per run', label: 'opportunities surfaced, up from 1–2' }],
+      media: { poster: '/media/agentic-poster.jpg', mp4: '/media/agentic.mp4', webm: '/media/agentic.webm', alt: 'White-labelled screens: an AI agent setup form and the weekly report it produces' },
+      title: 'Agentic Workflows: Designing AI-Powered Analytical Automation for a Connected Retail Platform',
+      summary: 'Category teams spent hours each week analysing data by hand. I designed a framework where scheduled AI agents run the analysis, surface opportunities and suggest next actions.',
+      // OPEN ITEM: Raja to supply the real "after" value for this trip
+      kpi: { value: '−5.5 hrs', label: 'of manual analysis saved per category, every week. AI agents now run it.' },
+      impact: [['Opportunities surfaced per run', '1–2 → 15+'], ['Agent types on one framework', '4 → 8+'], ['Redesigns to add a new agent', '0']] },
   ] as Trip[],
 };
 
-// Secondary, under Selected work (friend's review). Not a link until there are explorations to show.
+export const about = {
+  eyebrow: 'Rear view',
+  title: 'About',
+  // the old How I work section, folded into a short peek (friend's review: interviews cover the rest)
+  peek: {
+    label: 'A quick look at how I work',
+    items: [
+      ['One designer, the whole product', 'Research, flows, UI and handoff for a dense, data-heavy platform.'],
+      ['AI people can act on', 'I set how its copilots and agents behave, not just how they look.'],
+      ['Old and new, side by side', 'Legacy modernisation, new features and agentic workflows in one product.'],
+      ['Design that helps win clients', 'Mockups and concepts behind pitches, demos and industry events.'],
+    ] as [string, string][],
+  },
+  // Off until the About detail page exists (Raja, Dec 18)
+  more: { label: 'More about me', href: '/about', enabled: false },
+  // newest first; t = line under the drum, r = range, l = length, p = place
+  // s = which isometric scene (scripts/about.ts); no dates, internships or location (friend's review, Dec 20)
+  stops: [
+    { year: 'Now', s: 1, h: 'Product Designer', org: 'Design Tribe Studio', r: 'Now',
+      t: 'AI-native enterprise software for retail and CPG, end to end, as the sole product designer under the Design Director.' },
+    { year: '2021', s: 5, h: 'M.Des, Experience Design', org: 'NIFT Delhi', r: 'Design school',
+      t: 'Switched lanes from engineering into design research and user experience design.' },
+    { year: '2017', s: 6, h: 'Process & Product Engineer', org: 'Manufacturing', r: 'Before design',
+      t: 'Two and a half years on a factory floor: production layouts and process improvement.' },
+    { year: '2013', s: 7, h: 'B.E., Production Engineering', org: 'GCT, Coimbatore', r: 'Where it started',
+      t: 'Where the ride started: how things get made, measured and improved.' },
+  ],
+};
+
+// OPEN ITEM: all three bays are placeholders until Raja has AI projects to show
 export const playground = {
+  eyebrow: 'Garage',
   title: 'AI Playground',
-  text: 'Side projects and experiments with AI, built after hours.',
-  href: '',
+  sub: 'Side projects and experiments with AI, built after hours.',
   soon: 'Opening soon',
+  // Off until there are explorations to show (Raja, Dec 18)
+  more: { label: 'See all explorations', href: '/playground', enabled: false },
+  bays: [
+    { title: 'Exploration title', text: 'One line on what you built with AI, and what it taught you about designing for it.', meta: 'Tool · 2026', href: '' },
+    { title: 'Exploration title', text: 'One line on the problem you poked at, and the prototype that came out of it.', meta: 'Tool · 2026', href: '' },
+    { title: 'Exploration title', text: 'One line on an experiment, a pattern or a small AI tool you made for yourself.', meta: 'Tool · 2026', href: '' },
+  ],
 };
 
 // OPEN ITEM: Raja to confirm the note edit ("Rajar" -> "Raja", client name replaced with "a client engagement")
@@ -104,42 +177,36 @@ export const testimonials = {
   ] as { kind: string; quote: string; name: string; role: string; context?: string; source?: string; full?: string[]; placeholder?: boolean }[],
 };
 
-export const about = {
-  title: 'About',
-  bio: [
-    'I started on a factory floor as a production engineer, improving how things get made. That pulled me into design: I switched lanes with an M.Des in Experience Design from NIFT Delhi.',
-    "Today I'm the sole product designer on an AI-native analytics platform used by large retailers and consumer brands. I own projects end to end, from research and wireframes to high-fidelity UI and handoff, working with VPs, engineers and clients until it ships.",
-  ],
-  path: [
-    { h: 'Product Designer', org: 'Design Tribe Studio', now: true },
-    { h: 'M.Des, Experience Design', org: 'NIFT Delhi' },
-    { h: 'Process & Product Engineer', org: 'Manufacturing' },
-    { h: 'B.E., Production Engineering', org: 'GCT Coimbatore' },
-  ],
-  // the old "How I work" section, folded into a short peek (friend's review: interviews cover the rest)
-  peek: {
-    label: 'A quick look at how I work',
-    items: [
-      ['One designer, the whole product', 'Research, flows, UI and handoff for a dense, data-heavy platform.'],
-      ['AI that people can act on', 'I set how its copilots and agents behave, not just how they look.'],
-      ['Old and new, side by side', 'Legacy modernisation, new features and agentic workflows in one product.'],
-      ['Design that helps win clients', 'Mockups and concepts behind pitches, demos and industry events.'],
-    ] as [string, string][],
-  },
-  contactTitle: "Let's talk",
-  contactSub: 'Hiring, collaborating or just curious about a project? Write or call.',
+export const contactSection = {
+  eyebrow: 'Chai stop',
+  title: 'Contact',
+  sub: "Open to product design roles. Let's talk over chai.",
+  how: '<b>Turn the key to get my resume:</b> push the switch to START, or tap it.',
+  skip: 'Download resume',
 };
 
-export const footer = {
-  statsTitle: 'By the numbers',
+export const plate = {
+  eyebrow: 'Under the tank',
+  title: "How it's made",
+  version: 'v0.1 · 2026',
+  sub: "Every machine carries a plate saying how it was built. This is this site's. Leave your mark on it before you ride off.",
+  model: 'Trip meter',
+  number: 'RM-01',
+  rows: [
+    { dt: 'Frame', dd: 'Astro', small: 'Built with Claude Code, mobile first' },
+    { dt: 'Type', dd: 'Nohemi, Geist, Geist Mono', small: 'Numbers, words, labels' },
+    { dt: 'Paint', swatches: true, small: '#F9452D, day and night' },
+    { dt: 'Sound', dd: 'Web Audio, off by default', small: 'Ticks, detents and a single-cylinder thump' },
+    { dt: 'Designed', dd: 'Figma', small: 'Between night rides' },
+  ] as { dt: string; dd?: string; small: string; swatches?: boolean }[],
+  statsTitle: 'Trip summary',
   stats: [
     { value: '3+', label: 'years designing products' },
-    { value: '5+', label: 'projects shipped to production' },
-    { value: '15', label: 'of the top 30 global grocers use what I design' },
-    { value: '140K+', label: 'stores reached worldwide' },
+    { value: '5+', label: 'projects shipped' },
+    { value: '15', label: 'of the top 30 global grocers' },
+    { value: '140K', label: 'stores reached' },
   ],
-  made: 'Designed in Figma, built with Astro and Claude Code. Type: Geist and Outfit.',
-  bye: 'Thanks for stopping by.',
-  top: 'Back to top',
+  bye: ['Thanks for riding', 'along.'],
   copyright: '© 2026 Rajarathinam M',
+  domain: 'rajarathinam.in',
 };
