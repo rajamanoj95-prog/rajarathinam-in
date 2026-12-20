@@ -3,8 +3,8 @@
 /* Type scale (mobile): one token per role. Body never below 16, labels never below 11; --f-micro (10) only for hints drawn inside figures */
 :root{--f-num-xl:500 68px/.92 var(--num);--f-num-l:500 30px/1 var(--num);--f-num-s:500 22px/1 var(--num);--f-h1:500 min(30px,7.6vw)/1.12 Geist,sans-serif;--f-h2:500 28px/1.15 Geist,sans-serif;--f-h3:500 20px/1.3 Geist,sans-serif;--f-h4:500 16px/1.35 Geist,sans-serif;--f-lead:400 clamp(16px,4.6vw,18px)/1.5 Geist,sans-serif;--f-body:400 16px/1.55 Geist,sans-serif;--f-small:400 14px/1.5 Geist,sans-serif;--f-caption:400 13px/1.45 Geist,sans-serif;--f-btn:500 15px/1 Geist,sans-serif;--f-eyebrow:500 12px/1.4 'Geist Mono',monospace;--f-label:500 11px/1.4 'Geist Mono',monospace;--f-data:500 14px/1.3 'Geist Mono',monospace;--f-micro:500 10px/1.3 'Geist Mono',monospace}
 
-:root{--bg:#ffffff;--ink:#17181a;--mute:#6b6f74;--ln:#17181a;--lnS:.85;--chip:#ffffff;--bd:#c9ccd0;--acc:#0074E8;--num:Nohemi,Outfit,sans-serif;color-scheme:light}
-:root[data-theme=dark]{--bg:#060708;--ink:#eff0f1;--mute:#8d9298;--ln:#eff0f1;--lnS:.7;--chip:#101113;--bd:#33363b;--acc:#FFB000;color-scheme:dark}
+:root{--bg:#ffffff;--ink:#17181a;--mute:#6b6f74;--ln:#17181a;--lnS:.85;--chip:#ffffff;--bd:#c9ccd0;--acc:#F9452D;--acc-ink:#D9341D;--num:Nohemi,Outfit,sans-serif;color-scheme:light}
+:root[data-theme=dark]{--bg:#060708;--ink:#eff0f1;--mute:#8d9298;--ln:#eff0f1;--lnS:.7;--chip:#101113;--bd:#33363b;--acc:#F9452D;--acc-ink:#F9452D;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
 body{overflow-anchor:none;margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;transition:background .35s,color .35s}

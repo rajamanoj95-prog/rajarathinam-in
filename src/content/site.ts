@@ -187,7 +187,7 @@ export const plate = {
   rows: [
     { dt: 'Frame', dd: 'Astro', small: 'Built with Claude Code, mobile first' },
     { dt: 'Type', dd: 'Nohemi, Geist, Geist Mono', small: 'Numbers, words, labels' },
-    { dt: 'Paint', swatches: true, small: '#0074E8 by day, #FFB000 by night' },
+    { dt: 'Paint', swatches: true, small: '#F9452D, day and night' },
     { dt: 'Sound', dd: 'Web Audio, off by default', small: 'Ticks, detents and a single-cylinder thump' },
     { dt: 'Designed', dd: 'Figma', small: 'In Bengaluru, between night rides' },
   ] as { dt: string; dd?: string; small: string; swatches?: boolean }[],

@@ -39,7 +39,7 @@
 .lock-ui .pw-row{display:flex;gap:10px}
 .lock-ui .pw input{flex:1;min-width:0;height:48px;padding:0 14px;border:1px solid var(--bd);border-radius:12px;background:var(--chip);color:var(--ink);font:400 16px/1 Geist,sans-serif}
 .lock-ui .pw input[aria-invalid=true]{border-color:var(--bad)}
-.lock-ui .pw button{flex:none;height:48px;padding:0 20px;border:0;border-radius:12px;background:var(--acc);color:var(--bg);font:500 15px/1 Geist,sans-serif;cursor:pointer}
+.lock-ui .pw button{flex:none;height:48px;padding:0 20px;border:0;border-radius:12px;background:var(--acc-ink,var(--acc));color:var(--bg);font:500 15px/1 Geist,sans-serif;cursor:pointer}
 .lock-ui .pw-msg{min-height:1.5em;margin:0;font:400 14px/1.5 Geist,sans-serif;color:var(--mute)}
 
 @media (min-width:600px){.lock{width:340px}}

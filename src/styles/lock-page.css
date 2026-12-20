@@ -1,6 +1,6 @@
 /* Stand-alone lock page (direct visits to /work/* without the cookie). Tokens match the home page. */
-:root{--bg:#ffffff;--ink:#17181a;--mute:#5f6368;--bd:#c9ccd0;--chip:#ffffff;--acc:#0074E8;--num:Nohemi,Outfit,sans-serif;color-scheme:light}
-:root[data-theme=dark]{--bg:#060708;--ink:#eff0f1;--mute:#8d9298;--bd:#33363b;--chip:#101113;--acc:#FFB000;color-scheme:dark}
+:root{--bg:#ffffff;--ink:#17181a;--mute:#5f6368;--bd:#c9ccd0;--chip:#ffffff;--acc:#D9341D;--num:Nohemi,Outfit,sans-serif;color-scheme:light}
+:root[data-theme=dark]{--bg:#060708;--ink:#eff0f1;--mute:#8d9298;--bd:#33363b;--chip:#101113;--acc:#F9452D;color-scheme:dark}
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .lk{max-width:520px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 20px max(48px,env(safe-area-inset-bottom));display:flex;flex-direction:column}
