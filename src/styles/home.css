@@ -1,8 +1,8 @@
 /* Home page, restructured Dec 20. Mobile first: phones are the base, 600 (tablet), 900 (two columns), 1200 (wide).
    Tokens are unchanged from the live site: one accent (blue by day, amber by night), Geist for words, Outfit (Nohemi stand-in) for numbers. */
 :root{--f-num-xl:500 clamp(44px,11vw,64px)/.95 var(--num);--f-num-l:500 34px/1 var(--num);--f-h1:500 clamp(40px,11vw,64px)/1.02 Geist,sans-serif;--f-h2:500 clamp(28px,7vw,40px)/1.1 Geist,sans-serif;--f-h3:500 20px/1.3 Geist,sans-serif;--f-lead:400 clamp(19px,5.2vw,24px)/1.4 Geist,sans-serif;--f-body:400 16px/1.6 Geist,sans-serif;--f-small:400 14px/1.5 Geist,sans-serif;--f-btn:500 15px/1 Geist,sans-serif;--f-label:500 12px/1.4 'Geist Mono',monospace}
-:root{--bg:#ffffff;--ink:#17181a;--mute:#5f6368;--ln:#17181a;--lnS:.85;--chip:#f4f5f6;--card:#ffffff;--bd:#d9dcdf;--acc:#0074E8;--on-acc:#ffffff;--num:Nohemi,Outfit,sans-serif;--pad:20px;--max:1160px;--hd:64px;color-scheme:light}
-:root[data-theme=dark]{--bg:#060708;--ink:#eff0f1;--mute:#9a9fa5;--ln:#eff0f1;--lnS:.7;--chip:#121416;--card:#0c0d0f;--bd:#2c2f34;--acc:#FFB000;--on-acc:#060708;color-scheme:dark}
+:root{--bg:#ffffff;--ink:#17181a;--mute:#5f6368;--ln:#17181a;--lnS:.85;--chip:#f4f5f6;--card:#ffffff;--bd:#d9dcdf;--acc:#F9452D;--acc-ink:#D9341D;--on-acc:#ffffff;--num:Nohemi,Outfit,sans-serif;--pad:20px;--max:1160px;--hd:64px;color-scheme:light}
+:root[data-theme=dark]{--bg:#060708;--ink:#eff0f1;--mute:#9a9fa5;--ln:#eff0f1;--lnS:.7;--chip:#121416;--card:#0c0d0f;--bd:#2c2f34;--acc:#F9452D;--acc-ink:#F9452D;--on-acc:#060708;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:var(--f-body);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
@@ -11,6 +11,8 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
 :root.menu-open,:root.menu-open body{overflow:hidden}
 
+/* Accent #F9452D (Raja, Dec 20) by day and night. On white it is 3.55:1: fine for big type, lines and graphics; small accent
+   text and filled buttons use --acc-ink (#D9341D, 4.7:1 on white). At night both are #F9452D. */
 /* header */
 .hd{position:fixed;z-index:8;top:0;left:0;right:0;height:calc(var(--hd) + env(safe-area-inset-top));display:flex;align-items:center;gap:8px;padding:env(safe-area-inset-top) max(var(--pad),calc((100% - var(--max))/2)) 0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
 .hd.sh{border-bottom-color:var(--bd)}
@@ -20,7 +22,7 @@ a{color:inherit}
 .pill{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 11px;border:1px solid var(--bd);border-radius:999px;background:var(--bg);color:var(--ink);font:var(--f-btn);text-decoration:none;cursor:pointer;white-space:nowrap}
 .pill:hover{border-color:var(--ink)}
 .pill-acc{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.pill-acc:hover{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.pill-acc:hover{background:var(--acc-ink);border-color:var(--acc-ink);color:var(--on-acc)}
 #theme .i-sun{display:none}
 #theme[aria-pressed=true] .i-sun{display:block}
 #theme[aria-pressed=true] .i-moon{display:none}
@@ -39,12 +41,12 @@ a{color:inherit}
 @media (max-width:359px){.pill{padding:0 11px}#themeL{display:none}}
 
 /* shared */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;background:var(--acc);color:var(--on-acc);font:var(--f-btn);text-decoration:none;border:1px solid var(--acc);cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;background:var(--acc-ink);color:var(--on-acc);font:var(--f-btn);text-decoration:none;border:1px solid var(--acc-ink);cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s}
 .btn:hover{transform:translateY(-1px)}
 .btn.ghost{background:var(--bg);color:var(--ink);border-color:var(--bd)}
 .btn.ghost:hover{border-color:var(--ink)}
 .btn.off{background:var(--chip);color:var(--mute);border-color:var(--bd);cursor:default;transform:none}
-.txt-btn{display:inline-flex;gap:6px;align-items:center;padding:0;border:0;background:none;color:var(--acc);font:var(--f-btn);text-decoration:none;cursor:pointer}
+.txt-btn{display:inline-flex;gap:6px;align-items:center;padding:0;border:0;background:none;color:var(--acc-ink);font:var(--f-btn);text-decoration:none;cursor:pointer}
 .sec{max-width:var(--max);margin:0 auto;padding:56px var(--pad) 0}
 .intro+.sec{padding-top:24px}
 .sec-h{margin-bottom:28px}
@@ -60,7 +62,7 @@ a{color:inherit}
 .av img{width:100%;height:100%;object-fit:cover}
 .in-h{margin:0;font:var(--f-h1);letter-spacing:-.035em}
 .in-role{margin:14px 0 0;max-width:20em;font:var(--f-lead);letter-spacing:-.01em}
-.in-role em{font-style:normal;color:var(--acc)}
+.in-role em{font-style:normal;color:var(--acc-ink)}
 .in-line{margin:18px 0 0;max-width:30em;font:var(--f-body);color:var(--mute)}
 .in-line b{color:var(--ink);font-weight:500}
 .in-now{display:flex;align-items:center;gap:8px;margin:12px 0 0;font:var(--f-small);color:var(--mute)}
@@ -92,7 +94,7 @@ a{color:inherit}
 .pg h3{margin:0;font:500 17px/1.3 Geist,sans-serif}
 .pg p{margin:4px 0 0;font:var(--f-small);color:var(--mute)}
 .pg-soon{flex:none;padding:6px 10px;border-radius:999px;background:var(--chip);font:var(--f-label);letter-spacing:.04em;color:var(--mute)}
-.pg-go{flex:none;color:var(--acc);font:var(--f-btn);text-decoration:none}
+.pg-go{flex:none;color:var(--acc-ink);font:var(--f-btn);text-decoration:none}
 
 /* testimonials */
 .nt-grid{display:grid;gap:16px}
