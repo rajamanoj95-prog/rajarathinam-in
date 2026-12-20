@@ -1,18 +1,2 @@
-/* Cascade order matters: these mirror the prototype's single stylesheet, top to bottom. */
-@import './01-base-header-menu.css';
-@import './02-hero.css';
-@import './03-how-i-work.css';
-@import './04-shared.css';
-@import './05-selected-work.css';
-@import './06-about.css';
-@import './07-playground.css';
-@import './08-testimonials.css';
-@import './09-contact.css';
-@import './10-plate.css';
-@import './20-rhythm.css';
-@import './30-desktop.css';
+@import './home.css';
 @import './40-loader.css';
-@import './41-dial-and-trip-highlight.css';
-@import './50-desktop-pass2.css';
-@import './60-tablet-portrait.css';
-@import './70-build-additions.css';

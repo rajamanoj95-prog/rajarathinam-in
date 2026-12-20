@@ -1,30 +1,11 @@
-// Boot order mirrors the prototype: sound + chrome first, then each section top to bottom (later sections measure earlier ones).
-import { initSound } from './sound';
-import { initTheme, initMenu, initResumeShortcut } from './chrome';
-import { initHero, heroFrame } from './hero';
-import { initHow } from './how';
-import { initTrips } from './trips';
-import { initAbout } from './about';
-import { initGarage } from './garage';
-import { initNotes, initArrivals } from './notes';
-import { initContact } from './contact';
-import { initPlate } from './plate';
-import { initCue } from './cue';
+import { initTheme, initMenu, initLinks } from './chrome';
+import { initLoops, initNoteDialogs, initCopy } from './home';
 import { initGate } from './gate';
 
-initSound();
 initTheme();
-initMenu(() => { heroFrame(); dispatchEvent(new Event('resize')); });
-const hero = initHero();
-initResumeShortcut();
-initHow();
-initTrips();
-initArrivals();
-initAbout();
-initGarage();
-initNotes();
-initContact();
-initPlate();
-initCue();
+initMenu();
+initLinks();
+initLoops();
+initNoteDialogs();
+initCopy();
 initGate();
-hero.start();

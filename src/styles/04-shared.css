@@ -1,5 +1,0 @@
-/* Shared definition-list defaults
-   Ported from the approved prototype (handoff/design/site.html). Files load in numeric order: later files override earlier ones. */
-.ride{font:var(--f-eyebrow);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-dt{font:500 11px/1.9 'Geist Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-dd{margin:0;font:400 16px/1.5 Geist,sans-serif;color:var(--ink)}

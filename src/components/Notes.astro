@@ -1,0 +1,26 @@
+---
+// Testimonials: real notes only (placeholders stay out until a second person writes one). Full note opens in a <dialog>.
+import { testimonials } from '../content/site';
+const notes = testimonials.notes.filter((n) => !n.placeholder);
+const ini = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
+---
+{notes.length > 0 && (
+<section class="sec notes" id="notes" aria-labelledby="nt-h">
+ <div class="sec-h"><h2 id="nt-h">{testimonials.title}</h2><p>From people I've worked with.</p></div>
+ <div class:list={['nt-grid', { one: notes.length === 1 }]}>
+  {notes.map((n, i) => (
+  <figure class="nt">
+   <blockquote>{n.quote}</blockquote>
+   <figcaption><span class="nt-av" aria-hidden="true">{ini(n.name)}</span><span><b>{n.name}</b><small>{n.role}</small></span></figcaption>
+   {n.full && <button type="button" class="txt-btn" data-d={`ntD${i}`}>Read full note <span aria-hidden="true">→</span></button>}
+  </figure>
+  ))}
+ </div>
+ {notes.map((n, i) => n.full && (
+ <dialog class="nt-dlg" id={`ntD${i}`} aria-labelledby={`ntD${i}h`}>
+  <div class="nt-sheet"><div class="nt-dh"><div><h3 id={`ntD${i}h`}>{n.name}</h3><small>{n.role}{n.context && ` · ${n.context}`}</small></div><button type="button" class="nt-x" aria-label="Close">×</button></div>
+  <div class="nt-body">{n.full.map((p) => <p>{p}</p>)}</div>{n.source && <p class="nt-src">{n.source}</p>}</div>
+ </dialog>
+ ))}
+</section>
+)}

@@ -1,4 +1,6 @@
 // Vercel Routing Middleware: password gate for the case-study pages (/work/*). The home page stays public.
+// On PREVIEW deployments (VERCEL_ENV=preview) the whole site sits behind the same gate, so work-in-progress branches
+// are private to Raja. Production behaviour is unchanged: only /work/* is locked there.
 //
 // The password lives ONLY in the Vercel environment variable SITE_PASSWORD (Project Settings -> Environment Variables),
 // never in this public repo. A correct password sets an HttpOnly cookie holding an HMAC derived from it, so changing
@@ -8,7 +10,8 @@
 // code to /api/unlock, which this middleware answers itself (no separate function needed).
 import { next, rewrite } from '@vercel/functions/middleware';
 
-export const config = { matcher: ['/work', '/work/:path*', '/api/unlock'] };
+// everything except built assets, fonts and the favicon (the lock page itself needs those)
+export const config = { matcher: ['/((?!_astro/|favicon\\.svg|robots\\.txt).*)'] };
 
 const COOKIE = 'rm_pass';
 const MAX_AGE = 60 * 60 * 24 * 30; // 30 days
@@ -53,7 +56,13 @@ export default async function middleware(req: Request) {
     return res;
   }
 
-  // /work/*: let through with a valid cookie, otherwise show the lock in place
+  // production: only /work/* is gated; previews: every page
+  const isWork = url.pathname === '/work' || url.pathname.startsWith('/work/');
+  const isPreview = process.env.VERCEL_ENV === 'preview';
+  if (!isWork && !isPreview) return next();
+  if (url.pathname === '/unlock') return next();
+
+  // let through with a valid cookie, otherwise show the lock in place
   if (pass) {
     const have = readCookie(req, COOKIE);
     if (have && same(have, await token(pass))) return next();
