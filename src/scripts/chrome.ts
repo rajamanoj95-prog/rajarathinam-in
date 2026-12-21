@@ -78,3 +78,43 @@ export function initDock() {
     setTimeout(() => (w.querySelectorAll<HTMLElement>('.wk-h')[i])?.click(), 250);
   }));
 }
+
+// Phones: a hairline half-dial docked on the right edge. The needle tracks scroll; tap it to open a full dial with section names.
+export function initDial() {
+  const SEC: [string, string][] = [['Intro', 'top'], ['Work', 'work'], ['Garage', 'garage'], ['About', 'about'], ['Contact', 'contact']];
+  const Q = (a: number, r: number) => [300 - r * Math.cos(a * Math.PI / 180), 300 + r * Math.sin(a * Math.PI / 180)];
+  let s = '<svg viewBox="0 0 300 600"><path class="face" d="M300-45A345 345 0 0 0 300 645Z"/>';
+  [270, 232, 190, 120, 60].forEach((r, i) => { s += `<path class="rg" d="M300 ${300 - r}A${r} ${r} 0 0 0 300 ${300 + r}" stroke-opacity="${[0.08, 0.32, 0.72, 0.1, 0.08][i]}" stroke-width="${i === 1 ? 1.6 : 1.2}"/>`; });
+  for (let a = -66; a <= 66; a += 3) { const big = a % 15 === 0, [x1, y1] = Q(a, 232), [x2, y2] = Q(a, 232 - (big ? 18 : 9)); s += `<line class="tk" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-opacity="${big ? 0.6 : 0.28}" stroke-width="${big ? 1.6 : 1}"/>`; }
+  s += '<path class="seg" d=""/><g class="ndl"><line class="nl" x1="300" y1="300" x2="96" y2="300"/><circle class="nt" cx="96" cy="300" r="8"/><path class="nt" d="M64 294L64 306L48 300Z"/></g><circle class="hub" cx="300" cy="300" r="14"/><circle class="hd2" cx="300" cy="300" r="4.5"/></svg>';
+  const d = document.createElement('div'); d.className = 'nav-dial'; d.setAttribute('aria-label', 'Site navigation');
+  d.innerHTML = s + SEC.map(([n], i) => { const [x, y] = Q(-60 + i * 30, 246); return `<button type="button" data-i="${i}" style="left:${x}px;top:${y}px">${n}</button>`; }).join('');
+  const scrim = document.createElement('div'); scrim.className = 'nav-scrim';
+  document.body.append(scrim, d);
+  const svg = d.querySelector('svg')!, ndl = d.querySelector('.ndl')!, seg = d.querySelector('.seg')!, btns = [...d.querySelectorAll('button')];
+  const tops = () => SEC.map(([, id]) => { const e = document.getElementById(id); return id === 'top' || !e ? 0 : e.getBoundingClientRect().top + scrollY; });
+  const open = (v: boolean) => { d.classList.toggle('open', v); scrim.classList.toggle('on', v); if (v) play('menuOpen'); };
+  scrim.addEventListener('click', () => open(false));
+  const go = (i: number) => { play('tick'); scrollToY(tops()[i]); };
+  let dr = false, dragged = false;
+  svg.addEventListener('click', () => { if (dragged) { dragged = false; return; } open(!d.classList.contains('open')); });
+  d.addEventListener('click', (e) => { const b = (e.target as Element).closest('button'); if (b) { go(+b.dataset.i!); setTimeout(() => open(false), 350); } });
+  const at = (e: PointerEvent) => { const r = d.getBoundingClientRect(), k = r.width / 300, a = Math.atan2(e.clientY - (r.top + 300 * k), r.right - e.clientX) * 180 / Math.PI; go(Math.max(0, Math.min(4, Math.round((a + 60) / 30)))); };
+  svg.addEventListener('pointerdown', (e) => { if (!d.classList.contains('open')) return; const r = d.getBoundingClientRect(); if (Math.hypot(r.right - e.clientX, r.top + 300 - e.clientY) < 40) return; dr = true; svg.setPointerCapture(e.pointerId); at(e); });
+  svg.addEventListener('pointermove', (e) => { if (dr) { dragged = true; at(e); } });
+  svg.addEventListener('pointerup', () => { dr = false; });
+  let T = tops();
+  function upd() {
+    const y = scrollY + innerHeight * 0.3; let k = 0;
+    T.forEach((v, i) => { if (y >= v) k = i; });
+    const p = k >= 4 ? 4 : k + Math.min(1, (y - T[k]) / Math.max(1, T[k + 1] - T[k]));
+    const a = -60 + p * 30, [x1, y1] = Q(-60, 232), [x2, y2] = Q(a, 232);
+    ndl.setAttribute('transform', `rotate(${-a} 300 300)`);
+    seg.setAttribute('d', `M300 300L${x1} ${y1}A232 232 0 0 0 ${x2} ${y2}Z`);
+    btns.forEach((b, i) => b.classList.toggle('on', i === Math.round(p)));
+    const show = scrollY > innerHeight * 0.6; d.classList.toggle('show', show); if (!show && d.classList.contains('open')) open(false);
+  }
+  addEventListener('scroll', upd, { passive: true }); addEventListener('resize', () => { T = tops(); upd(); }); addEventListener('load', () => { T = tops(); upd(); });
+  setTimeout(() => { T = tops(); upd(); }, 1200);
+  upd();
+}

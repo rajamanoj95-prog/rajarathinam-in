@@ -24,8 +24,36 @@ export function heroFrame() {
   heroSvg().setAttribute('viewBox', isT() ? '0 0 1180 820' : isD() ? '0 0 800 800' : isP() ? '0 0 834 1112' : '0 0 393 659');
 }
 
+/** Phones: one-screen hero. A hairline pod in the first screen steps through the four readings on tap. */
+const PH = matchMedia('(max-width:599px)');
+const READS: [string, string, number][] = [['3+', 'years designing', 3 / 8], ['5+', 'projects shipped', 0.5], ['15 of 30', 'top global grocery retailers', 0.5], ['140K+', 'stores reached', 140 / 160]];
+function initPod() {
+  const b0 = $('b0'), anchor = b0.querySelector('.posters');
+  const cx = 174, cy = 115, at = (a: number, r: number) => [cx + r * Math.sin(a * Math.PI / 180), cy - r * Math.cos(a * Math.PI / 180)];
+  let t = '';
+  for (let a = -135; a <= 135; a += 9) { const big = (a + 135) % 45 === 0, [x1, y1] = at(a, 104), [x2, y2] = at(a, 104 - (big ? 14 : 7)); t += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--ink)" stroke-opacity="${big ? 0.6 : 0.28}" stroke-width="${big ? 1.6 : 1}"/>`; }
+  const pod = document.createElement('div'); pod.className = 'pod'; pod.setAttribute('role', 'button'); pod.tabIndex = 0; pod.setAttribute('aria-label', 'Tap to see the next number');
+  pod.innerHTML = `<svg viewBox="0 0 349 230" aria-hidden="true"><g fill="none" stroke="var(--ink)"><circle cx="${cx}" cy="${cy}" r="104" stroke-opacity=".16"/><circle cx="${cx}" cy="${cy}" r="82" stroke-opacity=".5"/><circle cx="${cx}" cy="${cy}" r="56" stroke-opacity=".1"/></g>${t}<g class="pnd"><line x1="${cx}" y1="${cy - 58}" x2="${cx}" y2="${cy - 82}" stroke="var(--acc)" stroke-width="1.6"/><circle cx="${cx}" cy="${cy - 82}" r="4.5" fill="var(--acc)"/><path d="M${cx - 6} ${cy - 112}L${cx + 6} ${cy - 112}L${cx} ${cy - 100}Z" fill="var(--acc)"/></g></svg><div class="rd"><b></b><span></span></div><div class="dots">${READS.map(() => '<i></i>').join('')}<em>Tap</em></div>`;
+  b0.insertBefore(pod, anchor);
+  const nd = pod.querySelector('.pnd') as SVGGElement, rb = pod.querySelector('.rd b')!, rl = pod.querySelector('.rd span')!, dots = [...pod.querySelectorAll('.dots i')];
+  let k = 0;
+  const show = () => { rb.textContent = READS[k][0]; rl.textContent = READS[k][1]; nd.style.transform = `rotate(${-135 + READS[k][2] * 270}deg)`; dots.forEach((d, i) => d.classList.toggle('on', i === k)); };
+  pod.addEventListener('click', () => { k = (k + 1) % READS.length; play('reading'); show(); });
+  pod.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pod.click(); } });
+  show();
+}
+
 export function initHero() {
   heroFrame();
+  if (PH.matches) {
+    initPod();
+    const menu = $('menu'); let idle = 0;
+    addEventListener('scroll', () => {
+      root.classList.toggle('rolled', scrollY > 40);
+      if (menu.hidden) { if (scrollY > 4) { root.classList.add('hide'); clearTimeout(idle); idle = window.setTimeout(() => root.classList.remove('hide'), 280); } else root.classList.remove('hide'); }
+    }, { passive: true });
+    return { relayout() {}, start() {} };
+  }
   const relayout = () => { heroFrame(); dispatchEvent(new Event('resize')); };
   TQ.addEventListener('change', relayout);
   PQ.addEventListener('change', relayout);

@@ -1,6 +1,6 @@
 // Boot order mirrors the prototype: sound + chrome first, then each section top to bottom (later sections measure earlier ones).
 import { initSound } from './sound';
-import { initTheme, initMenu, initResumeShortcut, initDock } from './chrome';
+import { initTheme, initMenu, initResumeShortcut, initDock, initDial } from './chrome';
 import { initHero, heroFrame } from './hero';
 import { initHow } from './how';
 import { initTrips } from './trips';
@@ -20,6 +20,7 @@ initMenu(() => { heroFrame(); dispatchEvent(new Event('resize')); });
 const hero = initHero();
 initResumeShortcut();
 initDock();
+if (matchMedia('(max-width:599px)').matches) initDial();
 initOpener();
 initHow();
 initTrips();

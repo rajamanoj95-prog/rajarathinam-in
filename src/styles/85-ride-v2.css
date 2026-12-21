@@ -195,3 +195,48 @@
  .blk:not(.b0){bottom:136px!important}
 }
 @media (min-width:600px){.dock{display:none}}
+
+/* ---- Phones: one-screen hero with a tap-through pod, and the hairline half-dial nav ---- */
+@media (max-width:599px){
+ .track{height:100svh!important}.snap{display:none}
+ .stage>svg{display:none}
+ .blk:not(.b0){display:none}.reads{display:none}
+ #opFx{display:none!important}
+ .dock{display:none!important}
+ .posters{margin-top:6px;gap:10px}
+ .posters a{min-height:58px;padding:10px 12px;justify-content:center}
+ .posters svg{display:none}
+ .posters b{margin-top:0}
+ .pod{position:relative;height:230px;margin:2px 0 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+ .pod svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+ .pod .pnd{transform-box:view-box;transform-origin:174px 115px;transition:transform .9s cubic-bezier(.2,.9,.2,1)}
+ .pod .rd{position:absolute;left:0;right:0;top:78px;text-align:center;pointer-events:none}
+ .pod .rd b{display:block;font:500 44px/1 Geist,sans-serif;letter-spacing:-.02em;color:var(--acc)}
+ .pod .rd span{display:block;margin:6px auto 0;max-width:120px;font:500 10px/1.3 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+ .pod .dots{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:8px;align-items:center}
+ .pod .dots i{width:6px;height:6px;border-radius:50%;background:var(--bd)}.pod .dots i.on{background:var(--acc);box-shadow:0 0 8px var(--acc)}
+ .pod .dots em{font:normal 500 10px 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-left:4px}
+}
+.nav-dial,.nav-scrim{display:none}
+@media (max-width:599px){
+ .nav-dial{display:block;position:fixed;z-index:7;right:0;top:50%;width:300px;height:600px;margin-top:-300px;transform-origin:100% 50%;transform:scale(.36);transition:transform .45s cubic-bezier(.2,.9,.2,1),opacity .35s;pointer-events:none;opacity:0}
+ .nav-dial.show{opacity:1}.nav-dial.open{transform:scale(1);z-index:9}
+ .nav-dial svg{position:absolute;inset:0;overflow:visible;pointer-events:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.nav-dial.show svg{pointer-events:auto}
+ .nav-dial .face{fill:color-mix(in srgb,var(--bg) 93%,transparent);opacity:0;transition:opacity .3s}.nav-dial.open .face{opacity:1}
+ .nav-dial .rg{fill:none;stroke:var(--ink)}.nav-dial .tk{stroke:var(--ink)}
+ .nav-dial .seg{fill:var(--acc);fill-opacity:.1;stroke:var(--acc);stroke-width:1.2}
+ .nav-dial .nl{stroke:var(--acc);stroke-width:2.6;stroke-linecap:round}.nav-dial .nt{fill:var(--acc)}
+ .nav-dial .hub{fill:var(--bg);stroke:var(--acc);stroke-width:3}.nav-dial .hd2{fill:var(--acc)}
+ .nav-dial button{all:unset;position:absolute;z-index:2;transform:translate(-100%,-50%);padding:10px 6px 10px 12px;cursor:pointer;font:500 12px 'Geist Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s}
+ .nav-dial.open button{opacity:1;pointer-events:auto}.nav-dial button.on{color:var(--acc)}
+ .nav-scrim{display:block;position:fixed;inset:0;z-index:8;background:color-mix(in srgb,var(--bg) 45%,transparent);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .3s}.nav-scrim.on{opacity:1;pointer-events:auto}
+ :root.menu-open .nav-dial,:root.menu-open .nav-scrim{display:none}
+}
+@media (prefers-reduced-motion:reduce){.pod .pnd,.nav-dial{transition:none}}
+/* phones: the hero is one screen now, so the old dial-to-road hand-off is just the Selected work intro, static */
+@media (max-width:599px){
+ .op-track{height:auto;margin-top:0}
+ .op-track .intro{position:relative;top:auto;height:auto;min-height:0}
+ .op-track .intro>:not(.fx),.op-track .intro>.road{opacity:1!important;transform:none!important}
+ .op-track .intro.lead>:not(.fx){pointer-events:auto}
+}
