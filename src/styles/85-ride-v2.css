@@ -1,0 +1,75 @@
+/* Dec 21 rebuild on the live Trip meter site (friend's review, mobile first): hero lamps, work + garage link, tool stack, pit stop, pillion guide. */
+
+/* hero: who + what first */
+.b0 .eye{text-transform:none;letter-spacing:0;font:500 clamp(20px,5.6vw,24px)/1.15 Geist,sans-serif;color:var(--ink);margin:0 0 8px}
+.b0 .hl{margin-bottom:12px}
+.b0 .line{font:400 15.5px/1.5 Geist,sans-serif;color:var(--mute);max-width:30em}
+.b0 .now{display:flex;align-items:center;gap:8px;margin:8px 0 0;font:var(--f-small);color:var(--mute)}
+.b0 .now b{font-weight:500;color:var(--ink)}
+.dot{flex:none;width:8px;height:8px;border-radius:50%;background:#1fa45a;box-shadow:0 0 0 4px color-mix(in srgb,#1fa45a 18%,transparent)}
+.b0 .big{margin:16px 0 8px}
+.lamps{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.lamps li{display:flex;align-items:center;gap:7px;height:30px;padding:0 12px 0 10px;border:1px solid var(--bd);border-radius:999px;background:color-mix(in srgb,var(--bg) 80%,transparent);font:var(--f-label);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.lamps i{width:7px;height:7px;border-radius:50%;background:var(--bd);animation:lampOn .5s calc(.9s + var(--k) * .45s) both}
+@keyframes lampOn{to{background:var(--acc);box-shadow:0 0 8px var(--acc)}}
+.hero-work{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 0;font:var(--f-btn);color:var(--acc-ink,var(--acc));text-decoration:none;border-bottom:1px solid currentColor}
+.hero-work span{display:inline-block;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(3px)}}
+
+/* Selected work: the garage link, a secondary row under the two trips (like the reference's Playground link) */
+.gg-link{display:grid;grid-template-columns:auto 1fr;gap:12px 14px;align-items:center;margin-top:12px;padding:14px 16px;border:1px dashed var(--bd);border-radius:16px;color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.gg-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--chip);border:1px solid var(--bd)}
+.gg-ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.gg-t{display:flex;flex-direction:column;gap:2px}
+.gg-t small{font:var(--f-label);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.gg-t b{font:var(--f-h4)}
+.gg-t span{font:var(--f-caption);color:var(--mute)}
+.gg-go{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--bd);font:var(--f-btn);color:var(--acc-ink,var(--acc))}
+.gg-go i{font-style:normal;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.gg-link:active .gg-go i{transform:translateX(4px)}
+@media (hover:hover){.gg-link:hover{border-style:solid;border-color:var(--ink)}.gg-link:hover .gg-go i{transform:translateX(4px)}}
+
+/* Tool stack */
+.tools{max-width:480px;margin:0 auto;padding:var(--sec-t) 20px 40px;position:relative;z-index:2;background:var(--bg);border-top:1px solid var(--bd)}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tl li{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--bd);border-radius:14px;background:var(--chip)}
+.tl-ic{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--bd);color:var(--acc-ink,var(--acc))}
+.tl-ic svg{width:22px;height:22px}
+.tl b{display:block;font:var(--f-h4)}
+.tl small{display:block;font:var(--f-caption);color:var(--mute)}
+.more-btn{display:flex;justify-content:space-between;align-items:center;width:100%;height:48px;margin-top:20px;padding:0 18px;border:1px solid var(--ink);border-radius:12px;color:var(--ink);font:var(--f-btn);text-decoration:none}
+@media (hover:hover){.more-btn:hover{background:var(--ink);color:var(--bg)}}
+
+/* Pit stop */
+.pit{max-width:480px;margin:0 auto;padding:var(--sec-t) 20px 40px;position:relative;z-index:2;background:var(--bg);border-top:1px solid var(--bd)}
+.pit .tr-head small b{font-weight:500;color:var(--ink)}
+.pit-box{position:relative;border:1px solid var(--bd);border-radius:18px;background:var(--chip);overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.pit-box canvas{display:block;width:100%;height:auto;aspect-ratio:12/5}
+.pit-go{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--acc-ink,var(--acc));color:#fff;font:var(--f-btn);cursor:pointer;white-space:nowrap}
+.pit-go[hidden]{display:none}
+.pit-sc{position:absolute;right:14px;top:10px;margin:0;font:var(--f-data);color:var(--mute)}
+
+/* Pillion guide */
+.pl-btn{position:fixed;z-index:7;right:max(16px,calc(50% - 224px));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 48px);display:grid;place-items:center;width:60px;height:46px;padding:0;border:1px solid var(--bd);border-radius:999px;background:var(--chip);color:var(--ink);cursor:pointer;box-shadow:0 6px 18px rgb(0 0 0/.1);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.pl-btn svg{width:42px;height:30px}.pl-btn .hd{fill:var(--acc);stroke:var(--acc)}
+.pl-btn:active{transform:scale(.94)}
+:root.hide .pl-btn,:root.menu-open .pl-btn{opacity:0;pointer-events:none;transform:translateY(8px)}
+.pl-dlg{padding:0;border:0;background:none;max-width:480px;width:100%;margin:auto auto 0;max-height:88svh;color:var(--ink)}
+.pl-dlg::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(2px)}
+.pl-sheet{display:flex;flex-direction:column;gap:12px;height:min(560px,86svh);background:var(--bg);border:1px solid var(--bd);border-bottom:0;border-radius:22px 22px 0 0;padding:20px 20px max(16px,env(safe-area-inset-bottom))}
+.pl-top{display:flex;justify-content:space-between;align-items:flex-start}.pl-top h3{margin:0;font:var(--f-h3)}.pl-top .nt-k{margin-bottom:6px}
+.pl-log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:4px 0}
+.pl-m{max-width:88%;margin:0;padding:10px 14px;border-radius:16px;font:var(--f-small)}
+.pl-m.bot{align-self:flex-start;background:var(--chip);border:1px solid var(--bd)}
+.pl-m.me{align-self:flex-end;background:var(--ink);color:var(--bg)}
+.pl-go{align-self:flex-start;height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--acc-ink,var(--acc));color:#fff;font:var(--f-btn);cursor:pointer}
+.pl-chips{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}
+.pl-chips::-webkit-scrollbar{display:none}
+.pl-chips button{flex:none;height:36px;padding:0 14px;border:1px solid var(--bd);border-radius:999px;background:none;color:var(--ink);font:var(--f-caption);cursor:pointer;white-space:nowrap}
+.pl-in{display:flex;gap:8px}
+.pl-in input{flex:1;height:44px;padding:0 14px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--ink);font:16px Geist,sans-serif}
+.pl-in input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.pl-in button{height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font:var(--f-btn);cursor:pointer}
+@media (prefers-reduced-motion: reduce){.lamps i{animation:none;background:var(--acc)}.hero-work span{animation:none}}
+@media (min-width:600px){.tools,.pit{max-width:720px;padding-left:40px;padding-right:40px}}
+@media (min-width:1024px){.tools,.pit{max-width:none;padding-left:var(--gx,64px);padding-right:var(--gx,64px)}.tl{grid-template-columns:repeat(3,1fr)}.pl-btn{right:32px}}

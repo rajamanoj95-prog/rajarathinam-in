@@ -1,0 +1,16 @@
+---
+// Pillion guide: a rider on the back of the bike answers questions about the work and shows the way (scripts/pillion.ts).
+// No server: it matches your question to the site's own content and scrolls you there.
+import { pillion } from '../content/site';
+---
+<button class="pl-btn" id="plBtn" type="button" aria-haspopup="dialog" aria-controls="plDlg" aria-label="Ask the pillion guide">
+ <svg viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="33" r="8"/><circle cx="51" cy="33" r="8"/><path d="M13 33 22 22h17l12 11M30 33l-6-11M39 22l-3-8h-6"/><circle cx="26" cy="9" r="4" class="hd"/><path d="M26 13v6l-5 5M26 19l6 4"/></svg>
+</button>
+<dialog class="pl-dlg" id="plDlg" aria-labelledby="plH">
+ <div class="pl-sheet">
+  <div class="pl-top"><div><p class="nt-k"><i></i>Ask the guide</p><h3 id="plH">{pillion.name}</h3></div><button type="button" class="nt-x" id="plX" aria-label="Close">×</button></div>
+  <div class="pl-log" id="plLog" aria-live="polite"><p class="pl-m bot">{pillion.hello}</p></div>
+  <div class="pl-chips" id="plChips">{pillion.chips.map((c) => <button type="button">{c}</button>)}</div>
+  <form class="pl-in" id="plForm"><input id="plQ" type="text" placeholder="Ask about a project…" autocomplete="off" aria-label="Your question"><button type="submit">Ask</button></form>
+ </div>
+</dialog>

@@ -12,7 +12,8 @@ export function initHow() {
   const fxDial = $('fxDial'), fxRing = $('fxRing'), fxDot = $('fxDot'), fx = $('fx'), heroDial = $('dial');
   let cur = -1, hy = scrollY, hdir = 1, ht = 0, landed = false;
 
-  const lead = () => innerHeight * 1.4;
+  // the hero's dial-to-road hand-off is retired (Dec 21): Selected work now follows the hero, so this section just lands
+  const lead = () => 0;
   const geo = () => { const t0 = tr.getBoundingClientRect().top + scrollY, L = lead(); return { t0, L, top: t0 + L, span: tr.offsetHeight - innerHeight - L }; };
 
   function road(q: number) {
@@ -62,7 +63,6 @@ export function initHow() {
   }
   function upd() {
     const { t0, L, top, span } = geo();
-    road(clamp01((scrollY - t0) / L));
     const p = clamp01((scrollY - top) / span);
     show(Math.min(N - 1, Math.floor(p * N * 0.999)));
     lane.setAttribute('stroke-dashoffset', (-scrollY * 0.35).toFixed(1));
@@ -81,5 +81,6 @@ export function initHow() {
   addEventListener('scroll', () => { if (scrollY !== hy) { hdir = scrollY > hy ? 1 : -1; hy = scrollY; } upd(); clearTimeout(ht); ht = window.setTimeout(settle, 160); }, { passive: true });
   addEventListener('resize', upd);
   tts.forEach((t, i) => t.addEventListener('click', () => { const { top, span } = geo(); scrollToY(Math.round(top + span / N * i + 2)); }));
+  intro.style.setProperty('--rv', '1'); intro.classList.remove('lead'); roadEl.style.opacity = '1'; fx.style.display = 'none';
   upd();
 }

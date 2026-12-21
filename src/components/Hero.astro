@@ -33,6 +33,7 @@ const R = hero.readings;
       <p class="eye">{hero.hello}</p>
       <h1 class="hl">{hero.headline[0]}<br><em>{hero.headline[1]}</em></h1>
       <p class="line">{hero.role}</p>
+      <p class="now"><span class="dot" aria-hidden="true"></span>{hero.current[0]} <b>{hero.current[1]}</b></p>
      </Fragment>
     ) : (
      <Fragment>
@@ -42,7 +43,14 @@ const R = hero.readings;
     )}
     <p class="big"><b>{r.value}</b> <span class="u">{r.unit}</span></p>
     <p class="sub">{r.sub}</p>
-    <dl class="spec">{r.spec.map((s) => <div><dt>{s.dt}</dt><dd>{s.dd}{s.small && <small>{s.small}</small>}</dd></div>)}</dl>
+    {i === 0 ? (
+     <Fragment>
+      <ul class="lamps" aria-label="Domains">{hero.lamps.map((l, k) => <li style={`--k:${k}`}><i aria-hidden="true"></i>{l}</li>)}</ul>
+      <a class="hero-work" href="#work">{hero.workLink} <span aria-hidden="true">↓</span></a>
+     </Fragment>
+    ) : (
+     <dl class="spec">{r.spec.map((s) => <div><dt>{s.dt}</dt><dd>{s.dd}{s.small && <small>{s.small}</small>}</dd></div>)}</dl>
+    )}
    </div>
   ))}
   <div class="cue" aria-hidden="true"><span>{hero.cue}</span><i></i></div>

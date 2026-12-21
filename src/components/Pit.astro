@@ -1,0 +1,10 @@
+---
+// "Pit stop": a one-button endless ride on a canvas (scripts/pit.ts). Tap, click or press Space to jump the potholes.
+import { pit } from '../content/site';
+---
+<section class="pit" id="pit" aria-labelledby="pt-h">
+ <div class="tr-head"><div><span class="ride">{pit.eyebrow}</span><h2 id="pt-h">{pit.title}</h2></div><small>{pit.best} <b id="pitBest">0</b> m</small></div>
+ <p class="gg-sub">{pit.sub}</p>
+ <div class="pit-box"><canvas id="pitCv" width="720" height="300" role="img" aria-label="Endless ride game. Press Space or tap to jump over the potholes."></canvas>
+  <button type="button" class="pit-go" id="pitGo">{pit.start}</button><p class="pit-sc" id="pitSc" aria-live="polite">0 m</p></div>
+</section>

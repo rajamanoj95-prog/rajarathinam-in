@@ -1,7 +1,7 @@
 /* How I work: pinned lamp steps
    Ported from the approved prototype (handoff/design/site.html). Files load in numeric order: later files override earlier ones. */
-.how-track{position:relative;height:calc(100svh + 140svh + 5 * 55svh);margin-top:-100svh}
-.how-start{position:absolute;top:140svh;left:0;width:1px;height:1px}
+.how-track{position:relative;height:calc(100svh + 5 * 55svh)}
+.how-start{position:absolute;top:0;left:0;width:1px;height:1px}
 .intro{z-index:1;--rv:0}
 .intro>:not(.fx){opacity:var(--rv);transform:translateY(calc((1 - var(--rv)) * 24px))}
 .intro>.road{transform:none}

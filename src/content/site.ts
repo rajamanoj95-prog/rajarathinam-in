@@ -5,7 +5,7 @@
 export const meta = {
   title: 'Rajarathinam - Product Designer',
   description:
-    'Rajarathinam M (Raja), product designer in Bengaluru. I make complex products feel simple: AI-native enterprise software for retail and CPG.',
+    'Rajarathinam M (Raja), product designer. I make complex products feel simple: AI-native enterprise software for retail and CPG.',
   url: 'https://rajarathinam.in',
   name: 'Rajarathinam M',
 };
@@ -14,7 +14,6 @@ export const contact = {
   phone: { label: 'Call', display: '+91 82204 61504', href: 'tel:+918220461504', copy: '+918220461504' },
   email: { label: 'Email', display: 'rajamanoj95@gmail.com', href: 'mailto:rajamanoj95@gmail.com', copy: 'rajamanoj95@gmail.com' },
   linkedin: { label: 'LinkedIn', display: 'in/rajarathinamm', href: 'https://www.linkedin.com/in/rajarathinamm/' },
-  place: 'Bengaluru, IN',
 };
 
 // The final, NDA-clean PDF goes in public/ under this name. Until it's there the switch says "coming soon".
@@ -27,12 +26,13 @@ export const resume = {
 // Menu "Route": label + element id it scrolls to
 export const stops: [string, string][] = [
   ['Start', 'top'],
-  ['How I work', 'howStart'],
   ['Selected work', 'work'],
+  ['How I work', 'howStart'],
   ['About', 'about'],
-  ['AI Playground', 'garage'],
+  ['Tool stack', 'tools'],
   ['Testimonials', 'notes'],
   ['Contact', 'contact'],
+  ['Pit stop', 'pit'],
 ];
 
 type Spec = { dt: string; dd: string; small?: string };
@@ -43,13 +43,17 @@ export type Reading = {
 };
 
 export const hero = {
-  hello: 'Hello, I am Raja',
+  // friend's review (Dec 20): who + what + domains first; no start date, no location, company as a small line
+  hello: "Hi, I'm Raja",
   headline: ['I make complex products', 'feel simple.'], // second part is in accent
-  role: 'Product Designer @ Design Tribe',
+  role: 'Product designer, 3+ years in AI, B2B SaaS and retail & CPG.',
+  current: ['Currently at', 'Design Tribe Studio'],
+  // tell-tale lamps on the first reading: the three domains, lit one after another
+  lamps: ['AI', 'B2B SaaS', 'Retail & CPG'],
+  workLink: 'See selected work',
   cue: 'Scroll to ride',
   readings: [
-    { eye: '', line: '', value: '3+', unit: 'Years', sub: 'AI B2B SaaS • Retail CPG', pos: 'top:92px',
-      spec: [{ dt: 'Designing since', dd: 'Jan 2023', small: 'Intern to Product Designer' }, { dt: 'Open to work in', dd: 'Bengaluru, India', small: 'Hybrid · In-office · Remote' }] },
+    { eye: '', line: '', value: '3+', unit: 'Years', sub: 'Designing products', pos: 'top:92px', spec: [] },
     { eye: 'Projects shipped', line: 'Turning ideas into experiences', value: '5+', unit: 'Projects', sub: 'Solving problems through design', pos: 'bottom:64px',
       spec: [{ dt: 'Shipped', dd: 'To production' }, { dt: 'Owned', dd: 'Research to handoff' }] },
     { eye: 'Design at scale', line: 'Designing for leading grocers', value: '15', unit: 'of top 30', sub: 'Enabling smarter retail experiences', pos: 'bottom:60px', center: true,
@@ -93,6 +97,7 @@ export const work = {
   eyebrow: 'Trips',
   title: 'Selected work',
   cta: 'View case study',
+  garage: { eyebrow: 'Garage', title: 'AI Playground', text: 'Side projects and experiments with AI, built after hours.', cta: 'Open the garage', href: '/playground' },
   trips: [
     { slug: 'secure-sharing', fig: 'share',
       title: 'Building Secure Cross-Organisation Collaboration into a Retail-CPG Analytics Platform',
@@ -112,40 +117,49 @@ export const about = {
   eyebrow: 'Rear view',
   title: 'About',
   // Off until the About detail page exists (Raja, Dec 18)
-  more: { label: 'More about me', href: '/about', enabled: false },
+  more: { label: 'More about me', href: '/about', enabled: true },
   // newest first; t = line under the drum, r = range, l = length, p = place
   stops: [
-    { year: 'Now', h: 'Open to opportunities', org: 'Bengaluru · Hybrid · In-office · Remote', r: 'Now', l: 'Open to work in', p: 'Bengaluru, India',
+    { year: 'Now', h: 'Open to opportunities', org: 'Product design roles', r: 'Now', l: '', p: '',
       t: 'Looking for my next ride: complex products where design decides how fast people can act.' },
-    { year: '2023', h: 'Product Designer', org: 'Design Tribe Studio', r: 'Aug 2023 – Now', l: '3 yrs 5 mos', p: 'Remote',
+    { year: 'Now', h: 'Product Designer', org: 'Design Tribe Studio', r: 'Current role', l: '', p: '',
       t: 'AI-native enterprise software for retail and CPG, end to end, as the sole product designer under the Design Director.' },
-    { year: '2023', h: 'Design Intern', org: 'Design Tribe Studio', r: 'Jan – Jul 2023', l: '7 mos', p: 'Remote',
-      t: 'Joined while finishing my M.Des. UI execution, component building and assets for live products.' },
-    { year: '2023', h: 'Design Intern', org: 'HT Media', r: 'Feb – Jul 2023', l: '6 mos', p: 'Remote',
-      t: "Product design for two consumer apps at one of India's largest media groups." },
-    { year: '2022', h: 'UX Designer Intern', org: 'Afterconcept, New Delhi', r: 'Jun – Aug 2022', l: '3 mos', p: 'New Delhi',
-      t: 'A short studio internship designing websites under real project constraints.' },
-    { year: '2021', h: 'M.Des, Experience Design', org: 'NIFT Delhi', r: 'Aug 2021 – May 2023', l: '1 yr 10 mos', p: 'New Delhi',
+    { year: '2021', h: 'M.Des, Experience Design', org: 'NIFT Delhi', r: 'Design school', l: '', p: '',
       t: 'Switched lanes from engineering into design research and user experience design.' },
-    { year: '2017', h: 'Process & Product Engineer', org: 'Chheda Electricals, Satara', r: 'Oct 2017 – Feb 2020', l: '2 yrs 5 mos', p: 'Satara',
+    { year: '2017', h: 'Process & Product Engineer', org: 'Manufacturing', r: 'Before design', l: '', p: '',
       t: 'Two and a half years on a factory floor: production layouts and process improvement.' },
-    { year: '2013', h: 'B.E., Production Engineering', org: 'GCT, Coimbatore', r: '2013 – 2017', l: '4 yrs', p: 'Coimbatore',
+    { year: '2013', h: 'B.E., Production Engineering', org: 'GCT, Coimbatore', r: 'Where it started', l: '', p: '',
       t: 'Where the ride started: how things get made, measured and improved.' },
   ],
 };
 
-// OPEN ITEM: all three bays are placeholders until Raja has AI projects to show
-export const playground = {
-  eyebrow: 'Garage',
-  title: 'AI Playground',
-  sub: 'Side projects and experiments with AI, built after hours.',
-  // Off until there are explorations to show (Raja, Dec 18)
-  more: { label: 'See all explorations', href: '/playground', enabled: false },
-  bays: [
-    { title: 'Exploration title', text: 'One line on what you built with AI, and what it taught you about designing for it.', meta: 'Tool · 2026', href: '' },
-    { title: 'Exploration title', text: 'One line on the problem you poked at, and the prototype that came out of it.', meta: 'Tool · 2026', href: '' },
-    { title: 'Exploration title', text: 'One line on an experiment, a pattern or a small AI tool you made for yourself.', meta: 'Tool · 2026', href: '' },
+// Daily tool stack. OPEN ITEM: Raja to confirm and extend this list (only tools already named on the site are here).
+export const tools = {
+  eyebrow: 'Toolbox',
+  title: 'Daily tool stack',
+  sub: 'What sits on the bench every day.',
+  items: [
+    { n: 'Figma', d: 'Design and prototyping', ic: '<rect x="8" y="3" width="8" height="6" rx="3"/><rect x="8" y="9" width="8" height="6" rx="3"/><rect x="8" y="15" width="8" height="6" rx="3" /><rect x="2" y="9" width="6" height="6" rx="3" transform="translate(6 -6)"/>' },
+    { n: 'Claude', d: 'Thinking partner, research and copy', ic: '<path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/>' },
+    { n: 'Claude Code', d: 'Building working prototypes and this site', ic: '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/>' },
   ],
+  more: { label: 'More about me', href: '/about' },
+};
+
+// "Pit stop": a tiny endless-ride game, plus the pillion guide (a rider on the back who shows the way)
+export const pit = {
+  eyebrow: 'Pit stop',
+  title: 'Before you ride off',
+  sub: 'One quick ride. Tap to jump the potholes.',
+  start: 'Tap to start',
+  over: 'Pothole! Tap to ride again',
+  best: 'Best',
+};
+export const pillion = {
+  name: 'Pillion',
+  hello: "I'm your pillion. Ask me about a project, or what I should show you, and I'll point the way.",
+  chips: ['What is the secure sharing project?', 'What are agentic workflows?', 'How does Raja work?', 'Where is the resume?', 'How do I get in touch?'],
+  fallback: "I don't have that one yet. Try one of these, or ask about a project, the tools, the resume or contact.",
 };
 
 // OPEN ITEM: Raja to confirm the note edit ("Rajar" -> "Raja", client name replaced with "a client engagement")
@@ -172,7 +186,7 @@ export const testimonials = {
 export const contactSection = {
   eyebrow: 'Chai stop',
   title: 'Contact',
-  sub: "Open to product design roles in Bengaluru: hybrid, in-office or remote. Let's talk over chai.",
+  sub: "Open to product design roles. Let's talk over chai.",
   how: 'Push the top switch through <b>RUN</b> to <b>START</b>, or just tap it. Sound on for the thump.',
   skip: 'Download resume anyway',
 };
@@ -183,13 +197,13 @@ export const plate = {
   version: 'v0.1 · 2026',
   sub: "Every machine carries a plate saying how it was built. This is this site's. Leave your mark on it before you ride off.",
   model: 'Trip meter',
-  number: 'RM-BLR-23',
+  number: 'RM-01',
   rows: [
     { dt: 'Frame', dd: 'Astro', small: 'Built with Claude Code, mobile first' },
     { dt: 'Type', dd: 'Nohemi, Geist, Geist Mono', small: 'Numbers, words, labels' },
-    { dt: 'Paint', swatches: true, small: '#0074E8 by day, #FFB000 by night' },
+    { dt: 'Paint', swatches: true, small: '#F9452D, day and night' },
     { dt: 'Sound', dd: 'Web Audio, off by default', small: 'Ticks, detents and a single-cylinder thump' },
-    { dt: 'Designed', dd: 'Figma', small: 'In Bengaluru, between night rides' },
+    { dt: 'Designed', dd: 'Figma', small: 'Between night rides' },
   ] as { dt: string; dd?: string; small: string; swatches?: boolean }[],
   bye: ['Thanks for riding', 'along.'],
   copyright: '© 2026 Rajarathinam M',

@@ -14,4 +14,5 @@ const pad = (n: number) => String(n).padStart(2, '0');
    <div class="vk"><div class="fig" tabindex="0" role="group" aria-roledescription="3D model" aria-label="Interactive model. Drag sideways or use the arrow keys to turn it; tap or press Enter to pull the layers apart."><svg viewBox="0 -62 330 262" aria-hidden="true"></svg><span class="fig-hint" aria-hidden="true">← Drag to turn →</span></div><div class="kpi"><b>{t.kpi.value}</b><span>{t.kpi.label}</span></div></div><ul class="imp">{t.impact.map(([k, v]) => <li><button type="button" class="imp-b" aria-pressed="false"><span>{k}</span><b>{v}</b></button></li>)}</ul>
    <a class="cta2" href={`/work/${t.slug}`}>{work.cta} <small aria-hidden="true">→</small></a></div></div></article>
  ))}
+ <a class="gg-link" href={work.garage.href}><span class="gg-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20V10l9-6 9 6v10"/><path d="M7 20v-7h10v7M7 16h10"/></svg></span><span class="gg-t"><small>{work.garage.eyebrow}</small><b>{work.garage.title}</b><span>{work.garage.text}</span></span><span class="gg-go">{work.garage.cta} <i aria-hidden="true">→</i></span></a>
 </section></div>
