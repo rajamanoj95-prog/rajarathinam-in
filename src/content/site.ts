@@ -43,13 +43,13 @@ export type Reading = {
 };
 
 export const hero = {
-  hello: 'Hello, I am Raja',
+  hello: "Hi, I'm Raja, a product designer",
   headline: ['I make complex products', 'feel simple.'], // second part is in accent
-  role: 'Product Designer @ Design Tribe',
+  role: 'Currently at Design Tribe Studio',
   cue: 'Scroll to ride',
   readings: [
-    { eye: '', line: '', value: '3+', unit: 'Years', sub: 'AI B2B SaaS • Retail CPG', pos: 'top:92px',
-      spec: [{ dt: 'Designing since', dd: 'Jan 2023', small: 'Intern to Product Designer' }, { dt: 'Open to work in', dd: 'Bengaluru, India', small: 'Hybrid · In-office · Remote' }] },
+    { eye: '', line: '', value: '3+', unit: 'Years', sub: 'in AI, B2B SaaS and retail & CPG', pos: 'top:92px',
+      spec: [] },
     { eye: 'Projects shipped', line: 'Turning ideas into experiences', value: '5+', unit: 'Projects', sub: 'Solving problems through design', pos: 'bottom:64px',
       spec: [{ dt: 'Shipped', dd: 'To production' }, { dt: 'Owned', dd: 'Research to handoff' }] },
     { eye: 'Design at scale', line: 'Designing for leading grocers', value: '15', unit: 'of top 30', sub: 'Enabling smarter retail experiences', pos: 'bottom:60px', center: true,
