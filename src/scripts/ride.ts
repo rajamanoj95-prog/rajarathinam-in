@@ -56,6 +56,15 @@ export function initRide(fallback: () => void) {
     const beam = new T.Mesh(new T.ConeGeometry(1.6, 7, 14, 1, true), beamM); beam.rotation.x = Math.PI / 2; beam.position.set(0, 1.1, -4.4); lean.add(beam);
     scene.add(bike);
 
+    // optional real models: if /models/bike.glb exists (generated in Scenario, see the build notes) it replaces the hairline bike.
+    // Nothing is fetched until the file is confirmed, so the hairline version stays as the fallback and costs no request when absent.
+    fetch('/models/bike.glb', { method: 'HEAD' }).then(async (r) => {
+      if (!r.ok || !(r.headers.get('content-type') || '').match(/gltf|octet/)) return;
+      const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
+      const g = await new GLTFLoader().loadAsync('/models/bike.glb');
+      lean.clear(); g.scene.rotation.y = Math.PI; lean.add(g.scene);
+    }).catch(() => {});
+
     // chai cups
     const cups: { m: import('three').Mesh; d: number; x: number }[] = [];
     const cupG = new T.CylinderGeometry(0.34, 0.24, 0.5, 9);
