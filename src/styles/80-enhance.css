@@ -18,7 +18,7 @@
 .b0 .now{display:flex;align-items:center;gap:8px;margin:8px 0 0;font:var(--f-small);color:var(--mute)}
 .b0 .now b{font-weight:500;color:var(--ink)}
 .dot{flex:none;width:8px;height:8px;border-radius:50%;background:#1fa45a;box-shadow:0 0 0 4px color-mix(in srgb,#1fa45a 18%,transparent)}
-.pod{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;margin-top:22px;padding:14px 16px 12px;min-width:min(260px,100%);border:1px solid var(--bd);border-radius:16px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pod{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;margin-top:22px;padding:14px 16px 12px;min-width:min(260px,100%);border:1px solid var(--bd);border-radius:16px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);}
 .pod:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .pod .pod-l{font:var(--f-label);letter-spacing:.1em;text-transform:uppercase;color:var(--acc-ink,var(--acc))}
 .pod .big{display:block;margin:8px 0 6px;font:300 clamp(44px,13vw,60px)/.95 var(--num);letter-spacing:-.025em}
@@ -30,7 +30,7 @@
 .pips{display:flex;gap:6px;margin-top:12px}
 .pips i{width:16px;height:3px;border-radius:2px;background:var(--bd);transition:background .2s}
 .pips i.on{background:var(--acc)}
-@media (hover:hover){.pod:hover{border-color:var(--ink)}}
+
 @media (max-height:700px){.b0{top:72px}.pod{margin-top:14px;padding:10px 14px}.pod .big{font-size:42px}}
 @media (min-width:600px) and (max-width:1023px){.b0{top:120px}}
 @media (min-width:1024px){.b0 .hi{font-size:30px}.b0 .line{font-size:18px}.pod{margin-top:28px}}

@@ -1,7 +1,5 @@
-// Hero: one screen. The dial sits at its first per-breakpoint placement; the needle cycles the four readings
-// (auto every 3.2 s while on screen, tap to step, paused on hover/focus, off with reduced motion).
+// Hero: one screen. The dial sits at its per-breakpoint placement; the needle sweeps once to the one still reading.
 import { $, root, ns, reduce, TQ, PQ, isD, isT, isP, S0, SW, pt, sector } from './core';
-import { play } from './sound';
 
 type Place = { x: number; y: number; r: number; s: number; f: number };
 /** phone: 393 x 659 viewBox */
@@ -40,12 +38,12 @@ export function initHero() {
     tk.appendChild(l);
   }
 
-  const menu = $('menu'), dial = $('dial'), needle = $('needle'), seg = $('seg'), pod = $('pod');
-  const R = JSON.parse($('readings').textContent!) as { lcd: string; value: string; unit: string; sub: string; f: number }[];
-  const lcd = $('podL'), rv = $('rv'), ru = $('ru'), rs = $('rs'), pips = [...pod.querySelectorAll('.pips i')];
-  let cur = 0, shown = R[0].f, target = R[0].f, running = false, lastT = 0;
+  const menu = $('menu'), dial = $('dial'), needle = $('needle'), seg = $('seg');
+  const R = JSON.parse($('readings').textContent!) as { f: number }[];
+  // one still reading: the needle sweeps up to it once, then rests
+  let shown = 0, lastT = 0;
+  const target = R[0].f;
 
-  // the dial keeps its first placement; only the needle moves, reading by reading
   function place() {
     const A = heroQ()[0];
     dial.setAttribute('transform', `translate(${A.x} ${A.y}) rotate(${A.r}) scale(${A.s})`);
@@ -57,36 +55,11 @@ export function initHero() {
   }
   function tick(now: number) {
     const dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 1 / 60; lastT = now;
-    shown += (target - shown) * (reduce.matches ? 1 : 1 - Math.exp(-dt / 0.22));
+    shown += (target - shown) * (1 - Math.exp(-dt / 0.35));
     if (Math.abs(target - shown) < 0.0004) shown = target;
     needleTo(shown);
-    if (shown !== target) requestAnimationFrame(tick); else { running = false; lastT = 0; }
+    if (shown !== target) requestAnimationFrame(tick);
   }
-  function show(i: number, byHand = false) {
-    cur = (i + R.length) % R.length; const r = R[cur];
-    pod.classList.add('roll');
-    setTimeout(() => {
-      lcd.textContent = r.lcd; rv.textContent = r.value; ru.textContent = r.unit; rs.textContent = r.sub;
-      pips.forEach((p, k) => p.classList.toggle('on', k === cur));
-      pod.classList.remove('roll');
-    }, reduce.matches ? 0 : 180);
-    pod.setAttribute('aria-label', `Reading ${cur + 1} of ${R.length}: ${r.value} ${r.unit}, ${r.sub}. Show the next reading`);
-    // sweep down a little, then up to the value, like a real needle settling
-    target = r.f;
-    if (!running) { running = true; requestAnimationFrame(tick); }
-    if (byHand) play('reading');
-  }
-
-  // auto-cycle while the hero is on screen and nobody is interacting; never with reduced motion
-  let auto = 0, onScreen = true, paused = false;
-  const schedule = () => { clearTimeout(auto); if (!reduce.matches && onScreen && !paused && !document.hidden) auto = window.setTimeout(() => { show(cur + 1); schedule(); }, 3200); };
-  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; schedule(); }).observe(pod);
-  document.addEventListener('visibilitychange', schedule);
-  pod.addEventListener('click', () => { show(cur + 1, true); schedule(); });
-  pod.addEventListener('pointerenter', () => { paused = true; clearTimeout(auto); });
-  pod.addEventListener('pointerleave', () => { paused = false; schedule(); });
-  pod.addEventListener('focus', () => { paused = true; clearTimeout(auto); });
-  pod.addEventListener('blur', () => { paused = false; schedule(); });
 
   let idle = 0;
   function onScroll() {
@@ -102,6 +75,6 @@ export function initHero() {
 
   return {
     relayout,
-    start() { place(); needleTo(shown); onScroll(); schedule(); },
+    start() { place(); if (reduce.matches) shown = target; needleTo(shown); onScroll(); if (shown !== target) setTimeout(() => requestAnimationFrame(tick), 250); },
   };
 }

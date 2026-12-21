@@ -1,0 +1,55 @@
+/* Dial navigator (scripts/nav.ts): docked mini dial + full-screen half-dial of sections. Sound toggle lives in its footer. */
+.dock{position:fixed;z-index:6;right:0;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 72px);width:48px;height:96px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;
+ opacity:0;transform:translateX(56px);pointer-events:none;transition:opacity .3s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.dock.on{opacity:1;transform:none;pointer-events:auto}
+.dock svg{display:block;width:100%;height:100%;overflow:visible}
+.dock:focus-visible{outline:none}.dock:focus-visible .d-face{stroke:var(--acc);stroke-width:2}
+.d-face{fill:color-mix(in srgb,var(--bg) 90%,transparent);stroke:var(--bd);stroke-width:1;filter:drop-shadow(-2px 4px 10px rgb(0 0 0/.08))}
+.d-tk{stroke:var(--ln);stroke-opacity:.35;stroke-width:.8;vector-effect:non-scaling-stroke}
+.d-seg{fill:var(--acc);fill-opacity:.9}
+.d-dot{fill:var(--bd);transition:fill .2s}.d-dot.on{fill:var(--acc)}
+.dock g line{stroke:var(--acc);stroke-width:1.6;stroke-linecap:round}.dock g circle{fill:var(--acc)}
+.d-hub{fill:var(--bg);stroke:var(--acc);stroke-width:1.4}
+@media (hover:hover){.dock:hover .d-face{stroke:var(--ink)}}
+[data-theme=dark] .d-face{filter:none}
+
+/* the open dial */
+.menu.dn{padding:max(88px,calc(env(safe-area-inset-top) + 72px)) 20px max(20px,env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.dn .m-lbl{position:relative;z-index:1;display:flex;flex-direction:column;gap:4px}
+.dn .m-lbl span{text-transform:none;letter-spacing:0;font:var(--f-caption);color:var(--mute)}
+.dn-svg{position:absolute;inset:0;width:100%;height:100%;animation:dnIn .45s cubic-bezier(.2,.8,.2,1) both;transform-origin:100% 50%}
+@keyframes dnIn{from{opacity:0;transform:scale(.6)}}
+.g-face{fill:var(--bg);stroke:none}
+.g-rim{fill:none;stroke:var(--ln);stroke-opacity:.5;stroke-width:1}
+.g-in{fill:none;stroke:var(--ln);stroke-opacity:.12;stroke-width:1}
+.g-tk{stroke:var(--ln);stroke-opacity:.35;stroke-width:.8;stroke-linecap:round;transition:stroke .2s,stroke-opacity .2s}
+.g-tk.maj{stroke-opacity:.8;stroke-width:1.2}
+.g-tk.lit{stroke:var(--acc);stroke-opacity:.9}
+.g-seg{fill:var(--acc);fill-opacity:.14}
+.g-needle line{stroke:var(--acc);stroke-width:1.6;stroke-linecap:round}.g-needle circle,.g-needle path{fill:var(--acc)}
+.g-hub{fill:var(--bg);stroke:var(--acc);stroke-width:1.4}.g-pin{fill:var(--acc)}
+[data-theme=dark] .g-needle,[data-theme=dark] .g-seg{filter:drop-shadow(0 0 4px var(--acc))}
+.dn-list{position:absolute;inset:0;margin:0;padding:0;list-style:none;pointer-events:none}
+.dn-list li{position:absolute;transform:translate(-100%,-50%);animation:labIn .4s cubic-bezier(.2,.8,.2,1) both;pointer-events:auto}
+@keyframes labIn{from{opacity:0;transform:translate(calc(-100% + 14px),-50%)}}
+.dn-list button{all:unset;box-sizing:border-box;display:flex;align-items:baseline;gap:8px;padding:10px 4px 10px 12px;min-height:44px;cursor:pointer;color:var(--mute);white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.dn-list small{font:var(--f-label);letter-spacing:.06em}
+.dn-list span{font:var(--f-h3);letter-spacing:-.01em;transition:color .15s,transform .2s cubic-bezier(.2,.8,.2,1);display:inline-block}
+.dn-list button.past span{color:var(--ink)}
+.dn-list button.hot span{color:var(--acc-ink,var(--acc));transform:translateX(-4px)}
+.dn-list button.hot small{color:var(--acc-ink,var(--acc))}
+.dn-list button:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:8px}
+@media (hover:hover){.dn-list button:hover span{color:var(--ink)}}
+.dn .m-foot{position:relative;z-index:1;margin-top:auto;align-items:center}
+.dn .sound{position:static;flex:none}
+@media (prefers-reduced-motion: reduce){.dock,.dn-svg,.dn-list li{transition:none;animation:none}}
+@media (min-width:1024px){.dock{bottom:50%;transform:translate(56px,50%)}.dock.on{transform:translateY(50%)}.dn .m-foot{max-width:none}}
+.dn-hint{position:relative;z-index:1;margin:auto 0 12px;font:var(--f-caption);color:var(--mute);pointer-events:none}
+.dn .m-foot{margin-top:0}
+
+/* Contact closes the About part: no rule above it, contact rows first, then the resume with a plain primary button */
+.chai{border-top:0}
+.chai .ct-list{margin:20px 0 24px}
+.ign .ign-skip{margin:16px 0 18px;border:0;background:var(--acc-ink,var(--acc));color:#fff;font:var(--f-btn)}
+.ign .ign-skip span{font-size:18px}
+@media (hover:hover){.ign .ign-skip:not(:disabled):hover{background:var(--ink);color:var(--bg)}}

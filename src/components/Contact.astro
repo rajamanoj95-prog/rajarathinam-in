@@ -1,5 +1,6 @@
 ---
-// Contact ("Chai stop"): handlebar switch downloads the resume (OFF -> RUN -> START), plain download fallback, contact rows with Copy.
+// Contact, closing the About part of the page: contact rows with Copy, then the resume. A plain "Download resume" button
+// comes first (friend's review: the switch alone was unclear); the handlebar switch below it is the optional, fun way.
 import { contact, contactSection as c, resume } from '../content/site';
 const ICON = {
   phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/>',
@@ -10,8 +11,15 @@ const ICON = {
 <section class="chai" id="contact" aria-labelledby="ct-h">
  <div class="tr-head"><div><span class="ride">{c.eyebrow}</span><h2 id="ct-h">{c.title}</h2></div></div>
  <p class="gg-sub">{c.sub}</p>
+ <ul class="ct-list">
+  {(['phone', 'email'] as const).map((k) => (
+  <li><a href={contact[k].href}><span class="ct-ic" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={ICON[k]} /></span><span class="ct-t"><small>{contact[k].label}</small><b>{contact[k].display}</b></span></a><button type="button" class="ct-cp" data-c={contact[k].copy} aria-label={`Copy ${contact[k].label.toLowerCase()}`}>Copy</button></li>
+  ))}
+  <li><a href={contact.linkedin.href} target="_blank" rel="noopener"><span class="ct-ic" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={ICON.linkedin} /></span><span class="ct-t"><small>{contact.linkedin.label}</small><b>{contact.linkedin.display}</b></span></a><span class="ct-go" aria-hidden="true">↗</span></li>
+ </ul>
  <div class="ign" id="resumeBox" data-href={resume.href} data-file={resume.filename}>
   <div class="ign-top"><div><p class="nt-k"><i></i>Ignition</p><h3>Resume</h3></div><p class="ign-meta">{resume.meta[0]}<br>{resume.meta[1]}</p></div>
+  <button type="button" class="ign-skip" id="igSkip">{c.skip} <span aria-hidden="true">↓</span></button>
   <svg class="sc" id="sc" role="group" viewBox="40 14 280 198" aria-label="Handlebar switch. Push the engine switch through RUN to START to download the resume">
    <path class="l3 dash" d="M-4 136 H344"/><circle class="l3" cx="166" cy="78" r="58"/>
    <g class="unit">
@@ -40,12 +48,5 @@ const ICON = {
   </svg>
   <p class="ign-how" set:html={c.how} />
   <div class="ign-lcd"><p id="igHint" aria-live="polite">Off · <b>Push to START</b></p><div class="ign-lamps" id="igLamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
-  <button type="button" class="ign-skip" id="igSkip">{c.skip} <span aria-hidden="true">↓</span></button>
- </div>
- <ul class="ct-list">
-  {(['phone', 'email'] as const).map((k) => (
-  <li><a href={contact[k].href}><span class="ct-ic" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={ICON[k]} /></span><span class="ct-t"><small>{contact[k].label}</small><b>{contact[k].display}</b></span></a><button type="button" class="ct-cp" data-c={contact[k].copy} aria-label={`Copy ${contact[k].label.toLowerCase()}`}>Copy</button></li>
-  ))}
-  <li><a href={contact.linkedin.href} target="_blank" rel="noopener"><span class="ct-ic" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={ICON.linkedin} /></span><span class="ct-t"><small>{contact.linkedin.label}</small><b>{contact.linkedin.display}</b></span></a><span class="ct-go" aria-hidden="true">↗</span></li>
- </ul>
+  </div>
 </section>

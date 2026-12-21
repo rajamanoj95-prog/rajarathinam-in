@@ -23,9 +23,9 @@ export const resume = {
   meta: ['PDF · 1 page', '0.7 MB'],
 };
 
-// Menu "Route": label + element id it scrolls to
+// Dial navigator: label + element id it scrolls to, top to bottom (the needle reads these like speeds)
 export const stops: [string, string][] = [
-  ['Start', 'top'],
+  ['Intro', 'top'],
   ['Selected work', 'work'],
   ['Testimonials', 'notes'],
   ['About', 'about'],
@@ -40,20 +40,13 @@ export type Reading = {
 };
 
 export const hero = {
-  hello: "Hi, I'm Raja",
-  headline: ['I make complex products', 'feel simple.'], // second part is in accent
-  // who + what + domains in one line (friend's review, Dec 20); no start date, no location
-  line: { years: '3+ years', rest: 'designing for AI, B2B SaaS and retail & CPG' },
+  // who + what first, then the years and domains (friend's review). Raja's "feel simple" line moves into the sentence.
+  headline: ["Hi, I'm Raja,", 'a product designer.'], // second part is in accent
+  line: { years: '3+ years', rest: 'making complex products feel simple, across AI, B2B SaaS and retail & CPG.' },
   current: { label: 'Currently at', org: 'Design Tribe Studio' },
   cue: 'Scroll to ride',
-  podHint: 'Tap the dial for the next reading',
-  // the pod cycles these on one screen; f = where the needle sits on the scale
-  readings: [
-    { lcd: 'Experience', value: '3+', unit: 'Years', sub: 'Designing products', f: 3 / 6 },
-    { lcd: 'Projects shipped', value: '5+', unit: 'Projects', sub: 'Shipped to production', f: 5 / 8 },
-    { lcd: 'Design at scale', value: '15', unit: 'of top 30', sub: 'Global grocers use my work', f: 15 / 30 },
-    { lcd: 'Real-world reach', value: '140K', unit: 'Stores', sub: 'Retail stores worldwide', f: 140 / 160 },
-  ],
+  // one still reading on the hero dial (the dial is the site's navigator now); the rest live in the footer's trip summary
+  reading: { lcd: 'Design at scale', value: '15', unit: 'of top 30', sub: 'Global grocers use my work', f: 15 / 30 },
 };
 
 export const how = {
@@ -179,9 +172,9 @@ export const testimonials = {
 
 export const contactSection = {
   eyebrow: 'Chai stop',
-  title: 'Contact',
+  title: 'Say hello',
   sub: "Open to product design roles. Let's talk over chai.",
-  how: '<b>Turn the key to get my resume:</b> push the switch to START, or tap it.',
+  how: '<b>Or start it the rider\'s way:</b> push the switch through RUN to START.',
   skip: 'Download resume',
 };
 

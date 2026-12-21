@@ -1,8 +1,8 @@
 ---
-// Hero: one screen. Intro on top, the speedometer pod below it; the needle cycles the four readings by itself
-// (tap the dial or the reading to step). The loader's dial lands on #dial. Placements per breakpoint: scripts/hero.ts.
+// Hero: one screen. Who + what on top, then one still reading on the speedometer below it.
+// The loader's dial lands on #dial; past the hero it lives on as the docked navigator (scripts/nav.ts).
 import { hero } from '../content/site';
-const R = hero.readings;
+const R = hero.reading;
 ---
 <div class="track" id="track">
  <section class="stage" aria-label="Intro">
@@ -27,18 +27,16 @@ const R = hero.readings;
    </g></g>
   </svg>
   <div class="blk b0" id="b0">
-   <p class="hi">{hero.hello}</p>
    <h1 class="hl">{hero.headline[0]}<br><em>{hero.headline[1]}</em></h1>
    <p class="line"><b>{hero.line.years}</b> {hero.line.rest}</p>
    <p class="now"><span class="dot" aria-hidden="true"></span>{hero.current.label} <b>{hero.current.org}</b></p>
-   <button type="button" class="pod" id="pod" aria-label={`Reading 1 of ${R.length}: ${R[0].value} ${R[0].unit}, ${R[0].sub}. Show the next reading`}>
-    <span class="pod-l" id="podL">{R[0].lcd}</span>
-    <span class="big"><b id="rv">{R[0].value}</b> <span class="u" id="ru">{R[0].unit}</span></span>
-    <span class="sub" id="rs">{R[0].sub}</span>
-    <span class="pips" aria-hidden="true">{R.map((_, i) => <i class:list={{ on: i === 0 }}></i>)}</span>
-   </button>
+   <div class="pod" id="pod">
+    <span class="pod-l">{R.lcd}</span>
+    <span class="big"><b>{R.value}</b> <span class="u">{R.unit}</span></span>
+    <span class="sub">{R.sub}</span>
+   </div>
   </div>
-  <script type="application/json" id="readings" set:html={JSON.stringify(R)} />
+  <script type="application/json" id="readings" set:html={JSON.stringify([R])} />
   <div class="cue" aria-hidden="true"><span>{hero.cue}</span><i></i></div>
  </section>
 </div>

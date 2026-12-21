@@ -1,6 +1,6 @@
 ---
-// Fixed header (theme headlight, resume shortcut, route menu), the full-screen "Route" menu and the persistent sound pill.
-import { contact, hero } from '../content/site';
+// Fixed header (theme, resume, menu), the dial navigator (full-screen half-dial of sections) and its docked mini dial.
+import { contact } from '../content/site';
 ---
 <header>
  <span class="logo">RAJA<i></i></span>
@@ -15,10 +15,12 @@ import { contact, hero } from '../content/site';
   <svg class="i-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
  </button>
 </header>
-<nav class="menu" id="menu" aria-label="Site" hidden>
- <p class="m-lbl">Route</p>
- <ol class="route" id="route"></ol>
- <div class="m-foot"><span>{contact.email.display}</span><span id="mLoc"></span></div>
+<nav class="menu dn" id="menu" aria-label="Sections" hidden>
+ <p class="m-lbl">Where to?</p>
+ <svg class="dn-svg" id="dnSvg" aria-hidden="true"></svg>
+ <ol class="dn-list" id="dnList"></ol>
+ <p class="dn-hint">Tap a section, or drag the needle onto one.</p>
+ <div class="m-foot"><span>{contact.email.display}</span><button class="sound" id="sound" type="button" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="sl">SOUND OFF</span></button></div>
 </nav>
-<div class="cue-g" id="cueG" aria-hidden="true"><i></i><span>{hero.cue}</span></div>
-<button class="sound" id="sound" type="button" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="sl">SOUND OFF</span></button>
+<!-- docked half-dial: the needle follows your scroll; tap it to open the navigator above -->
+<button class="dock" id="dock" type="button" aria-controls="menu" aria-expanded="false" aria-label="Sections"><svg viewBox="0 0 48 96" id="dockSvg" aria-hidden="true"></svg></button>
