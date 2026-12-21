@@ -27,8 +27,9 @@ export const resume = {
 export const stops: [string, string][] = [
   ['Start', 'top'],
   ['Selected work', 'work'],
-  ['How I work', 'howStart'],
+  ['AI Playground', 'garage'],
   ['About', 'about'],
+  ['How I work', 'howStart'],
   ['Tool stack', 'tools'],
   ['Testimonials', 'notes'],
   ['Contact', 'contact'],
@@ -46,11 +47,14 @@ export const hero = {
   // friend's review (Dec 20): who + what + domains first; no start date, no location, company as a small line
   hello: "Hi, I'm Raja",
   headline: ['I make complex products', 'feel simple.'], // second part is in accent
-  role: 'Product designer, 3+ years in AI, B2B SaaS and retail & CPG.',
+  role: 'Product designer with 3+ years in',
   current: ['Currently at', 'Design Tribe Studio'],
   // tell-tale lamps on the first reading: the three domains, lit one after another
   lamps: ['AI', 'B2B SaaS', 'Retail & CPG'],
   workLink: 'See selected work',
+  // tappable reading bar at the foot of the hero (each jumps to that reading)
+  bar: ['3+ yrs', '5+ projects', '15 of 30', '140K stores'],
+  opener: { eyebrow: 'Route ahead', title: 'Selected work', text: 'Two products I designed end to end, from research to handoff. Open a trip, turn the model, then read the case study.' },
   cue: 'Scroll to ride',
   readings: [
     { eye: '', line: '', value: '3+', unit: 'Years', sub: 'Designing products', pos: 'top:92px', spec: [] },
@@ -88,23 +92,22 @@ export const how = {
 };
 
 export type Trip = {
-  slug: string; fig: 'share' | 'agent'; title: string; summary: string;
+  slug: string; fig: 'share' | 'agent'; blurb: string; title: string; summary: string;
   kpi: { value: string; label: string };
   impact: [string, string][]; // [label, value]; the 3rd row shows on desktop and on the case page
 };
 
 export const work = {
   eyebrow: 'Trips',
-  title: 'Selected work',
+  title: 'Case studies',
   cta: 'View case study',
-  garage: { eyebrow: 'Garage', title: 'AI Playground', text: 'Side projects and experiments with AI, built after hours.', cta: 'Open the garage', href: '/playground' },
   trips: [
-    { slug: 'secure-sharing', fig: 'share',
+    { slug: 'secure-sharing', fig: 'share', blurb: "Share live boards with brand partners without exposing data they haven't licensed.",
       title: 'Building Secure Cross-Organisation Collaboration into a Retail-CPG Analytics Platform',
       summary: "Retailers needed to share live boards with brand partners without exposing data those partners hadn't licensed. I designed the sharing, access and partner-view flows end to end.",
       kpi: { value: '40% → <2%', label: 'of shared boards broke on opening. Target: under 2%.' },
       impact: [['Time to share a board', '30–45 → <2 min'], ['Picking recipients', '700+ users → 1 group'], ['Restricted data shown to unlicensed partners', '0']] },
-    { slug: 'agentic-workflows', fig: 'agent',
+    { slug: 'agentic-workflows', fig: 'agent', blurb: 'Scheduled AI agents run the weekly analysis and hand category teams their next actions.',
       title: 'Agentic Workflows: Designing AI-Powered Analytical Automation for a Connected Retail Platform',
       summary: 'Category teams spent hours each week analysing data by hand. I designed a framework where scheduled AI agents run the analysis, surface opportunities and suggest next actions.',
       // OPEN ITEM: Raja to supply the real "after" value for this trip
@@ -133,13 +136,27 @@ export const about = {
   ],
 };
 
+// AI Playground ("Garage"): a door that rolls up on tap, three crates inside. OPEN ITEM: the bays are placeholders until Raja has AI projects.
+export const garage = {
+  eyebrow: 'Garage',
+  title: 'AI Playground',
+  sub: 'Side projects and experiments with AI, built after hours. Open the door and see what is on the bench.',
+  open: 'Open the garage', close: 'Close the door', hint: 'Tap a crate to see what is inside.',
+  more: { label: 'Enter the garage', href: '/playground' },
+  bays: [
+    { n: '01', title: 'Exploration title', text: 'One line on what you built with AI, and what it taught you about designing for it.', meta: 'Opening soon' },
+    { n: '02', title: 'Exploration title', text: 'One line on the problem you poked at, and the prototype that came out of it.', meta: 'Opening soon' },
+    { n: '03', title: 'Exploration title', text: 'One line on an experiment, a pattern or a small AI tool you made for yourself.', meta: 'Opening soon' },
+  ],
+};
+
 // Daily tool stack. OPEN ITEM: Raja to confirm and extend this list (only tools already named on the site are here).
 export const tools = {
-  eyebrow: 'Toolbox',
+  eyebrow: 'Switchgear',
   title: 'Daily tool stack',
-  sub: 'What sits on the bench every day.',
+  sub: 'Flip a switch to see what each tool does for me.',
   items: [
-    { n: 'Figma', d: 'Design and prototyping', ic: '<rect x="8" y="3" width="8" height="6" rx="3"/><rect x="8" y="9" width="8" height="6" rx="3"/><rect x="8" y="15" width="8" height="6" rx="3" /><rect x="2" y="9" width="6" height="6" rx="3" transform="translate(6 -6)"/>' },
+    { n: 'Figma', d: 'Design and prototyping, from first flow to handoff', ic: '<rect x="8" y="3" width="8" height="6" rx="3"/><rect x="8" y="9" width="8" height="6" rx="3"/><rect x="8" y="15" width="8" height="6" rx="3" /><rect x="2" y="9" width="6" height="6" rx="3" transform="translate(6 -6)"/>' },
     { n: 'Claude', d: 'Thinking partner, research and copy', ic: '<path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/>' },
     { n: 'Claude Code', d: 'Building working prototypes and this site', ic: '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/>' },
   ],
@@ -188,7 +205,7 @@ export const contactSection = {
   title: 'Contact',
   sub: "Open to product design roles. Let's talk over chai.",
   how: 'Push the top switch through <b>RUN</b> to <b>START</b>, or just tap it. Sound on for the thump.',
-  skip: 'Download resume anyway',
+  skip: 'Download resume (PDF)',
 };
 
 export const plate = {

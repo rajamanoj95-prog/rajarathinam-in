@@ -1,0 +1,12 @@
+---
+// Hero -> Selected work hand-off. After the last reading the dial keeps spinning like a wheel as it rises and shrinks, then its rim
+// opens out flat into the dashed lane above "Selected work" (scripts/opener.ts). Gives the work section a screen of its own before the trips.
+import { hero } from '../content/site';
+const o = hero.opener;
+---
+<div class="op-track" id="opener"><section class="intro opener" id="opSec" aria-labelledby="op-h">
+ <svg class="fx" id="opFx" viewBox="0 0 393 659" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="opDial"><use href="#dialArt"/></g><path id="opRing" fill="none" stroke="var(--ln)"/><circle id="opDot" r="4" fill="var(--acc)"/></svg>
+ <svg class="road" id="opRoad" viewBox="0 0 353 12" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="6" x2="353" y2="6" id="opLane" stroke="var(--ln)" stroke-opacity=".35" stroke-width="2" stroke-dasharray="22 16"/><circle cx="6" cy="6" r="4" fill="var(--acc)"/></svg>
+ <div class="in-head"><span class="ride">{o.eyebrow}</span><h2 id="op-h">{o.title}</h2></div>
+ <p class="stmt">{o.text}</p>
+</section></div>

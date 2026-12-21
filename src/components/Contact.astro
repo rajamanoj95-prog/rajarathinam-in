@@ -11,7 +11,9 @@ const ICON = {
  <div class="tr-head"><div><span class="ride">{c.eyebrow}</span><h2 id="ct-h">{c.title}</h2></div></div>
  <p class="gg-sub">{c.sub}</p>
  <div class="ign" id="resumeBox" data-href={resume.href} data-file={resume.filename}>
-  <div class="ign-top"><div><p class="nt-k"><i></i>Ignition</p><h3>Resume</h3></div><p class="ign-meta">{resume.meta[0]}<br>{resume.meta[1]}</p></div>
+  <div class="ign-top"><div><p class="nt-k"><i></i>Resume</p><h3>Download my resume</h3></div><p class="ign-meta">{resume.meta[0]}<br>{resume.meta[1]}</p></div>
+  <button type="button" class="ign-skip" id="igSkip">{c.skip} <span aria-hidden="true">↓</span></button>
+  <p class="ign-or"><span>or start it the rider's way</span></p>
   <svg class="sc" id="sc" role="group" viewBox="40 14 280 198" aria-label="Handlebar switch. Push the engine switch through RUN to START to download the resume">
    <path class="l3 dash" d="M-4 136 H344"/><circle class="l3" cx="166" cy="78" r="58"/>
    <g class="unit">
@@ -40,7 +42,6 @@ const ICON = {
   </svg>
   <p class="ign-how" set:html={c.how} />
   <div class="ign-lcd"><p id="igHint" aria-live="polite">Off · <b>Push to START</b></p><div class="ign-lamps" id="igLamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
-  <button type="button" class="ign-skip" id="igSkip">{c.skip} <span aria-hidden="true">↓</span></button>
  </div>
  <ul class="ct-list">
   {(['phone', 'email'] as const).map((k) => (

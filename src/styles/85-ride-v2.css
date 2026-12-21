@@ -73,3 +73,80 @@
 @media (prefers-reduced-motion: reduce){.lamps i{animation:none;background:var(--acc)}.hero-work span{animation:none}}
 @media (min-width:600px){.tools,.pit{max-width:720px;padding-left:40px;padding-right:40px}}
 @media (min-width:1024px){.tools,.pit{max-width:none;padding-left:var(--gx,64px);padding-right:var(--gx,64px)}.tl{grid-template-columns:repeat(3,1fr)}.pl-btn{right:32px}}
+
+/* ---- Dec 21 pass 2 ---- */
+/* hero: sentence + domain lamps, reading bar at the foot, "currently at" tucked above it */
+.cue{display:none}
+.b0 .line{margin:0}
+.b0 .lamps{margin-top:10px}
+.b0 .hero-work{margin-top:12px}
+.blk{cursor:pointer}.blk a{cursor:pointer}
+.stage .now{position:absolute;z-index:3;left:20px;right:20px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 100px);display:flex;align-items:center;gap:8px;margin:0;font:var(--f-small);color:var(--mute);opacity:var(--now,1);transition:opacity .3s}
+.stage .now b{font-weight:500;color:var(--ink)}
+.reads{position:absolute;z-index:3;left:20px;right:20px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 52px);display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--bd);border-radius:12px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);overflow:hidden}
+.reads button{all:unset;box-sizing:border-box;position:relative;display:grid;place-items:center;min-height:44px;padding:0 4px;font:var(--f-label);letter-spacing:.04em;color:var(--mute);cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent;transition:color .2s}
+.reads button+button{border-left:1px solid var(--bd)}
+.reads button::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:2px;border-radius:2px;background:var(--acc);transform:scaleX(0);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.reads button.on{color:var(--ink)}.reads button.on::after{transform:none}
+.reads button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+@media (min-width:1024px){.stage .now{left:var(--gx,64px);bottom:128px}.reads{left:var(--gx,64px);right:auto;width:420px;bottom:64px}}
+
+/* hand-off opener: a screen of its own between the hero and the trips */
+.op-track{position:relative;height:calc(100svh + 140svh + 40svh);margin-top:-100svh}
+.opener{z-index:1;--rv:0}
+
+/* work cards: the short description is shown whole (1–2 lines), never clamped */
+.trips .sum,.trips .wk .sum{display:block!important;-webkit-line-clamp:none!important;overflow:visible!important}
+
+/* ---- Garage on the home page ---- */
+.gar{max-width:480px;margin:0 auto;padding:var(--sec-t) 20px 48px;position:relative;z-index:2;background:var(--bg)}
+.gar-box{border:1px solid var(--bd);border-radius:20px;overflow:hidden;background:color-mix(in srgb,var(--ink) 4%,var(--bg))}
+.gar-fig{overflow:hidden;transform-origin:50% 72%}
+.gar-fig svg{display:block;width:100%;height:auto;transform-origin:50% 76%;transition:transform 1.2s cubic-bezier(.3,0,.1,1)}
+.gar-box.open .gar-fig svg{transform:scale(1.32) translateY(-3%)}
+.gar-fig{aspect-ratio:353/300;position:relative}
+.slat{transition:transform 1s cubic-bezier(.55,0,.25,1) var(--d);transform:translateY(0)}
+.gar-box.open .slat{transform:translateY(calc(var(--i) * -21.2px))}
+.gar-handle{transition:transform 1s cubic-bezier(.55,0,.25,1);transform:translateY(0)}
+.gar-box.open .gar-handle{transform:translateY(-148px);opacity:0}
+.gar-lamp{opacity:.25;transition:opacity .6s .5s}.gar-box.open .gar-lamp{opacity:1}
+.crate{cursor:default;outline:none;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.crate rect{transition:fill .2s,stroke .2s}
+.gar-box.open .crate{cursor:pointer}
+.gar-box.open .crate:hover rect,.crate.on rect{stroke:var(--acc);fill:color-mix(in srgb,var(--acc) 10%,var(--bg))}
+.crate:focus-visible rect{stroke:var(--acc);stroke-width:2}
+.gar-card{padding:16px 18px 4px;border-top:1px solid var(--bd);background:var(--bg)}
+.gar-k{display:flex;align-items:center;gap:8px;margin:0 0 8px;font:var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.gar-k i{width:6px;height:6px;border-radius:50%;background:var(--bd);transition:background .3s}.gar-box.open .gar-k i{background:var(--acc);box-shadow:0 0 8px var(--acc)}
+.gar-card h3{margin:0;font:var(--f-h4)}
+.gar-card p:last-child{margin:6px 0 0;font:var(--f-small);color:var(--mute);min-height:0}
+.gar-act{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 18px 18px;background:var(--bg)}
+.gar-btn{height:46px;padding:0 20px;border:0;border-radius:12px;background:var(--acc-ink,var(--acc));color:#fff;font:var(--f-btn);cursor:pointer}
+.gar-more{font:var(--f-btn);color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:3px}
+.gar-more[hidden]{display:none}
+@media (prefers-reduced-motion: reduce){.gar-fig svg,.slat,.gar-handle{transition:none}}
+@media (min-width:600px){.gar{max-width:720px;padding-left:40px;padding-right:40px}}
+@media (min-width:1024px){.gar{max-width:none;padding-left:var(--gx,64px);padding-right:var(--gx,64px)}.gar-box{max-width:760px}}
+
+/* ---- switchgear (tool stack) ---- */
+.sg{list-style:none;margin:0;padding:0;border:1px solid var(--bd);border-radius:18px;overflow:hidden;background:var(--chip)}
+.sg li+li{border-top:1px solid var(--bd)}
+.sg-r{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:12px 16px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sg-r:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.sg-lamp{flex:none;width:10px;height:10px;border-radius:50%;background:var(--bd);transition:background .25s,box-shadow .25s}
+.sg-r.on .sg-lamp{background:var(--acc);box-shadow:0 0 10px var(--acc)}
+.sg-t{display:flex;flex-direction:column;gap:2px;flex:1}
+.sg-t b{font:var(--f-h4)}
+.sg-t small{font:var(--f-caption);color:var(--mute);max-height:0;opacity:0;overflow:hidden;transition:max-height .35s,opacity .3s}
+.sg-r.on .sg-t small{max-height:3.2em;opacity:1}
+.sg-sw{flex:none;position:relative;width:48px;height:28px;border-radius:8px;border:1px solid var(--bd);background:var(--bg)}
+.sg-sw i{position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:5px;background:var(--mute);transition:transform .22s cubic-bezier(.2,.8,.2,1),background .2s}
+.sg-r.on .sg-sw i{transform:translateX(20px);background:var(--acc)}
+@media (min-width:1024px){.sg{max-width:640px}}
+@media (prefers-reduced-motion: reduce){.sg-t small,.sg-sw i,.sg-lamp{transition:none}}
+
+/* resume: a plain primary button first, the key switch is the playful extra */
+.ign .ign-skip{margin:16px 0 14px;height:48px;border:0;background:var(--acc-ink,var(--acc));color:#fff;font:var(--f-btn)}
+.ign-or{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.ign-or::before,.ign-or::after{content:"";flex:1;height:1px;background:var(--bd)}
+.gar-box.open .gar-fig svg{transform:scale(1.22) translateY(-7%)}

@@ -41,7 +41,12 @@ export function initHero() {
   }
 
   const track = $('track'), menu = $('menu'), dial = $('dial'), needle = $('needle'), seg = $('seg');
+  const stage = document.querySelector('.stage') as HTMLElement;
   const blks = [0, 1, 2, 3].map((i) => $('b' + i));
+  const reads = [...document.querySelectorAll<HTMLElement>('.reads button')];
+  reads.forEach((b, i) => b.addEventListener('click', () => { const max = track.offsetHeight - innerHeight; play('tick'); scrollTo({ top: Math.round(i * max / 3), behavior: reduce.matches ? 'auto' : 'smooth' }); }));
+  // tap a reading to step to the next one
+  blks.forEach((b, i) => b.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) return; const max = track.offsetHeight - innerHeight; scrollTo({ top: Math.round(((i + 1) % 4) * max / 3), behavior: reduce.matches ? 'auto' : 'smooth' }); }));
   let last = -1, target = 0, shown = 0, running = false;
 
   const progress = () => { const max = track.offsetHeight - innerHeight; return Math.min(3, Math.max(0, scrollY / max * 3)); };
@@ -57,7 +62,9 @@ export function initHero() {
       const d = p - k, o = Math.max(0, 1 - Math.abs(d) * 2.2), e = 1 - o;
       b.style.opacity = String(o); b.style.transform = `translateY(${-Math.sign(d) * e * e * 28}px)`; b.style.visibility = o < 0.01 ? 'hidden' : 'visible';
     });
+    stage.style.setProperty('--now', String(Math.max(0, 1 - p * 4)));
     const n = Math.round(p);
+    reads.forEach((b, k) => { b.classList.toggle('on', k === n); b.setAttribute('aria-current', k === n ? 'true' : 'false'); });
     if (n !== last && Math.abs(p - n) < 0.06) { if (last !== -1) play('reading'); last = n; }
   }
   // time-based glide (same feel at 60 Hz and 120 Hz ProMotion): the dial trails the scroll by ~0.18 s

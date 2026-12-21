@@ -1,12 +1,16 @@
 ---
-// Daily tool stack ("Toolbox"): a short strip right after About, with the "More about me" button that leads to its own page.
+// Daily tool stack as switchgear: a handlebar-style switch panel. Flip a rocker and its lamp lights with what the tool does for me.
 import { tools } from '../content/site';
 ---
 <section class="tools" id="tools" aria-labelledby="tl-h">
- <div class="tr-head"><div><span class="ride">{tools.eyebrow}</span><h2 id="tl-h">{tools.title}</h2></div></div>
+ <div class="tr-head"><div><span class="ride">{tools.eyebrow}</span><h2 id="tl-h">{tools.title}</h2></div><small id="tlN">0 of {tools.items.length} on</small></div>
  <p class="gg-sub">{tools.sub}</p>
- <ul class="tl">{tools.items.map((t) => (
-  <li><span class="tl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={t.ic} /></span><span><b>{t.n}</b><small>{t.d}</small></span></li>
+ <ul class="sg" id="sg">{tools.items.map((t, i) => (
+  <li><button type="button" class="sg-r" role="switch" aria-checked="false" data-i={i}>
+   <i class="sg-lamp" aria-hidden="true"></i>
+   <span class="sg-t"><b>{t.n}</b><small>{t.d}</small></span>
+   <span class="sg-sw" aria-hidden="true"><i></i></span>
+  </button></li>
  ))}</ul>
  <a class="more-btn" href={tools.more.href}>{tools.more.label} <span aria-hidden="true">→</span></a>
 </section>

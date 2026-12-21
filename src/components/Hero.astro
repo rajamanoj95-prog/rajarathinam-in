@@ -33,7 +33,7 @@ const R = hero.readings;
       <p class="eye">{hero.hello}</p>
       <h1 class="hl">{hero.headline[0]}<br><em>{hero.headline[1]}</em></h1>
       <p class="line">{hero.role}</p>
-      <p class="now"><span class="dot" aria-hidden="true"></span>{hero.current[0]} <b>{hero.current[1]}</b></p>
+
      </Fragment>
     ) : (
      <Fragment>
@@ -53,6 +53,7 @@ const R = hero.readings;
     )}
    </div>
   ))}
-  <div class="cue" aria-hidden="true"><span>{hero.cue}</span><i></i></div>
+  <p class="now"><span class="dot" aria-hidden="true"></span>{hero.current[0]} <b>{hero.current[1]}</b></p>
+  <div class="reads" role="group" aria-label="Readings">{hero.bar.map((b, i) => <button type="button" data-i={i} aria-label={`Show reading ${i + 1}: ${b}`}>{b}</button>)}</div>
  </section>
 </div>
