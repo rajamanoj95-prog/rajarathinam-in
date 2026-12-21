@@ -50,3 +50,31 @@ export function initResumeShortcut() {
     play('tick');
   });
 }
+
+// Bottom dock (phones): four section links; the accent bar slides under the section you are in.
+export function initDock() {
+  const d = $('dock'), links = [...d.querySelectorAll<HTMLAnchorElement>('a')], bar = d.querySelector('.dk-i') as HTMLElement;
+  const el = (id: string) => document.getElementById(id);
+  const tops = () => links.map((a) => { const e = el(a.dataset.id!); return e ? e.getBoundingClientRect().top + scrollY : 1e9; });
+  let cur = -1;
+  function upd() {
+    const t = tops(), y = scrollY + innerHeight * 0.5; let k = -1;
+    // the resume row sits inside Contact; the footer counts as it too
+    t.forEach((v, i) => { if (y >= v) k = i; });
+    if (k === cur) return; cur = k;
+    links.forEach((a, i) => { a.classList.toggle('on', i === k); a.toggleAttribute('aria-current', i === k); });
+    bar.style.opacity = k < 0 ? '0' : '1'; if (k >= 0) bar.style.transform = `translateX(${k * 100}%)`;
+  }
+  links.forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault(); const id = a.dataset.id!, t = el(id); if (!t) return;
+    play('tick');
+    scrollTo({ top: t.getBoundingClientRect().top + scrollY - (id === 'resumeBox' ? 120 : 0), behavior: reduce.matches ? 'auto' : 'smooth' });
+  }));
+  addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+  // a poster in the hero opens its trip: jump to Selected work, then to that trip
+  document.querySelectorAll<HTMLElement>('.posters a').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault(); const i = +a.dataset.trip!, w = el('work'); if (!w) return;
+    play('tick'); scrollTo({ top: w.getBoundingClientRect().top + scrollY + 2, behavior: 'auto' });
+    setTimeout(() => (w.querySelectorAll<HTMLElement>('.wk-h')[i])?.click(), 250);
+  }));
+}

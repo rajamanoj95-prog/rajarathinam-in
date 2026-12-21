@@ -32,8 +32,8 @@ const R = hero.readings;
      <Fragment>
       <p class="eye">{hero.hello}</p>
       <h1 class="hl">{hero.headline[0]}<br><em>{hero.headline[1]}</em></h1>
-      <p class="line">{hero.role}</p>
-
+      <p class="line">{hero.role[0]} <em>{hero.role[1]}</em>, <em>{hero.role[2]}</em> and <em>{hero.role[3]}</em></p>
+      <p class="now"><span class="dot" aria-hidden="true"></span>{hero.current[0]} <b>{hero.current[1]}</b></p>
      </Fragment>
     ) : (
      <Fragment>
@@ -41,19 +41,19 @@ const R = hero.readings;
       <p class="line">{r.line}</p>
      </Fragment>
     )}
-    <p class="big"><b>{r.value}</b> <span class="u">{r.unit}</span></p>
-    <p class="sub">{r.sub}</p>
     {i === 0 ? (
-     <Fragment>
-      <ul class="lamps" aria-label="Domains">{hero.lamps.map((l, k) => <li style={`--k:${k}`}><i aria-hidden="true"></i>{l}</li>)}</ul>
-      <a class="hero-work" href="#work">{hero.workLink} <span aria-hidden="true">↓</span></a>
-     </Fragment>
+     <ul class="posters" aria-label="Selected work">{hero.posters.map((q, k) => (
+      <li><a href="#work" data-trip={k}><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M32 6 58 19 32 32 6 19z"/><path d="M6 27 32 40 58 27" class="b"/><path d="M6 19v8M58 19v8M32 32v8" class="b"/>{q.slug === 'share' ? <path d="M32 14 44 20 32 26 20 20z" class="a"/> : <circle cx="32" cy="20" r="5" class="a"/>}</svg><span class="pn">{q.n}</span><b>{q.t}</b><small>{q.k}</small></a></li>
+     ))}</ul>
     ) : (
-     <dl class="spec">{r.spec.map((s) => <div><dt>{s.dt}</dt><dd>{s.dd}{s.small && <small>{s.small}</small>}</dd></div>)}</dl>
+     <Fragment>
+      <p class="big"><b>{r.value}</b> <span class="u">{r.unit}</span></p>
+      <p class="sub">{r.sub}</p>
+      <dl class="spec">{r.spec.map((s) => <div><dt>{s.dt}</dt><dd>{s.dd}{s.small && <small>{s.small}</small>}</dd></div>)}</dl>
+     </Fragment>
     )}
    </div>
   ))}
-  <p class="now"><span class="dot" aria-hidden="true"></span>{hero.current[0]} <b>{hero.current[1]}</b></p>
   <div class="reads" role="group" aria-label="Readings">{hero.bar.map((b, i) => <button type="button" data-i={i} aria-label={`Show reading ${i + 1}: ${b}`}>{b}</button>)}</div>
  </section>
 </div>

@@ -81,8 +81,8 @@
 .b0 .lamps{margin-top:10px}
 .b0 .hero-work{margin-top:12px}
 .blk{cursor:pointer}.blk a{cursor:pointer}
-.stage .now{position:absolute;z-index:3;left:20px;right:20px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 100px);display:flex;align-items:center;gap:8px;margin:0;font:var(--f-small);color:var(--mute);opacity:var(--now,1);transition:opacity .3s}
-.stage .now b{font-weight:500;color:var(--ink)}
+.stage>.now{position:absolute;z-index:3;left:20px;right:20px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 100px);display:flex;align-items:center;gap:8px;margin:0;font:var(--f-small);color:var(--mute);opacity:var(--now,1);transition:opacity .3s}
+.stage>.now b{font-weight:500;color:var(--ink)}
 .reads{position:absolute;z-index:3;left:20px;right:20px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 52px);display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--bd);border-radius:12px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);overflow:hidden}
 .reads button{all:unset;box-sizing:border-box;position:relative;display:grid;place-items:center;min-height:44px;padding:0 4px;font:var(--f-label);letter-spacing:.04em;color:var(--mute);cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent;transition:color .2s}
 .reads button+button{border-left:1px solid var(--bd)}
@@ -161,3 +161,37 @@
 .ride-box .pit-go{top:26%}
 .pit-box[hidden]{display:none}
 @media (min-width:600px){.ride-box{aspect-ratio:16/10}}
+
+/* ---- Nav + hero pass (mobile first): who/what first, work in the first fold, bottom dock ---- */
+.b0 .eye{margin-bottom:6px}
+.b0 .hl{font:500 min(29px,7.4vw)/1.12 Geist,sans-serif;margin:0 0 12px}
+.b0 .line{font:400 16px/1.5 Geist,sans-serif;color:var(--mute)}
+.b0 .line em{font-style:normal;color:var(--ink);font-weight:500;border-bottom:2px solid color-mix(in srgb,var(--acc) 55%,transparent)}
+.b0 .now{margin:10px 0 0}
+.posters{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.posters a{position:relative;display:flex;flex-direction:column;gap:2px;min-height:136px;padding:12px;border:1px solid var(--bd);border-radius:16px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);color:var(--ink);text-decoration:none;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:border-color .2s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.posters a:active{transform:scale(.98)}
+.posters svg{width:76%;max-width:104px;height:auto;margin:0 0 auto;fill:none;stroke:var(--ink);stroke-width:1;stroke-linejoin:round;stroke-opacity:.75}
+.posters svg .b{stroke-opacity:.35}.posters svg .a{fill:var(--acc);fill-opacity:.25;stroke:var(--acc);stroke-opacity:1}
+.posters .pn{position:absolute;right:12px;top:10px;font:var(--f-label);letter-spacing:.08em;color:var(--mute)}
+.posters b{margin-top:10px;font:var(--f-h4)}
+.posters small{font:var(--f-caption);color:var(--mute)}
+@media (hover:hover){.posters a:hover{border-color:var(--acc)}}
+@media (max-width:370px){.posters a{min-height:120px}}
+@media (min-width:600px){.posters{max-width:440px}}
+
+/* phones: a bottom dock replaces the floating pills; the sound switch lives in the open menu */
+@media (max-width:599px){
+ .dock{position:fixed;z-index:7;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:456px;margin:0 auto;height:52px;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--bd);border-radius:16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 24px rgb(0 0 0/.08);overflow:hidden}
+ .dock a{display:grid;place-items:center;font:500 14px/1 Geist,sans-serif;color:var(--mute);text-decoration:none;-webkit-tap-highlight-color:transparent;transition:color .2s}
+ .dock a.on{color:var(--ink)}
+ .dock a:focus-visible{outline:2px solid var(--acc);outline-offset:-3px;border-radius:14px}
+ .dk-i{position:absolute;left:0;bottom:0;width:25%;height:3px;pointer-events:none;opacity:0;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .2s}
+ .dk-i::after{content:"";display:block;margin:0 22%;height:100%;border-radius:3px 3px 0 0;background:var(--acc);box-shadow:0 0 10px var(--acc)}
+ :root.menu-open .dock{display:none}
+ .sound{display:none}
+ :root.menu-open .sound{display:flex;position:fixed;z-index:9;right:24px;bottom:max(24px,env(safe-area-inset-bottom))}
+ .reads{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 66px)}
+ .blk:not(.b0){bottom:136px!important}
+}
+@media (min-width:600px){.dock{display:none}}

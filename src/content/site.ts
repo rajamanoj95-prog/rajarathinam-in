@@ -24,6 +24,7 @@ export const resume = {
 };
 
 // Menu "Route": label + element id it scrolls to
+export const dock: [string, string][] = [['Work', 'work'], ['Playground', 'garage'], ['About', 'about'], ['Resume', 'resumeBox']];
 export const stops: [string, string][] = [
   ['Start', 'top'],
   ['Selected work', 'work'],
@@ -44,18 +45,17 @@ export type Reading = {
 };
 
 export const hero = {
-  // friend's review (Dec 20): who + what + domains first; no start date, no location, company as a small line
+  // friend's review + Varun's hero: say who and what first, name the domains, show the work in the first fold
   hello: "Hi, I'm Raja",
-  headline: ['I make complex products', 'feel simple.'], // second part is in accent
-  role: 'Product designer with 3+ years in',
+  headline: ['A product designer making', 'complex products feel simple.'], // second part in accent
+  role: ['3+ years in', 'AI', 'B2B SaaS', 'retail & CPG'],
   current: ['Currently at', 'Design Tribe Studio'],
-  // tell-tale lamps on the first reading: the three domains, lit one after another
-  lamps: ['AI', 'B2B SaaS', 'Retail & CPG'],
   workLink: 'See selected work',
+  cue: 'Scroll to ride',
   // tappable reading bar at the foot of the hero (each jumps to that reading)
   bar: ['3+ yrs', '5+ projects', '15 of 30', '140K stores'],
+  posters: [{ n: '01', t: 'Secure sharing', k: 'Data sharing', slug: 'share' }, { n: '02', t: 'Agentic workflows', k: 'AI agents', slug: 'agent' }],
   opener: { eyebrow: 'Route ahead', title: 'Selected work', text: 'Two products I designed end to end, from research to handoff. Open a trip, turn the model, then read the case study.' },
-  cue: 'Scroll to ride',
   readings: [
     { eye: '', line: '', value: '3+', unit: 'Years', sub: 'Designing products', pos: 'top:92px', spec: [] },
     { eye: 'Projects shipped', line: 'Turning ideas into experiences', value: '5+', unit: 'Projects', sub: 'Solving problems through design', pos: 'bottom:64px',

@@ -1,6 +1,6 @@
 ---
 // Fixed header (theme headlight, resume shortcut, route menu), the full-screen "Route" menu and the persistent sound pill.
-import { contact, hero } from '../content/site';
+import { contact, hero, dock } from '../content/site';
 ---
 <header>
  <span class="logo">RAJA<i></i></span>
@@ -20,5 +20,5 @@ import { contact, hero } from '../content/site';
  <ol class="route" id="route"></ol>
  <div class="m-foot"><span>{contact.email.display}</span><span id="mLoc"></span></div>
 </nav>
-<div class="cue-g" id="cueG" aria-hidden="true"><i></i><span>{hero.cue}</span></div>
+<nav class="dock" id="dock" aria-label="Sections">{dock.map(([n, id]) => <a href={`#${id}`} data-id={id}>{n}</a>)}<i class="dk-i" aria-hidden="true"></i></nav>
 <button class="sound" id="sound" type="button" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="sl">SOUND OFF</span></button>
