@@ -1,5 +1,0 @@
-/* Accent #F9452D (Raja, Dec 20). On white it is 3.55:1: fine for big numbers, graphics and lines, too light for small
-   text. Small accent text and filled buttons use --acc-ink (#D9341D, 4.7:1 on white); at night both are #F9452D (5.7:1). */
-.eye b,.here-tag,.from,.ms2-m,.bay-m,.nt-av,.stmt em,.imp li.hi b,.imp li:hover b{color:var(--acc-ink)}
-.trips .cta2{background:var(--acc-ink)}
-@media (min-width:1024px){.trips .wk .cta2{background:none}}
