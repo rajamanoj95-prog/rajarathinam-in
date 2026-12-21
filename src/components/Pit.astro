@@ -1,10 +1,17 @@
 ---
-// "Pit stop": a one-button endless ride on a canvas (scripts/pit.ts). Tap, click or press Space to jump the potholes.
+// "Pit stop": the game at the end. A 3D hairpin ride (scripts/ride.ts, three.js, loaded only when you get near it); if WebGL
+// isn't available the old one-button 2D jump game (scripts/pit.ts) takes its place.
 import { pit } from '../content/site';
 ---
 <section class="pit" id="pit" aria-labelledby="pt-h">
  <div class="tr-head"><div><span class="ride">{pit.eyebrow}</span><h2 id="pt-h">{pit.title}</h2></div><small>{pit.best} <b id="pitBest">0</b> m</small></div>
- <p class="gg-sub">{pit.sub}</p>
- <div class="pit-box"><canvas id="pitCv" width="720" height="300" role="img" aria-label="Endless ride game. Press Space or tap to jump over the potholes."></canvas>
+ <p class="gg-sub" id="pitSub">{pit.sub}</p>
+ <div class="ride-box" id="rideBox" tabindex="0" role="application" aria-label="Hairpin ride game. Hold the left or right side of the screen, or use the arrow keys, to lean through the bends.">
+  <canvas id="rideCv"></canvas>
+  <p class="ride-hud" id="rideHud" aria-live="polite"><span id="rideM">0 m</span><span id="rideC">chai 0</span></p>
+  <p class="ride-hint" id="rideHint" aria-hidden="true"><span>◀ hold to lean</span><span>hold to lean ▶</span></p>
+  <button type="button" class="pit-go" id="rideGo">Start the ride</button>
+ </div>
+ <div class="pit-box" id="pitBox" hidden><canvas id="pitCv" width="720" height="300" role="img" aria-label="Endless ride game. Press Space or tap to jump over the potholes."></canvas>
   <button type="button" class="pit-go" id="pitGo">{pit.start}</button><p class="pit-sc" id="pitSc" aria-live="polite">0 m</p></div>
 </section>

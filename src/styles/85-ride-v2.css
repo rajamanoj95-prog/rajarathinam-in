@@ -150,3 +150,14 @@
 .ign-or{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .ign-or::before,.ign-or::after{content:"";flex:1;height:1px;background:var(--bd)}
 .gar-box.open .gar-fig svg{transform:scale(1.22) translateY(-7%)}
+
+/* ---- 3D hairpin ride ---- */
+.ride-box{position:relative;border:1px solid var(--bd);border-radius:18px;background:var(--chip);overflow:hidden;aspect-ratio:4/5;max-height:70svh;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:none}
+.ride-box:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ride-box canvas{display:block;width:100%;height:100%}
+.ride-hud{position:absolute;left:14px;right:14px;top:12px;display:flex;justify-content:space-between;margin:0;font:var(--f-data);color:var(--ink);pointer-events:none}
+.ride-hint{position:absolute;left:14px;right:14px;bottom:14px;display:flex;justify-content:space-between;margin:0;font:var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);opacity:0;transition:opacity .4s;pointer-events:none}
+.ride-hint.on{opacity:1}
+.ride-box .pit-go{top:26%}
+.pit-box[hidden]{display:none}
+@media (min-width:600px){.ride-box{aspect-ratio:16/10}}

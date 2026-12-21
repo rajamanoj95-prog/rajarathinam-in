@@ -167,7 +167,7 @@ export const tools = {
 export const pit = {
   eyebrow: 'Pit stop',
   title: 'Before you ride off',
-  sub: 'One quick ride. Tap to jump the potholes.',
+  sub: 'Hold the left or right side of the screen to lean through the hairpins. Grab the chai.',
   start: 'Tap to start',
   over: 'Pothole! Tap to ride again',
   best: 'Best',

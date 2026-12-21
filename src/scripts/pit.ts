@@ -4,7 +4,7 @@ import { $, reduce } from './core';
 import { play } from './sound';
 
 export function initPit() {
-  const cv = $<HTMLCanvasElement>('pitCv'), box = cv.parentElement as HTMLElement, go = $('pitGo'), sc = $('pitSc'), bestEl = $('pitBest');
+  const cv = $<HTMLCanvasElement>('pitCv'), box = $('pitBox'), go = $('pitGo'), sc = $('pitSc'), bestEl = $('pitBest');
   const ctx = cv.getContext('2d')!, W = cv.width, H = cv.height, GY = 230;
   let state: 'idle' | 'run' | 'over' = 'idle', onScreen = false, raf = 0, last = 0;
   let y = 0, vy = 0, dist = 0, speed = 300, roll = 0, holes: { x: number; w: number }[] = [], next = 520, best = 0;

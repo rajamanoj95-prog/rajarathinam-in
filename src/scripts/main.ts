@@ -12,6 +12,7 @@ import { initCue } from './cue';
 import { initGate } from './gate';
 import { initGarage, initSwitchgear } from './garage';
 import { initPit } from './pit';
+import { initRide } from './ride';
 import { initOpener } from './opener';
 
 initSound();
@@ -31,5 +32,5 @@ initCue();
 initGate();
 initGarage();
 initSwitchgear();
-initPit();
+initRide(initPit);
 hero.start();
