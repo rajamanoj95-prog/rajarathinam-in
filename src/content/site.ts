@@ -164,8 +164,14 @@ export const testimonials = {
         'He was a collaborative partner who worked effectively with product, engineering, and other stakeholders, helping move initiatives forward in a constructive and professional manner.',
         'I thoroughly enjoyed working with Raja and would highly recommend him to any organization looking for a talented UX professional with strong product thinking, user-centered design skills, and a collaborative mindset.',
       ] },
-    { kind: 'Seat open', quote: '“The next recommendation goes here: one line that says what it was like to work with you.”',
-      name: 'Name Surname', role: 'Role, Company', placeholder: true },
+    { kind: 'Colleague', quote: '“His ability to understand complex business requirements, particularly in industrial and AI-driven workflows, and translate them into intuitive user experiences is one of his key strengths.”',
+      name: 'Manirathinam Jayasankar', role: 'Principal Designer, UXUI Studio', context: 'senior to Raja, did not manage him directly', source: 'Recommendation on LinkedIn, December 2026',
+      full: [
+        "I've been working with Raja, and one of the things I appreciate most about him is his ability to learn quickly and his willingness to contribute beyond his immediate responsibilities.",
+        'Raja brings strong product thinking and valuable insights to every project he works on. His ability to understand complex business requirements, particularly in industrial and AI-driven workflows, and translate them into intuitive user experiences is one of his key strengths.',
+        'He is a strong team player, receptive to feedback, and collaborates effectively with cross-functional teams. His curiosity and positive attitude make him a pleasure to work with.',
+        'Raja is a great asset to our organisation, and I look forward to continuing to work with him.',
+      ] },
   ] as { kind: string; quote: string; name: string; role: string; context?: string; source?: string; full?: string[]; placeholder?: boolean }[],
 };
 
