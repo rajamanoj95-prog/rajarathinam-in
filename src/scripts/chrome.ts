@@ -7,8 +7,10 @@ export function initTheme() {
   const b = $('theme');
   const set = (t: string) => {
     root.dataset.theme = t;
-    b.setAttribute('aria-label', t === 'dark' ? 'Headlight on. Switch to day mode' : 'Headlight off. Switch to night mode');
+    b.setAttribute('aria-label', t === 'dark' ? 'Switch to day (light) mode' : 'Switch to night (dark) mode');
     b.setAttribute('aria-pressed', String(t === 'dark'));
+    // plain word next to the headlight (friend's review: the icon alone wasn't read as a theme switch)
+    $('themeL').textContent = t === 'dark' ? 'Day' : 'Night';
   };
   // always start in light (Raja, Dec 18); the inline head script already set it before paint
   set('light');

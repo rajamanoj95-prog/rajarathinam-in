@@ -54,8 +54,8 @@ export function initAbout() {
     if (n !== cur) {
       const first = cur < 0; cur = n;
       li.forEach((l, i) => { l.classList.toggle('c', i === n); l.setAttribute('aria-current', i === n ? 'step' : 'false'); });
-      scene(n); st.textContent = '0' + (n + 1) + ' / 0' + N;
-      const setM = () => { M.innerHTML = li[cur].dataset.r + ' <span>· ' + li[cur].dataset.l + ' · ' + li[cur].dataset.p + '</span>'; };
+      scene(Number(li[n].dataset.s ?? n)); st.textContent = '0' + (n + 1) + ' / 0' + N;
+      const setM = () => { M.textContent = li[cur].dataset.r!; };
       if (first) { T.textContent = li[n].dataset.t!; setM(); }
       else { T.classList.add('sw'); setTimeout(() => { T.textContent = li[cur].dataset.t!; setM(); T.classList.remove('sw'); }, 140); play('detent'); }
     }

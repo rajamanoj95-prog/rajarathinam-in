@@ -16,6 +16,8 @@ import '../styles/lock-page.css';
  </main>
  <script>
   import { initLock } from '../scripts/lock';
+  // preview deployments lock the whole site with this page (middleware.ts): say so instead of "case study"
+  if (!location.pathname.startsWith('/work')) { const h = document.querySelector('.lk-h'), e = document.querySelector('.lk-eye'); if (h) h.textContent = 'This preview is private.'; if (e) e.textContent = 'Work in progress'; }
   initLock(() => { location.pathname.startsWith('/work') ? location.reload() : location.assign('/'); });
  </script>
 </Base>

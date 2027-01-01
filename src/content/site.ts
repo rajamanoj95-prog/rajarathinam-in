@@ -5,7 +5,7 @@
 export const meta = {
   title: 'Rajarathinam - Product Designer',
   description:
-    'Rajarathinam M (Raja), product designer in Bengaluru. I make complex products feel simple: AI-native enterprise software for retail and CPG.',
+    'Rajarathinam M (Raja), product designer. 3+ years making complex products feel simple, across AI, B2B SaaS and retail & CPG.',
   url: 'https://rajarathinam.in',
   name: 'Rajarathinam M',
 };
@@ -14,7 +14,6 @@ export const contact = {
   phone: { label: 'Call', display: '+91 82204 61504', href: 'tel:+918220461504', copy: '+918220461504' },
   email: { label: 'Email', display: 'rajamanoj95@gmail.com', href: 'mailto:rajamanoj95@gmail.com', copy: 'rajamanoj95@gmail.com' },
   linkedin: { label: 'LinkedIn', display: 'in/rajarathinamm', href: 'https://www.linkedin.com/in/rajarathinamm/' },
-  place: 'Bengaluru, IN',
 };
 
 // The final, NDA-clean PDF goes in public/ under this name. Until it's there the switch says "coming soon".
@@ -27,11 +26,9 @@ export const resume = {
 // Menu "Route": label + element id it scrolls to
 export const stops: [string, string][] = [
   ['Start', 'top'],
-  ['How I work', 'howStart'],
   ['Selected work', 'work'],
-  ['About', 'about'],
-  ['AI Playground', 'garage'],
   ['Testimonials', 'notes'],
+  ['About', 'about'],
   ['Contact', 'contact'],
 ];
 
@@ -43,20 +40,20 @@ export type Reading = {
 };
 
 export const hero = {
-  hello: 'Hello, I am Raja',
+  hello: "Hi, I'm Raja",
   headline: ['I make complex products', 'feel simple.'], // second part is in accent
-  role: 'Product Designer @ Design Tribe',
+  // who + what + domains in one line (friend's review, Dec 20); no start date, no location
+  line: { years: '3+ years', rest: 'designing for AI, B2B SaaS and retail & CPG' },
+  current: { label: 'Currently at', org: 'Design Tribe Studio' },
   cue: 'Scroll to ride',
+  podHint: 'Tap the dial for the next reading',
+  // the pod cycles these on one screen; f = where the needle sits on the scale
   readings: [
-    { eye: '', line: '', value: '3+', unit: 'Years', sub: 'AI B2B SaaS • Retail CPG', pos: 'top:92px',
-      spec: [{ dt: 'Designing since', dd: 'Jan 2023', small: 'Intern to Product Designer' }, { dt: 'Open to work in', dd: 'Bengaluru, India', small: 'Hybrid · In-office · Remote' }] },
-    { eye: 'Projects shipped', line: 'Turning ideas into experiences', value: '5+', unit: 'Projects', sub: 'Solving problems through design', pos: 'bottom:64px',
-      spec: [{ dt: 'Shipped', dd: 'To production' }, { dt: 'Owned', dd: 'Research to handoff' }] },
-    { eye: 'Design at scale', line: 'Designing for leading grocers', value: '15', unit: 'of top 30', sub: 'Enabling smarter retail experiences', pos: 'bottom:60px', center: true,
-      spec: [{ dt: 'Customers', dd: 'Global grocers' }, { dt: 'Partners', dd: 'CPG brands' }] },
-    { eye: 'Real-world reach', line: 'Designing for everyday retail', value: '140K', unit: 'Stores', sub: 'Supporting retail operations worldwide', pos: 'top:96px',
-      spec: [{ dt: 'Store type', dd: 'Grocery retail' }, { dt: 'Reach', dd: 'Stores worldwide' }] },
-  ] as Reading[],
+    { lcd: 'Experience', value: '3+', unit: 'Years', sub: 'Designing products', f: 3 / 6 },
+    { lcd: 'Projects shipped', value: '5+', unit: 'Projects', sub: 'Shipped to production', f: 5 / 8 },
+    { lcd: 'Design at scale', value: '15', unit: 'of top 30', sub: 'Global grocers use my work', f: 15 / 30 },
+    { lcd: 'Real-world reach', value: '140K', unit: 'Stores', sub: 'Retail stores worldwide', f: 140 / 160 },
+  ],
 };
 
 export const how = {
@@ -84,7 +81,8 @@ export const how = {
 };
 
 export type Trip = {
-  slug: string; fig: 'share' | 'agent'; title: string; summary: string;
+  slug: string; fig: 'share' | 'agent'; title: string; short: string; tags: string[]; summary: string;
+  odo: { value: string; unit: string; label: string }[]; media: { poster: string; mp4: string; webm: string; alt: string };
   kpi: { value: string; label: string };
   impact: [string, string][]; // [label, value]; the 3rd row shows on desktop and on the case page
 };
@@ -95,11 +93,17 @@ export const work = {
   cta: 'View case study',
   trips: [
     { slug: 'secure-sharing', fig: 'share',
+      short: 'Secure sharing between retailers and brands', tags: ['Data sharing', 'Access control'],
+      odo: [{ value: '<2', unit: 'min', label: 'to share a board, down from 30–45 min' }, { value: '0', unit: 'leaks', label: 'restricted data shown to unlicensed partners' }],
+      media: { poster: '/media/sharing-poster.jpg', mp4: '/media/sharing.mp4', webm: '/media/sharing.webm', alt: 'Illustration: a source board passes through an access filter, so the partner only sees licensed data' },
       title: 'Building Secure Cross-Organisation Collaboration into a Retail-CPG Analytics Platform',
       summary: "Retailers needed to share live boards with brand partners without exposing data those partners hadn't licensed. I designed the sharing, access and partner-view flows end to end.",
       kpi: { value: '40% → <2%', label: 'of shared boards broke on opening. Target: under 2%.' },
       impact: [['Time to share a board', '30–45 → <2 min'], ['Picking recipients', '700+ users → 1 group'], ['Restricted data shown to unlicensed partners', '0']] },
     { slug: 'agentic-workflows', fig: 'agent',
+      short: 'Agentic workflows for retail analytics', tags: ['AI agents', 'Analytics'],
+      odo: [{ value: '5.5', unit: 'hrs', label: 'manual analysis saved per category, every week' }, { value: '15+', unit: 'per run', label: 'opportunities surfaced, up from 1–2' }],
+      media: { poster: '/media/agentic-poster.jpg', mp4: '/media/agentic.mp4', webm: '/media/agentic.webm', alt: 'White-labelled screens: an AI agent setup form and the weekly report it produces' },
       title: 'Agentic Workflows: Designing AI-Powered Analytical Automation for a Connected Retail Platform',
       summary: 'Category teams spent hours each week analysing data by hand. I designed a framework where scheduled AI agents run the analysis, surface opportunities and suggest next actions.',
       // OPEN ITEM: Raja to supply the real "after" value for this trip
@@ -111,25 +115,28 @@ export const work = {
 export const about = {
   eyebrow: 'Rear view',
   title: 'About',
+  // the old How I work section, folded into a short peek (friend's review: interviews cover the rest)
+  peek: {
+    label: 'A quick look at how I work',
+    items: [
+      ['One designer, the whole product', 'Research, flows, UI and handoff for a dense, data-heavy platform.'],
+      ['AI people can act on', 'I set how its copilots and agents behave, not just how they look.'],
+      ['Old and new, side by side', 'Legacy modernisation, new features and agentic workflows in one product.'],
+      ['Design that helps win clients', 'Mockups and concepts behind pitches, demos and industry events.'],
+    ] as [string, string][],
+  },
   // Off until the About detail page exists (Raja, Dec 18)
   more: { label: 'More about me', href: '/about', enabled: false },
   // newest first; t = line under the drum, r = range, l = length, p = place
+  // s = which isometric scene (scripts/about.ts); no dates, internships or location (friend's review, Dec 20)
   stops: [
-    { year: 'Now', h: 'Open to opportunities', org: 'Bengaluru · Hybrid · In-office · Remote', r: 'Now', l: 'Open to work in', p: 'Bengaluru, India',
-      t: 'Looking for my next ride: complex products where design decides how fast people can act.' },
-    { year: '2023', h: 'Product Designer', org: 'Design Tribe Studio', r: 'Aug 2023 – Now', l: '3 yrs 5 mos', p: 'Remote',
+    { year: 'Now', s: 1, h: 'Product Designer', org: 'Design Tribe Studio', r: 'Now',
       t: 'AI-native enterprise software for retail and CPG, end to end, as the sole product designer under the Design Director.' },
-    { year: '2023', h: 'Design Intern', org: 'Design Tribe Studio', r: 'Jan – Jul 2023', l: '7 mos', p: 'Remote',
-      t: 'Joined while finishing my M.Des. UI execution, component building and assets for live products.' },
-    { year: '2023', h: 'Design Intern', org: 'HT Media', r: 'Feb – Jul 2023', l: '6 mos', p: 'Remote',
-      t: "Product design for two consumer apps at one of India's largest media groups." },
-    { year: '2022', h: 'UX Designer Intern', org: 'Afterconcept, New Delhi', r: 'Jun – Aug 2022', l: '3 mos', p: 'New Delhi',
-      t: 'A short studio internship designing websites under real project constraints.' },
-    { year: '2021', h: 'M.Des, Experience Design', org: 'NIFT Delhi', r: 'Aug 2021 – May 2023', l: '1 yr 10 mos', p: 'New Delhi',
+    { year: '2021', s: 5, h: 'M.Des, Experience Design', org: 'NIFT Delhi', r: 'Design school',
       t: 'Switched lanes from engineering into design research and user experience design.' },
-    { year: '2017', h: 'Process & Product Engineer', org: 'Chheda Electricals, Satara', r: 'Oct 2017 – Feb 2020', l: '2 yrs 5 mos', p: 'Satara',
+    { year: '2017', s: 6, h: 'Process & Product Engineer', org: 'Manufacturing', r: 'Before design',
       t: 'Two and a half years on a factory floor: production layouts and process improvement.' },
-    { year: '2013', h: 'B.E., Production Engineering', org: 'GCT, Coimbatore', r: '2013 – 2017', l: '4 yrs', p: 'Coimbatore',
+    { year: '2013', s: 7, h: 'B.E., Production Engineering', org: 'GCT, Coimbatore', r: 'Where it started',
       t: 'Where the ride started: how things get made, measured and improved.' },
   ],
 };
@@ -139,6 +146,7 @@ export const playground = {
   eyebrow: 'Garage',
   title: 'AI Playground',
   sub: 'Side projects and experiments with AI, built after hours.',
+  soon: 'Opening soon',
   // Off until there are explorations to show (Raja, Dec 18)
   more: { label: 'See all explorations', href: '/playground', enabled: false },
   bays: [
@@ -178,9 +186,9 @@ export const testimonials = {
 export const contactSection = {
   eyebrow: 'Chai stop',
   title: 'Contact',
-  sub: "Open to product design roles in Bengaluru: hybrid, in-office or remote. Let's talk over chai.",
-  how: 'Push the top switch through <b>RUN</b> to <b>START</b>, or just tap it. Sound on for the thump.',
-  skip: 'Download resume anyway',
+  sub: "Open to product design roles. Let's talk over chai.",
+  how: '<b>Turn the key to get my resume:</b> push the switch to START, or tap it.',
+  skip: 'Download resume',
 };
 
 export const plate = {
@@ -189,14 +197,21 @@ export const plate = {
   version: 'v0.1 · 2026',
   sub: "Every machine carries a plate saying how it was built. This is this site's. Leave your mark on it before you ride off.",
   model: 'Trip meter',
-  number: 'RM-BLR-23',
+  number: 'RM-01',
   rows: [
     { dt: 'Frame', dd: 'Astro', small: 'Built with Claude Code, mobile first' },
     { dt: 'Type', dd: 'Nohemi, Geist, Geist Mono', small: 'Numbers, words, labels' },
-    { dt: 'Paint', swatches: true, small: '#0074E8 by day, #FFB000 by night' },
+    { dt: 'Paint', swatches: true, small: '#F9452D, day and night' },
     { dt: 'Sound', dd: 'Web Audio, off by default', small: 'Ticks, detents and a single-cylinder thump' },
-    { dt: 'Designed', dd: 'Figma', small: 'In Bengaluru, between night rides' },
+    { dt: 'Designed', dd: 'Figma', small: 'Between night rides' },
   ] as { dt: string; dd?: string; small: string; swatches?: boolean }[],
+  statsTitle: 'Trip summary',
+  stats: [
+    { value: '3+', label: 'years designing products' },
+    { value: '5+', label: 'projects shipped' },
+    { value: '15', label: 'of the top 30 global grocers' },
+    { value: '140K', label: 'stores reached' },
+  ],
   bye: ['Thanks for riding', 'along.'],
   copyright: '© 2026 Rajarathinam M',
   domain: 'rajarathinam.in',

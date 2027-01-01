@@ -1,6 +1,6 @@
-// Hero: four readings on a pinned 400svh track. The hairline dial glides between per-breakpoint placements,
-// the needle reads each value on a relabelled scale, and a directional snap carries you to the next reading.
-import { $, root, ns, reduce, scrollToY, TQ, PQ, isD, isT, isP, S0, SW, pt, sector, ease, lerp } from './core';
+// Hero: one screen. The dial sits at its first per-breakpoint placement; the needle cycles the four readings
+// (auto every 3.2 s while on screen, tap to step, paused on hover/focus, off with reduced motion).
+import { $, root, ns, reduce, TQ, PQ, isD, isT, isP, S0, SW, pt, sector } from './core';
 import { play } from './sound';
 
 type Place = { x: number; y: number; r: number; s: number; f: number };
@@ -40,63 +40,68 @@ export function initHero() {
     tk.appendChild(l);
   }
 
-  const track = $('track'), menu = $('menu'), dial = $('dial'), needle = $('needle'), seg = $('seg');
-  const blks = [0, 1, 2, 3].map((i) => $('b' + i));
-  let last = -1, target = 0, shown = 0, running = false;
+  const menu = $('menu'), dial = $('dial'), needle = $('needle'), seg = $('seg'), pod = $('pod');
+  const R = JSON.parse($('readings').textContent!) as { lcd: string; value: string; unit: string; sub: string; f: number }[];
+  const lcd = $('podL'), rv = $('rv'), ru = $('ru'), rs = $('rs'), pips = [...pod.querySelectorAll('.pips i')];
+  let cur = 0, shown = R[0].f, target = R[0].f, running = false, lastT = 0;
 
-  const progress = () => { const max = track.offsetHeight - innerHeight; return Math.min(3, Math.max(0, scrollY / max * 3)); };
-  function draw(p: number) {
-    const Q = heroQ(), i = Math.min(2, Math.floor(p)), t = ease(p - i), A = Q[i], B = Q[i + 1];
-    const x = lerp(A.x, B.x, t), y = lerp(A.y, B.y, t), r = lerp(A.r, B.r, t), s = lerp(A.s, B.s, t);
-    const f = Math.max(0, lerp(A.f, B.f, t) - Math.sin(Math.PI * (p - i)) * 0.08);
-    dial.setAttribute('transform', `translate(${x} ${y}) rotate(${r}) scale(${s})`);
+  // the dial keeps its first placement; only the needle moves, reading by reading
+  function place() {
+    const A = heroQ()[0];
+    dial.setAttribute('transform', `translate(${A.x} ${A.y}) rotate(${A.r}) scale(${A.s})`);
+  }
+  function needleTo(f: number) {
     const na = S0 + SW * f;
     needle.setAttribute('transform', `rotate(${na})`);
     seg.setAttribute('d', sector(S0, Math.max(na, S0 + 0.5), 226, 260));
-    blks.forEach((b, k) => {
-      const d = p - k, o = Math.max(0, 1 - Math.abs(d) * 2.2), e = 1 - o;
-      b.style.opacity = String(o); b.style.transform = `translateY(${-Math.sign(d) * e * e * 28}px)`; b.style.visibility = o < 0.01 ? 'hidden' : 'visible';
-    });
-    const n = Math.round(p);
-    if (n !== last && Math.abs(p - n) < 0.06) { if (last !== -1) play('reading'); last = n; }
   }
-  // time-based glide (same feel at 60 Hz and 120 Hz ProMotion): the dial trails the scroll by ~0.18 s
-  let lastT = 0;
   function tick(now: number) {
     const dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 1 / 60; lastT = now;
-    shown += (target - shown) * (reduce.matches ? 1 : 1 - Math.exp(-dt / 0.18));
+    shown += (target - shown) * (reduce.matches ? 1 : 1 - Math.exp(-dt / 0.22));
     if (Math.abs(target - shown) < 0.0004) shown = target;
-    draw(shown);
+    needleTo(shown);
     if (shown !== target) requestAnimationFrame(tick); else { running = false; lastT = 0; }
   }
-
-  // directional snap: when scrolling stops between readings, carry on to the next one in the direction of travel
-  let lastY = scrollY, dir = 1, snapT = 0, snapping = false, idle = 0;
-  function settle() {
-    const max = track.offsetHeight - innerHeight; if (scrollY >= max) return;
-    const p = scrollY / max * 3, fr = p - Math.floor(p);
-    if (fr < 0.02 || fr > 0.98) return;
-    const to = dir > 0 ? Math.ceil(p) : Math.floor(p);
-    snapping = true;
-    scrollToY(Math.round(to * max / 3));
+  function show(i: number, byHand = false) {
+    cur = (i + R.length) % R.length; const r = R[cur];
+    pod.classList.add('roll');
+    setTimeout(() => {
+      lcd.textContent = r.lcd; rv.textContent = r.value; ru.textContent = r.unit; rs.textContent = r.sub;
+      pips.forEach((p, k) => p.classList.toggle('on', k === cur));
+      pod.classList.remove('roll');
+    }, reduce.matches ? 0 : 180);
+    pod.setAttribute('aria-label', `Reading ${cur + 1} of ${R.length}: ${r.value} ${r.unit}, ${r.sub}. Show the next reading`);
+    // sweep down a little, then up to the value, like a real needle settling
+    target = r.f;
+    if (!running) { running = true; requestAnimationFrame(tick); }
+    if (byHand) play('reading');
   }
+
+  // auto-cycle while the hero is on screen and nobody is interacting; never with reduced motion
+  let auto = 0, onScreen = true, paused = false;
+  const schedule = () => { clearTimeout(auto); if (!reduce.matches && onScreen && !paused && !document.hidden) auto = window.setTimeout(() => { show(cur + 1); schedule(); }, 3200); };
+  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; schedule(); }).observe(pod);
+  document.addEventListener('visibilitychange', schedule);
+  pod.addEventListener('click', () => { show(cur + 1, true); schedule(); });
+  pod.addEventListener('pointerenter', () => { paused = true; clearTimeout(auto); });
+  pod.addEventListener('pointerleave', () => { paused = false; schedule(); });
+  pod.addEventListener('focus', () => { paused = true; clearTimeout(auto); });
+  pod.addEventListener('blur', () => { paused = false; schedule(); });
+
+  let idle = 0;
   function onScroll() {
     root.classList.toggle('rolled', scrollY > 40);
-    if (scrollY !== lastY) { dir = scrollY > lastY ? 1 : -1; lastY = scrollY; }
-    clearTimeout(snapT); snapT = window.setTimeout(() => { snapping = false; settle(); }, snapping ? 240 : 180);
     // header hides while scrolling on phones (CSS ignores .hide from 1024 up), returns when scrolling stops
     if (menu.hidden) {
       if (scrollY > 4) { root.classList.add('hide'); clearTimeout(idle); idle = window.setTimeout(() => root.classList.remove('hide'), 280); }
       else root.classList.remove('hide');
     }
-    target = progress();
-    if (!running) { running = true; requestAnimationFrame(tick); }
   }
   addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', onScroll);
+  addEventListener('resize', () => { place(); needleTo(shown); });
 
   return {
     relayout,
-    start() { target = shown = progress(); draw(shown); },
+    start() { place(); needleTo(shown); onScroll(); schedule(); },
   };
 }

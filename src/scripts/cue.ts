@@ -7,7 +7,7 @@ export function initCue() {
   if (!c) return;
   let t = 0, moving = false, atFoot = false;
   // only where the pill lands on empty background, never over text, cards or buttons
-  const CARD = 'a,button,input,.wk,.bay,.nt,.ign,.cluster,.drum,.ct-list,.blk';
+  const CARD = 'a,button,input,.tc,.gg-box,.pod,.peek,.trip-sum,.nt,.ign,.cluster,.drum,.ct-list,.blk';
   const ownText = (el: Element) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim());
   const blocks = (el: Element | null) => !!el && el !== c && !c.contains(el) && (!!el.closest(CARD) || ownText(el));
   const clear = () => {

@@ -22,7 +22,7 @@ const PICK: [string, string][] = [['helm', 'Helmet'], ['cutting', 'Cutting chai'
   <p class="vin-h"><span>Model · <b>{p.model}</b></span><span>No. <b>{p.number}</b></span></p>
   <dl>{p.rows.map((r) => (
    <div><dt>{r.dt}</dt><dd>{r.swatches
-     ? <Fragment><span class="sw"><i style="background:#0074E8"></i>High beam</span><span class="sw"><i style="background:#FFB000"></i>Indicator</span></Fragment>
+     ? <Fragment><span class="sw"><i style="background:#F9452D"></i>Signal red</span></Fragment>
      : r.dd}<small>{r.small}</small></dd></div>
   ))}</dl>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">{Object.entries(DIES).map(([k, d]) => <symbol id={`die-${k}`} viewBox="0 0 24 24" set:html={d} />)}</svg>
@@ -32,6 +32,7 @@ const PICK: [string, string][] = [['helm', 'Helmet'], ['cutting', 'Cutting chai'
   <div class="stz" id="stz" tabindex="0" role="button"><p>Tap to punch your mark into the plate</p></div>
   <div class="stz-f"><span id="stMsg" aria-live="polite">Your stamps stay on this device.</span><button type="button" id="stClr">Polish off</button></div>
  </div>
+ <div class="trip-sum"><p class="ride">{p.statsTitle}</p><dl>{p.stats.map((x) => <div><dd>{x.value}</dd><dt>{x.label}</dt></div>)}</dl></div>
  <div class="bye"><p class="bye-h">{p.bye[0]} <em>{p.bye[1]}</em></p>
   <div class="bye-r"><small>{p.copyright}<br>{p.domain}</small><button type="button" class="again" id="again">Ride again <span aria-hidden="true">↑</span></button></div></div>
 </footer>
